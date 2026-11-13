@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}MOSIFRA{% endblock %}</title>
+</head>
+<body>
+    {% if user.is_authenticated %}
+        <nav aria-label="Navigation principale">
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'institution-list' %}">Institutions</a>
+            <a href="#">Students</a>
+            <a href="#">Companies</a>
+            <a href="#">Internships</a>
+            <a href="#">Applications</a>
+            <a href="#">Notifications</a>
+            <a href="#">Support</a>
+            <form action="{% url 'logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+        </nav>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+</body>
+</html>
