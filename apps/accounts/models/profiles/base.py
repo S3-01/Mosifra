@@ -1,7 +1,6 @@
-from uuid import uuid4
-
 from django.conf import settings
 from django.db import models
+from django_countries.fields import CountryField
 
 
 class MosifraProfile(models.Model):
@@ -16,9 +15,9 @@ class MosifraProfile(models.Model):
         abstract = True
 
 
-class OrganizationProfile(MosifraProfile):
-    organization_name = models.CharField(max_length=200)
-    country = models.CharField(max_length=50)
+class OrganisationProfile(MosifraProfile):
+    organisation_name = models.CharField(max_length=200)
+    country = CountryField()
     city = models.CharField(max_length=200)
     website = models.URLField(blank=True, default="")
 

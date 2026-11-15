@@ -5,3 +5,4 @@ django-environ>=0.12,<1
 gunicorn>=23,<24
 pytest>=8.3,<9
 pytest-django>=4.9,<5
+django-countries

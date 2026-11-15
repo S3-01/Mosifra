@@ -1,5 +1,5 @@
-from apps.accounts.models.profiles.base import OrganizationProfile
+from apps.accounts.models.profiles.base import OrganisationProfile
 
 
-class University(OrganizationProfile):
+class University(OrganisationProfile):
     pass

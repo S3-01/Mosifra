@@ -10,7 +10,6 @@ __pycache__/
 .coverage
 htmlcov/
 staticfiles/
-media/
 .idea/
 .vscode/
 .DS_Store
