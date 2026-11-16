@@ -28,9 +28,12 @@ class EmailVerificationService:
         except signing.BadSignature:
             return None
         user = User.objects.filter(pk=user_id).first()
+
         if user is None:
             return None
+
         user.is_active = True
         user.is_email_verified = True
         user.save(update_fields=['is_active', 'is_email_verified'])
+
         return user
