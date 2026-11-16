@@ -1,5 +1,7 @@
+from django.db import models
+
 from apps.accounts.models.profiles.base import OrganisationProfile
 
 
 class University(OrganisationProfile):
-    pass
+    address = models.CharField(max_length=300, blank=True, default="")
