@@ -38,7 +38,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'django_countries',
-    'apps.accounts'
+    'apps.accounts',
+    'apps.institutions',
 ]
 
 AUTH_USER_MODEL = 'accounts.User'
