@@ -1,5 +1,39 @@
 from django.urls import path
 
-urlpatterns = [
+from apps.accounts.views.register import (
+    ProfessionalRegisterView,
+    StudentRegisterView,
+    UniversityRegisterView,
+    ConfirmEmailView,
+    VerifyEmailView
+)
 
+app_name = 'accounts'
+
+urlpatterns = [
+    path(
+        'register/student/<str:token>/',
+        StudentRegisterView.as_view(),
+        name='register_student'
+    ),
+    path(
+        'register/university/<str:token>/',
+        UniversityRegisterView.as_view(),
+        name='register_university'
+    ),
+    path(
+        'register/professional/<str:token>/',
+        ProfessionalRegisterView.as_view(),
+        name='register_professional'
+    ),
+    path(
+        'verify-email/',
+        VerifyEmailView.as_view(),
+        name='verify_email'
+    ),
+    path(
+        'confirm-email/<str:token>/',
+        ConfirmEmailView.as_view(),
+        name='confirm_email'
+    )
 ]
