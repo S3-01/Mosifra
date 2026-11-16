@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - MOSIFRA{% endblock %}
+
+{% block content %}
+    <main>
+        <h1>Dashboard</h1>
+        <p>Welcome, {{ user.get_full_name|default:user.username }}.</p>
+    </main>
+{% endblock %}

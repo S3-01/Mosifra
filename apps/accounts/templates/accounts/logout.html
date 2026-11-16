@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Déconnexion - MOSIFRA</title>
+</head>
+<body>
+    <main>
+        <h1>Déconnexion</h1>
+        <p>Voulez-vous vraiment vous déconnecter ?</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit">Se déconnecter</button>
+            <a href="{% url 'accounts:login' %}">Annuler</a>
+        </form>
+    </main>
+</body>
+</html>

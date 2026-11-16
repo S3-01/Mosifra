@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Invitation temporaire - MOSIFRA</title>
+</head>
+<body>
+    <main>
+        <h1>Lien d'inscription temporaire</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Générer le lien</button>
+        </form>
+
+        {% if invitation_url %}
+            <h2>Lien généré</h2>
+            <p><a href="{{ invitation_url }}">{{ invitation_url }}</a></p>
+        {% endif %}
+    </main>
+</body>
+</html>

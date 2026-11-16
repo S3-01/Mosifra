@@ -7,10 +7,24 @@ from apps.accounts.views.register import (
     ConfirmEmailView,
     VerifyEmailView
 )
+from apps.accounts.views.login import (
+    AccountLoginView,
+    AccountLogoutView,
+    AccountHomeView,
+    TemporaryInvitationView,
+)
 
 app_name = 'accounts'
 
 urlpatterns = [
+    path('login/', AccountLoginView.as_view(), name='login'),
+    path('home/', AccountHomeView.as_view(), name='home'),
+    path('logout/', AccountLogoutView.as_view(), name='logout'),
+    path(
+        'temporary-invitation/',
+        TemporaryInvitationView.as_view(),
+        name='temporary_invitation',
+    ),
     path(
         'register/student/<str:token>/',
         StudentRegisterView.as_view(),

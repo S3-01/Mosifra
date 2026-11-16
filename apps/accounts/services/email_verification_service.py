@@ -31,5 +31,6 @@ class EmailVerificationService:
         if user is None:
             return None
         user.is_active = True
-        user.save(update_fields=['is_active'])
+        user.is_email_verified = True
+        user.save(update_fields=['is_active', 'is_email_verified'])
         return user
