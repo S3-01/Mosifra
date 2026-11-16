@@ -22,7 +22,7 @@ class RegistrationService:
             'organisation_name': cleaned_data['organisation_name'],
             'country': cleaned_data['country'],
             'city': cleaned_data['city'],
-            'website': cleaned_data['website'],
+            'website': cleaned_data['website']
         }
 
     @classmethod
@@ -47,6 +47,6 @@ class RegistrationService:
             user=user,
             manager_first_name=cleaned_data['first_name'],
             manager_last_name=cleaned_data['last_name'],
-            **cls._organisation_fields(cleaned_data),
+            **cls._organisation_fields(cleaned_data)
         )
         return user
