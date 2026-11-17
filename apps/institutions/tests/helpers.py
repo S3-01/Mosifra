@@ -12,6 +12,7 @@ TEST_TEMPLATES = [
                     'django.template.loaders.locmem.Loader',
                     {
                         'institutions/institution_detail.html': '{{ institution.name }}',
+                        'institutions/institution_create.html': '{{ form.errors }}',
                     },
                 ),
             ],

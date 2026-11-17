@@ -1,9 +1,30 @@
 from django.core.exceptions import PermissionDenied
-from django.views.generic import DetailView
+from django.shortcuts import redirect
+from django.views.generic import DetailView, FormView
 
 from apps.accounts.mixins import RoleRequiredMixin
 from apps.accounts.models import Role
+from apps.institutions.forms.institution import InstitutionCreationForm
 from apps.institutions.models import Institution
+from apps.institutions.services.institution_service import InstitutionService
+
+
+class InstitutionCreateView(RoleRequiredMixin, FormView):
+    form_class = InstitutionCreationForm
+    template_name = 'institutions/institution_create.html'
+    allowed_roles = [Role.CITEF]
+
+    def form_valid(self, form):
+        """
+        Create the institution and the account of its manager.
+
+        :param form: validated institution creation form.
+        :type form: InstitutionCreationForm
+        :return: redirect to the page of the created institution.
+        :rtype: django.http.HttpResponseRedirect
+        """
+        institution = InstitutionService.create_institution(form.cleaned_data)
+        return redirect('institutions:detail', pk=institution.pk)
 
 
 class InstitutionDetailView(RoleRequiredMixin, DetailView):
