@@ -1,4 +1,4 @@
-from apps.accounts.models.profiles.base import MosifraProfile
+from apps.accounts.models.profiles.base_profiles import MosifraProfile
 
 
 class Student(MosifraProfile):

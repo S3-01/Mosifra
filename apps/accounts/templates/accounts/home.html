@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Accueil - MOSIFRA</title>
+</head>
+<body>
+    <main>
+        <h1>Bienvenue {{ user.first_name }}</h1>
+        <p>Vous êtes connecté avec {{ user.email }}.</p>
+        <form method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+            <button type="submit">Se déconnecter</button>
+        </form>
+    </main>
+</body>
+</html>
