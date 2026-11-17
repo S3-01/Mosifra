@@ -13,6 +13,7 @@ TEST_TEMPLATES = [
                     {
                         'institutions/institution_detail.html': '{{ institution.name }}',
                         'institutions/institution_create.html': '{{ form.errors }}',
+                        'institutions/manager_activation.html': '{{ form.errors }}',
                     },
                 ),
             ],

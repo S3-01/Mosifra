@@ -1,8 +1,10 @@
+from django.core import mail
 from django.test import TestCase, override_settings
 from django.urls import reverse
 
 from apps.accounts.models import Role, University, User
 from apps.institutions.models import Institution
+from apps.institutions.services.manager_activation_service import ManagerActivationService
 
 from .helpers import PASSWORD, TEST_TEMPLATES, create_user
 
@@ -84,6 +86,15 @@ class InstitutionCreateViewTests(TestCase):
         university = University.objects.get(user=manager)
         self.assertEqual(university.organisation_name, 'New University')
         self.assertEqual(university.city, 'Lyon')
+
+    def test_manager_receives_the_activation_email(self):
+        self.login('citef@test.com', Role.CITEF)
+
+        self.client.post(self.url, VALID_DATA)
+
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(mail.outbox[0].to, ['jane.doe@new-university.org'])
+        self.assertEqual(mail.outbox[0].subject, ManagerActivationService.EMAIL_SUBJECT)
 
     def test_existing_email_is_refused(self):
         self.login('citef@test.com', Role.CITEF)

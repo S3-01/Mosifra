@@ -7,6 +7,7 @@ from apps.accounts.models import Role
 from apps.institutions.forms.institution import InstitutionCreationForm
 from apps.institutions.models import Institution
 from apps.institutions.services.institution_service import InstitutionService
+from apps.institutions.services.manager_activation_service import ManagerActivationService
 
 
 class InstitutionCreateView(RoleRequiredMixin, FormView):
@@ -16,7 +17,8 @@ class InstitutionCreateView(RoleRequiredMixin, FormView):
 
     def form_valid(self, form):
         """
-        Create the institution and the account of its manager.
+        Create the institution and the account of its manager, then email the manager
+        the link to activate their account.
 
         :param form: validated institution creation form.
         :type form: InstitutionCreationForm
@@ -24,6 +26,7 @@ class InstitutionCreateView(RoleRequiredMixin, FormView):
         :rtype: django.http.HttpResponseRedirect
         """
         institution = InstitutionService.create_institution(form.cleaned_data)
+        ManagerActivationService.send_activation(self.request, institution.manager)
         return redirect('institutions:detail', pk=institution.pk)
 
 
