@@ -23,13 +23,15 @@ The stack is Django with PostgreSQL, run through Docker Compose.
 | Application | Description | Documentation |
 |---|---|---|
 | `accounts` | User model, role profiles and invitation-based registration with email confirmation | [docs/accounts/doc.md](accounts/doc.md) |
+| `institutions` | Institution creation by CITEF with its manager account, manager activation and institution record | [docs/institutions/doc.md](institutions/doc.md) |
 
 ## Project layout
 
 ```
 .
 ├── apps/           Django applications, one folder per application
-│   └── accounts/
+│   ├── accounts/
+│   └── institutions/
 ├── config/         project settings and root URL configuration
 ├── docker/         Docker Compose configuration (compose.yaml)
 ├── docs/           documentation (this folder)
