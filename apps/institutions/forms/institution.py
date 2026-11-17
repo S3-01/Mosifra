@@ -8,9 +8,9 @@ class InstitutionCreationForm(forms.Form):
     organisation_name = forms.CharField(
         label='Organisation name',
         required=True,
-        max_length=200
+        max_length=150
         )
-    
+
     website = forms.URLField( 
         label='Website',
         required=False,
@@ -27,7 +27,7 @@ class InstitutionCreationForm(forms.Form):
     address = forms.CharField(
         label='Address',
         required=True,
-        max_length=300
+        max_length=255
     )
 
     first_name = forms.CharField(
@@ -50,5 +50,3 @@ class InstitutionCreationForm(forms.Form):
         if User.objects.filter(email=email).exists():
             raise ValidationError("A user with that email already exists.")
         return email
-
-    
