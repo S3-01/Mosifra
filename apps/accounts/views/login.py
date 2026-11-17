@@ -62,4 +62,4 @@ class AccountLogoutView(View):
 
     def post(self, request):
         logout(request)
-        return redirect("accounts:login")
+        return redirect("home")

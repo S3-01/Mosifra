@@ -12,6 +12,14 @@ class EmailVerificationService:
 
     @classmethod
     def send_verification(cls, request, user):
+        """
+        Email a confirmation link to a newly registered user.
+
+        :param request: current request, used to build the absolute URL.
+        :type request: django.http.HttpRequest
+        :param user: user whose email address must be confirmed.
+        :type user: User
+        """
         token = signing.dumps(str(user.pk), salt=cls.SALT)
         url = request.build_absolute_uri(reverse('accounts:confirm_email', args=[token]))
         send_mail(
@@ -23,6 +31,17 @@ class EmailVerificationService:
 
     @classmethod
     def confirm(cls, token):
+        """
+        Confirm an email address from a token.
+
+        Activates the account and marks its email address as verified.
+
+        :param token: token taken from the confirmation URL.
+        :type token: str
+        :return: the activated user, or None if the token is invalid or expired, or if the
+            user no longer exists.
+        :rtype: User | None
+        """
         try:
             user_id = signing.loads(token, salt=cls.SALT, max_age=cls.MAX_AGE_SECONDS)
         except signing.BadSignature:

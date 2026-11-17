@@ -1,0 +1,141 @@
+# `accounts` application
+
+[← Back to the main documentation](../doc.md)
+
+Account management for Mosifra: user model, role profiles and invitation-based registration with email confirmation. Login is not covered here.
+
+## Contents
+
+- [Overview](#overview)
+- [Structure](#structure)
+- [Models](#models)
+- [Registration flow](#registration-flow)
+- [URLs](#urls)
+- [Services](#services)
+- [Design choices](#design-choices)
+- [Required configuration](#required-configuration)
+- [Generating an invitation link by hand](#generating-an-invitation-link-by-hand)
+- [Tests](#tests)
+
+## Overview
+
+There are four roles, defined in [models/role.py](../../apps/accounts/models/role.py): `student`, `university`, `professional` and `citef`. A single `User` model holds the identity (email, password, role), and each registrable role has a profile linked with a one-to-one relation for its own data.
+
+Nobody registers freely: an invitation link, sent to the invited person's email address, is required.
+
+## Structure
+
+| Path | Purpose |
+|---|---|
+| [models/role.py](../../apps/accounts/models/role.py) | available roles |
+| [models/user.py](../../apps/accounts/models/user.py) | user model |
+| [models/profiles/](../../apps/accounts/models/profiles) | `Student`, `University`, `Professional` and their abstract bases |
+| [forms/registration.py](../../apps/accounts/forms/registration.py) | registration forms |
+| [services/invitation_service.py](../../apps/accounts/services/invitation_service.py) | creation, sending and reading of invitations |
+| [services/registration_service.py](../../apps/accounts/services/registration_service.py) | creation of the account and its profile |
+| [services/email_verification_service.py](../../apps/accounts/services/email_verification_service.py) | sending and checking of the confirmation link |
+| [views/register.py](../../apps/accounts/views/register.py) | registration, verification and confirmation views |
+| [templates/accounts/](../../apps/accounts/templates/accounts) | HTML pages |
+| [tests/](../../apps/accounts/tests) | unit and view tests |
+
+Each layer has one job: the form validates the input, the view checks the context of the request, the service writes to the database.
+
+## Models
+
+| Model | Content |
+|---|---|
+| `User` | UUID, unique email (account identifier), `role`, `is_email_verified` |
+| `Student` | student profile, no specific field for now |
+| `University` | `organisation_name`, `country`, `city`, `website` |
+| `Professional` | `organisation_name`, `country`, `city`, `website` |
+
+- Each profile is linked to its `User` by a `OneToOneField`. Navigation goes both ways: `user.student`, `user.university`, `user.professional` and `profile.user`.
+- Deleting a `User` deletes its profile.
+- `country` is a `CountryField` (django-countries): it stores a two-letter ISO code such as `FR`.
+- `website` is optional and is an empty string when not provided.
+
+## Registration flow
+
+1. An authorised person calls `InvitationService.send_invitation(request, email, role)`. A signed link holding the email and the role is sent by email. It is valid for 7 days.
+2. The invited person opens `register/<role>/<token>/`. The view reads the token and displays the form of the role, with the email shown but not editable.
+3. On submission, the form validates the first name, the last name and the password. The service creates the inactive `User` and its profile in a single transaction.
+4. The view sends the confirmation link and redirects to `verify-email/`.
+5. Clicking `confirm-email/<token>/` activates the account (`is_active` and `is_email_verified`) and redirects to the login page. The link is valid for 30 minutes.
+
+An unconfirmed account stays inactive.
+
+### Cases answered with a 404
+
+- invitation token invalid, altered or expired;
+- token role different from the role of the page (a student link does not work on the university page);
+- email already used by an account;
+- confirmation token invalid or expired, or user deleted in the meantime.
+
+## URLs
+
+All routes belong to the `accounts` namespace and are mounted under `/accounts/`.
+
+| Route | Name | Purpose |
+|---|---|---|
+| `register/student/<token>/` | `accounts:register_student` | student registration |
+| `register/university/<token>/` | `accounts:register_university` | university registration |
+| `register/professional/<token>/` | `accounts:register_professional` | professional registration |
+| `verify-email/` | `accounts:verify_email` | "check your mailbox" page |
+| `confirm-email/<token>/` | `accounts:confirm_email` | target of the confirmation link |
+
+## Services
+
+| Service | Methods |
+|---|---|
+| `InvitationService` | `build_token`, `read_token`, `build_url`, `send_invitation` |
+| `RegistrationService` | `register_student`, `register_university`, `register_professional` |
+| `EmailVerificationService` | `send_verification`, `confirm` |
+
+- `build_url` and `send_invitation` raise a `ValueError` for a role without a registration page (`citef`).
+- `read_token` and `confirm` return `None` when the token is invalid or expired.
+- The `RegistrationService` methods raise an `IntegrityError` when the email already exists, and never leave a half-created account.
+- The validity of the links is set by the `MAX_AGE_SECONDS` constant of `InvitationService` and `EmailVerificationService`.
+
+## Design choices
+
+- **Signed tokens** (`django.core.signing`): nothing is stored in the database for invitations or confirmations, and the signature handles the expiration.
+- **Role and email outside the form**: they come from the token, so the user cannot change them when submitting.
+- **Services**: the business logic lives outside the views, so it can be tested without going through HTTP.
+
+## Required configuration
+
+- `AUTH_USER_MODEL = 'accounts.User'`
+- `django_countries` and `apps.accounts` in `INSTALLED_APPS`
+- an `EMAIL_BACKEND`: in development, the console backend prints the emails in the logs of the `web` container.
+
+## Generating an invitation link by hand
+
+```
+docker compose --env-file .env -f docker/compose.yaml exec web python manage.py shell
+```
+
+```python
+from django.test import RequestFactory
+from apps.accounts.models import Role
+from apps.accounts.services.invitation_service import InvitationService
+
+request = RequestFactory().get('/', HTTP_HOST='localhost:8000')
+InvitationService.build_url(request, 'invited@example.com', Role.STUDENT)
+```
+
+## Tests
+
+```
+docker compose --env-file .env -f docker/compose.yaml exec web python manage.py test apps.accounts
+```
+
+| File | Covers |
+|---|---|
+| `test_models.py` | uniqueness of the email and the UUID, cascade deletion, single profile, role |
+| `test_forms.py` | validation of the registration forms |
+| `test_invitation_service.py` | `InvitationService` |
+| `test_registration.py` | `RegistrationService` |
+| `test_email_verification_service.py` | `EmailVerificationService` |
+| `test_views.py` | registration, verification and confirmation pages |
+
+[← Back to the main documentation](../doc.md)

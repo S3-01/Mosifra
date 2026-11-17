@@ -27,6 +27,15 @@ class BaseRegistrationForm(forms.Form):
     )
 
     def clean(self) -> dict[str, Any] | None:
+        """
+        Validate the password fields together.
+
+        Adds an error on ``password_confirmation`` when the two passwords differ, otherwise
+        runs the Django password validators on ``password``.
+
+        :return: the cleaned data.
+        :rtype: dict[str, Any] | None
+        """
         cleaned_data = super().clean()
         password = cleaned_data.get('password')
         confirmation = cleaned_data.get('password_confirmation')
