@@ -1,6 +1,7 @@
 from django.core import signing
 from django.core.mail import send_mail
 from django.urls import reverse
+from django.utils.translation import gettext_lazy as _
 
 from apps.accounts.models import User
 
@@ -8,7 +9,11 @@ from apps.accounts.models import User
 class EmailVerificationService:
     SALT = 'accounts.email_verification'
     MAX_AGE_SECONDS = 1800
-    EMAIL_SUBJECT = 'Confirm your email'
+    EMAIL_SUBJECT = _('Confirm your email')
+    EMAIL_BODY = _(
+        'If you did not request this, do not click the link below.\n'
+        'To confirm the creation of your account: %(url)s'
+    )
 
     @classmethod
     def send_verification(cls, request, user):
@@ -24,7 +29,7 @@ class EmailVerificationService:
         url = request.build_absolute_uri(reverse('accounts:confirm_email', args=[token]))
         send_mail(
             subject=cls.EMAIL_SUBJECT,
-            message=f'If you\'re not initiator of this request do not click on the link bellow\n-> To confirm the creation of your account : {url}',
+            message=cls.EMAIL_BODY % {'url': url},
             from_email=None,
             recipient_list=[user.email],
         )

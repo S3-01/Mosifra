@@ -19,6 +19,7 @@ from django.urls import path, include
 from config import views
 
 urlpatterns = [
+    path('i18n/', include('django.conf.urls.i18n')),
     path("", views.home, name="home"),
     path('admin/', admin.site.urls),
     path("accounts/", include("apps.accounts.urls")),

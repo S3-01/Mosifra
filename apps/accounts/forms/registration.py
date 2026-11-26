@@ -4,24 +4,25 @@ from django import forms
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from django_countries.fields import CountryField
+from django.utils.translation import gettext_lazy as _
 
 
 class BaseRegistrationForm(forms.Form):
     first_name = forms.CharField(
-        label='First name',
+        label=_('First name'),
         required=True
     )
     last_name = forms.CharField(
-        label='Last name',
+        label=_('Last name'),
         required=True
     )
     password = forms.CharField(
-        label='Password',
+        label=_('Password'),
         widget=forms.PasswordInput(),
         required=True
     )
     password_confirmation = forms.CharField(
-        label='Confirm your password',
+        label=_('Confirm your password'),
         widget=forms.PasswordInput(),
         required=True
     )
@@ -41,7 +42,7 @@ class BaseRegistrationForm(forms.Form):
         confirmation = cleaned_data.get('password_confirmation')
 
         if password and confirmation and password != confirmation:
-            self.add_error('password_confirmation', 'Passwords do not match.')
+            self.add_error('password_confirmation', _('Passwords do not match.'))
         elif password:
             try:
                 validate_password(password)
@@ -53,18 +54,18 @@ class BaseRegistrationForm(forms.Form):
 
 class OrganisationRegistrationForm(BaseRegistrationForm):
     organisation_name = forms.CharField(
-        label='Organisation name',
+        label=_('Organisation name'),
         max_length=200,
         required=True
     )
-    country = CountryField(blank_label='Select a country').formfield(label='Country')
+    country = CountryField(blank_label=_('Select a country')).formfield(label=_('Country'))
     city = forms.CharField(
-        label='City',
+        label=_('City'),
         max_length=200,
         required=True
     )
     website = forms.URLField(
-        label='Website',
+        label=_('Website'),
         required=False
     )
 
