@@ -1,3 +1,4 @@
+from django.template import response
 from django.test import TestCase
 from django.urls import reverse
 
@@ -54,7 +55,7 @@ class AuthenticationTests(TestCase):
 
         response = self.client.post(reverse("accounts:logout"))
 
-        self.assertRedirects(response, reverse("accounts:login"))
+        self.assertRedirects(response, reverse("home"))
         home_response = self.client.get(reverse("accounts:home"))
         self.assertRedirects(
             home_response,

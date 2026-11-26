@@ -75,7 +75,7 @@ TEMPLATES = [
 
 LOGIN_URL = 'accounts:login'
 LOGIN_REDIRECT_URL = 'accounts:home'
-LOGOUT_REDIRECT_URL = 'accounts:login'
+LOGOUT_REDIRECT_URL = 'home'
 
 WSGI_APPLICATION = 'config.wsgi.application'
 
