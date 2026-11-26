@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ institution.name }} - MOSIFRA</title>
+</head>
+<body>
+    <main>
+        <h1>{{ institution.name }}</h1>
+
+        <h2>Organisation</h2>
+        <dl>
+            <dt>Website</dt>
+            <dd>
+                {% if institution.website %}
+                    <a href="{{ institution.website }}">{{ institution.website }}</a>
+                {% else %}
+                    Not provided
+                {% endif %}
+            </dd>
+            <dt>Country</dt>
+            <dd>{{ institution.country.name }}</dd>
+            <dt>City</dt>
+            <dd>{{ institution.city }}</dd>
+            <dt>Address</dt>
+            <dd>{{ institution.address }}</dd>
+            <dt>Created on</dt>
+            <dd>{{ institution.created_at|date:"Y-m-d" }}</dd>
+        </dl>
+
+        <h2>Manager</h2>
+        <dl>
+            <dt>Name</dt>
+            <dd>{{ institution.manager.first_name }} {{ institution.manager.last_name }}</dd>
+            <dt>Email</dt>
+            <dd>{{ institution.manager.email }}</dd>
+            <dt>Account</dt>
+            <dd>
+                {% if institution.manager.is_active %}
+                    Active
+                {% else %}
+                    Waiting for activation
+                {% endif %}
+            </dd>
+        </dl>
+
+        <p><a href="{% url 'accounts:home' %}">Back to home</a></p>
+    </main>
+</body>
+</html>
