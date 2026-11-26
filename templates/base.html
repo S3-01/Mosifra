@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}MOSIFRA{% endblock %}</title>
+</head>
+<body>
+    {% if user.is_authenticated %}
+        <header>
+            <nav aria-label="Administration navigation">
+                <a href="{% url 'accounts:dashboard' %}">Dashboard</a>
+                <a href="{% url 'institutions:list' %}">Institutions</a>
+                <a href="{% url 'accounts:admin_section' 'students' %}">Students</a>
+                <a href="{% url 'accounts:admin_section' 'companies' %}">Companies</a>
+                <a href="{% url 'accounts:admin_section' 'internships' %}">Internships</a>
+                <a href="{% url 'accounts:admin_section' 'applications' %}">Applications</a>
+                <a href="{% url 'accounts:admin_section' 'notifications' %}">Notifications</a>
+                <a href="{% url 'accounts:admin_section' 'support' %}">Support</a>
+                <a href="{% url 'accounts:logout' %}">Log out</a>
+            </nav>
+        </header>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+</body>
+</html>

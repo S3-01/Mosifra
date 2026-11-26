@@ -13,12 +13,22 @@ from apps.accounts.views.login import (
     AccountHomeView,
     TemporaryInvitationView,
 )
+from apps.accounts.views.administration import (
+    AdminDashboardView,
+    AdminSectionView,
+)
 
 app_name = 'accounts'
 
 urlpatterns = [
     path('login/', AccountLoginView.as_view(), name='login'),
     path('home/', AccountHomeView.as_view(), name='home'),
+    path('dashboard/', AdminDashboardView.as_view(), name='dashboard'),
+    path(
+        'admin-section/<slug:section_name>/',
+        AdminSectionView.as_view(),
+        name='admin_section',
+    ),
     path('logout/', AccountLogoutView.as_view(), name='logout'),
     path(
         'temporary-invitation/',
