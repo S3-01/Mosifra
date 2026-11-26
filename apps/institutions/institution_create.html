@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create an institution - MOSIFRA</title>
+</head>
+<body>
+    <main>
+        <h1>Create an institution</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            <fieldset>
+                <legend>Organisation</legend>
+                {{ form.organisation_name.as_field_group }}
+                {{ form.website.as_field_group }}
+                {{ form.country.as_field_group }}
+                {{ form.city.as_field_group }}
+                {{ form.address.as_field_group }}
+            </fieldset>
+
+            <fieldset>
+                <legend>Manager</legend>
+                {{ form.first_name.as_field_group }}
+                {{ form.last_name.as_field_group }}
+                {{ form.email.as_field_group }}
+            </fieldset>
+
+            <button type="submit">Create the institution</button>
+        </form>
+        <p><a href="{% url 'accounts:home' %}">Back to home</a></p>
+    </main>
+</body>
+</html>
