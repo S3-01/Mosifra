@@ -1,9 +1,9 @@
-<!DOCTYPE html>
-<html lang="fr">
+{% load i18n %}{% get_current_language as LANGUAGE_CODE %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Page non trouvée - 404</title>
+    <title>{% trans "Page not found" %} - 404</title>
     <style>
         * {
             margin: 0;
@@ -72,9 +72,9 @@
 
     <div class="container">
         <div class="error-code">404</div>
-        <h1>Oups ! Page introuvable</h1>
-        <p>La page que vous recherchez a peut-être été supprimée, a changé de nom ou est temporairement indisponible.</p>
-        <a href="/" class="btn">Retour à l'accueil</a>
+        <h1>{% trans "Oops! Page not found." %}</h1>
+        <p>{% trans "The page you are looking for might have been removed, had its name changed, or is temporarily unavailable." %}</p>
+        <a href="/" class="btn">{% trans "Back to home" %}</a>
     </div>
 
 </body>

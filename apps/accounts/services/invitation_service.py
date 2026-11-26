@@ -1,6 +1,7 @@
 from django.core.mail import send_mail
 from django.core import signing
 from django.urls import reverse
+from django.utils.translation import gettext_lazy as _
 
 from apps.accounts.models import Role
 
@@ -13,7 +14,8 @@ class InvitationService:
         Role.UNIVERSITY: 'accounts:register_university',
         Role.PROFESSIONAL: 'accounts:register_professional',
     }
-    EMAIL_SUBJECT = 'Invitation to join Mosifra'
+    EMAIL_SUBJECT = _('Invitation to join Mosifra')
+    EMAIL_BODY = _('Create your account using this link : %(url)s')
 
     @classmethod
     def build_url(cls, request, email, role):
@@ -51,7 +53,7 @@ class InvitationService:
         url = cls.build_url(request, email, role)
         send_mail(
             subject=cls.EMAIL_SUBJECT,
-            message=f'Create your account using this link : {url}',
+            message=cls.EMAIL_BODY % {'url': url},
             from_email=None,
             recipient_list=[email],
         )

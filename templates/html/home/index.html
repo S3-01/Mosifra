@@ -1,9 +1,9 @@
-<!DOCTYPE html>
-<html lang="fr">
+{% load i18n %}{% get_current_language as LANGUAGE_CODE %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MOSIFRA - Accueil</title>
+    <title>MOSIFRA</title>
 
     <style>
         * {
@@ -78,26 +78,25 @@
 </head>
 
 <body>
-
+    {% include "accounts/language_selector.html" %}
     <div class="container">
 
         <div class="logo">MOSIFRA</div>
 
-        <h1>Bienvenue sur MOSIFRA</h1>
+        <h1>{% trans "Welcome to Mosifra" %}</h1>
 
         <p>
-            Votre plateforme dédiée à la gestion et à la recherche
-            de stages à l'international.
+            {% trans "Your dedicated platform for managing and searching for international internships." %}
             <br>
-            Connectez-vous pour accéder à votre espace personnel.
+            {% trans "Log in to access your personal space." %}
         </p>
 
-        <a href="/accounts/login/" class="btn">
-            Se connecter
+        <a href={% url 'accounts:login' %} class="btn">
+            {% trans "Login" %}
         </a>
 
         <div class="footer">
-            MOSIFRA - Gestion des stages à l'international
+            MOSIFRA - {% trans "International internship management" %}
         </div>
 
     </div>
