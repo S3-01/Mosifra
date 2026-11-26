@@ -2,13 +2,14 @@
 
 [← Back to the main documentation](../doc.md)
 
-Account management for Mosifra: user model, role profiles and invitation-based registration with email confirmation. Login is not covered here.
+Account management for Mosifra: user model, role profiles, login, administration area and invitation-based registration with email confirmation.
 
 ## Contents
 
 - [Overview](#overview)
 - [Structure](#structure)
 - [Models](#models)
+- [Login and administration](#login-and-administration)
 - [Registration flow](#registration-flow)
 - [URLs](#urls)
 - [Services](#services)
@@ -30,10 +31,13 @@ Nobody registers freely: an invitation link, sent to the invited person's email 
 | [models/role.py](../../apps/accounts/models/role.py) | available roles |
 | [models/user.py](../../apps/accounts/models/user.py) | user model |
 | [models/profiles/](../../apps/accounts/models/profiles) | `Student`, `University`, `Professional` and their abstract bases |
+| [forms/login.py](../../apps/accounts/forms/login.py) | login form |
 | [forms/registration.py](../../apps/accounts/forms/registration.py) | registration forms |
 | [services/invitation_service.py](../../apps/accounts/services/invitation_service.py) | creation, sending and reading of invitations |
 | [services/registration_service.py](../../apps/accounts/services/registration_service.py) | creation of the account and its profile |
 | [services/email_verification_service.py](../../apps/accounts/services/email_verification_service.py) | sending and checking of the confirmation link |
+| [views/login.py](../../apps/accounts/views/login.py) | login, home and logout |
+| [views/administration.py](../../apps/accounts/views/administration.py) | administration dashboard and sections |
 | [views/register.py](../../apps/accounts/views/register.py) | registration, verification and confirmation views |
 | [templates/accounts/](../../apps/accounts/templates/accounts) | HTML pages |
 | [tests/](../../apps/accounts/tests) | unit and view tests |
@@ -54,11 +58,19 @@ Each layer has one job: the form validates the input, the view checks the contex
 - `country` is a `CountryField` (django-countries): it stores a two-letter ISO code such as `FR`.
 - `website` is optional and is an empty string when not provided.
 
+## Login and administration
+
+The login page is available at `/accounts/login/` and accepts the user's email and password. Inactive accounts cannot log in. “Remember me” keeps the session for two days; otherwise, the session expires when the browser is closed. Successful login redirects to `/accounts/home/`. Logout is available at `/accounts/logout/`.
+
+The authenticated navigation provides a dashboard and sections for students, companies, internships, applications, notifications and support. The dashboard welcomes the current user; the other sections currently show placeholder pages. These pages require authentication but do not currently restrict access to staff or superusers.
+
+The navigation also links to the institution list at `/institutions/`; see the [`institutions` documentation](../institutions/doc.md).
+
 ## Registration flow
 
 1. An authorised person calls `InvitationService.send_invitation(request, email, role)`. A signed link holding the email and the role is sent by email. It is valid for 7 days.
 2. The invited person opens `register/<role>/<token>/`. The view reads the token and displays the form of the role, with the email shown but not editable.
-3. On submission, the form validates the first name, the last name and the password. The service creates the inactive `User` and its profile in a single transaction.
+3. On submission, the form validates the first name, the last name and the password. University and professional registration forms also collect organisation name, country, city and an optional website. The service creates the inactive `User` and its profile in a single transaction.
 4. The view sends the confirmation link and redirects to `verify-email/`.
 5. Clicking `confirm-email/<token>/` activates the account (`is_active` and `is_email_verified`) and redirects to the login page. The link is valid for 30 minutes.
 
@@ -77,6 +89,11 @@ All routes belong to the `accounts` namespace and are mounted under `/accounts/`
 
 | Route | Name | Purpose |
 |---|---|---|
+| `login/` | `accounts:login` | login page |
+| `home/` | `accounts:home` | authenticated user's home page |
+| `dashboard/` | `accounts:dashboard` | administration dashboard |
+| `admin-section/<section_name>/` | `accounts:admin_section` | administration placeholder section |
+| `logout/` | `accounts:logout` | logout confirmation and action |
 | `register/student/<token>/` | `accounts:register_student` | student registration |
 | `register/university/<token>/` | `accounts:register_university` | university registration |
 | `register/professional/<token>/` | `accounts:register_professional` | professional registration |
@@ -136,6 +153,7 @@ docker compose --env-file .env -f docker/compose.yaml exec web python manage.py 
 | `test_invitation_service.py` | `InvitationService` |
 | `test_registration.py` | `RegistrationService` |
 | `test_email_verification_service.py` | `EmailVerificationService` |
+| `test_authentication.py` | login, session expiry and redirects |
 | `test_views.py` | registration, verification and confirmation pages |
 
 [← Back to the main documentation](../doc.md)

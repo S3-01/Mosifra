@@ -23,6 +23,7 @@ The stack is Django with PostgreSQL, run through Docker Compose.
 | Application | Description | Documentation |
 |---|---|---|
 | `accounts` | User model, role profiles and invitation-based registration with email confirmation | [docs/accounts/doc.md](accounts/doc.md) |
+| `institutions` | Institution model and authenticated institution list | [docs/institutions/doc.md](institutions/doc.md) |
 
 ## Project layout
 
