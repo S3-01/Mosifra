@@ -41,11 +41,12 @@ The role check used by the views is `RoleRequiredMixin`, in [apps/accounts/mixin
 
 | Model | Content |
 |---|---|
-| `Institution` | `name`, `domain`, `address`, `manager`, `created_at`, `updated_at` |
+| `Institution` | `name`, `website`, `country`, `city`, `address`, `manager`, `created_at`, `updated_at` |
 
-- `manager` is a `OneToOneField` to `User`: `institution.manager` and `user.institution`.
+- `manager` is a `OneToOneField` to `User`: `institution.manager` and `user.institution`. It is required.
 - A manager cannot be deleted while their institution exists (`on_delete=PROTECT`).
-- `domain` holds the website given in the creation form. It is an empty string when not provided.
+- `website` holds the website given in the creation form. It is an empty string when not provided.
+- `country` is a `CountryField` (`django-countries`) and stores the two-letter country code.
 - Institutions are ordered by name.
 
 ## Creation flow
@@ -102,7 +103,7 @@ All routes belong to the `institutions` namespace and are mounted under `/instit
 
 ## Required configuration
 
-- `apps.institutions` in `INSTALLED_APPS`
+- `apps.institutions` and `django_countries` in `INSTALLED_APPS`
 - `path("institutions/", include("apps.institutions.urls"))` in [config/urls.py](../../config/urls.py)
 - an `EMAIL_BACKEND`: in development, the console backend prints the activation email in the logs of the `web` container.
 
