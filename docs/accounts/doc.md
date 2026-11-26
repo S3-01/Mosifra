@@ -14,6 +14,7 @@ Account management for Mosifra: user model, role profiles, login, administration
 - [URLs](#urls)
 - [Services](#services)
 - [Design choices](#design-choices)
+- [Translations](#translations)
 - [Required configuration](#required-configuration)
 - [Generating an invitation link by hand](#generating-an-invitation-link-by-hand)
 - [Tests](#tests)
@@ -119,10 +120,23 @@ All routes belong to the `accounts` namespace and are mounted under `/accounts/`
 - **Role and email outside the form**: they come from the token, so the user cannot change them when submitting.
 - **Services**: the business logic lives outside the views, so it can be tested without going through HTTP.
 
+## Translations
+
+Every user-facing text of the application is translatable:
+
+| Texts | Where they are written |
+|---|---|
+| form labels and validation messages | [forms/registration.py](../../apps/accounts/forms/registration.py) |
+| subjects and bodies of the emails | the invitation and email verification services |
+| page texts | the templates in [templates/accounts/](../../apps/accounts/templates/accounts) |
+
+The translations are not stored in the application: they live in the shared `language/` folder at the root of the project. See [Internationalisation](../doc.md#internationalisation) in the main documentation to add or update a translation.
+
 ## Required configuration
 
 - `AUTH_USER_MODEL = 'accounts.User'`
 - `django_countries` and `apps.accounts` in `INSTALLED_APPS`
+- `LOCALE_PATHS` and `LocaleMiddleware`, see [Internationalisation](../doc.md#internationalisation)
 - an `EMAIL_BACKEND`: in development, the console backend prints the emails in the logs of the `web` container.
 
 ## Generating an invitation link by hand
