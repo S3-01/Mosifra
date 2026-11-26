@@ -1,9 +1,12 @@
 from django.db import models
 from django.conf import settings
+from django_countries.fields import CountryField
 
 class Institution(models.Model):
     name = models.CharField(max_length=150)
     website = models.URLField(max_length=150, blank=True)
+    country = CountryField()
+    city = models.CharField(max_length=200)
     address = models.CharField(max_length=255)
     manager = models.OneToOneField(
     settings.AUTH_USER_MODEL,

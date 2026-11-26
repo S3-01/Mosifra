@@ -27,6 +27,8 @@ class InstitutionService:
         institution = Institution.objects.create(
             name=cleaned_data['organisation_name'],
             website=cleaned_data['website'],
+            country=cleaned_data['country'],
+            city=cleaned_data['city'],
             address=cleaned_data['address'],
             manager=manager
         )
