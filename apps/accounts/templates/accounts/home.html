@@ -1,25 +1,21 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Accueil - MOSIFRA</title>
-</head>
-<body>
-    <main>
-        <h1>Bienvenue {{ user.first_name }}</h1>
-        <p>Vous êtes connecté avec {{ user.email }}.</p>
+{% extends "base.html" %}
 
+{% block title %}Accueil - MOSIFRA{% endblock %}
+
+{% block content %}
+    <h1>Bienvenue {{ user.first_name }}</h1>
+    <p>Vous êtes connecté avec {{ user.email }}.</p>
+
+    <div class="actions">
         {% if user.role == 'citef' %}
-            <p><a href="{% url 'institutions:create' %}">Créer une institution</a></p>
+            <a class="btn" href="{% url 'institutions:create' %}">Créer une institution</a>
         {% elif user.role == 'university' and user.institution %}
-            <p><a href="{% url 'institutions:detail' user.institution.pk %}">Voir mon institution</a></p>
+            <a class="btn" href="{% url 'institutions:detail' user.institution.pk %}">Voir mon institution</a>
         {% endif %}
 
         <form method="post" action="{% url 'accounts:logout' %}">
             {% csrf_token %}
-            <button type="submit">Se déconnecter</button>
+            <button class="btn-outline" type="submit">Se déconnecter</button>
         </form>
-    </main>
-</body>
-</html>
+    </div>
+{% endblock %}

@@ -1,19 +1,18 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}{% endblock %} - Mosifra</title>
-</head>
-<body>
-    <main>
-        <h1>{% block heading %}{% endblock %}</h1>
-        <p>Email: <strong>{{ email }}</strong></p>
-        <form method="post">
-            {% csrf_token %}
-            {{ form.as_p }}
+{% extends "base.html" %}
+
+{% block lang %}en{% endblock %}
+
+{% block content %}
+    <h1>{% block heading %}{% endblock %}</h1>
+    <p>Email: <strong>{{ email }}</strong></p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div class="fields">
+            {{ form.as_div }}
+        </div>
+        <div class="actions">
             <button type="submit">Create my account</button>
-        </form>
-    </main>
-</body>
-</html>
+        </div>
+    </form>
+{% endblock %}

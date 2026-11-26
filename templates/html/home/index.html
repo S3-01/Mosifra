@@ -1,106 +1,19 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MOSIFRA - Accueil</title>
+{% extends "base.html" %}
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+{% block title %}MOSIFRA - Accueil{% endblock %}
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: oldlace;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+{% block main_class %} class="centered"{% endblock %}
 
-        .container {
-            text-align: center;
-            background-color: #fffaf1;
-            padding: 3.5rem 3rem;
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            max-width: 500px;
-            width: 90%;
-        }
-
-        .logo {
-            font-size: 3rem;
-            font-weight: 800;
-            color: #c61f32;
-            letter-spacing: 2px;
-            margin-bottom: 1rem;
-        }
-
-        h1 {
-            font-size: 1.7rem;
-            color: #e0263c;
-            margin-bottom: 1rem;
-        }
-
-        p {
-            font-size: 0.95rem;
-            color: #666;
-            line-height: 1.6;
-            margin-bottom: 2rem;
-        }
-
-        .btn {
-            display: inline-block;
-            background-color: #e0263c;
-            color: #ffffff;
-            text-decoration: none;
-            padding: 0.85rem 2rem;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 1rem;
-            transition: background-color 0.3s ease, transform 0.2s ease;
-        }
-
-        .btn:hover {
-            background-color: #b01d2f;
-            transform: translateY(-2px);
-        }
-
-        .footer {
-            margin-top: 2.5rem;
-            font-size: 0.8rem;
-            color: #999;
-        }
-    </style>
-</head>
-
-<body>
-
-    <div class="container">
-
-        <div class="logo">MOSIFRA</div>
-
-        <h1>Bienvenue sur MOSIFRA</h1>
-
-        <p>
-            Votre plateforme dédiée à la gestion et à la recherche
-            de stages à l'international.
-            <br>
-            Connectez-vous pour accéder à votre espace personnel.
-        </p>
-
-        <a href="/accounts/login/" class="btn">
-            Se connecter
-        </a>
-
-        <div class="footer">
-            MOSIFRA - Gestion des stages à l'international
-        </div>
-
+{% block content %}
+    <p class="display">MOSIFRA</p>
+    <h1>Bienvenue sur MOSIFRA</h1>
+    <p>
+        Votre plateforme dédiée à la gestion et à la recherche de stages à l'international.
+        <br>
+        Connectez-vous pour accéder à votre espace personnel.
+    </p>
+    <div class="actions">
+        <a class="btn" href="{% url 'accounts:login' %}">Se connecter</a>
     </div>
-
-</body>
-</html>
+    <p class="footer">MOSIFRA - Gestion des stages à l'international</p>
+{% endblock %}

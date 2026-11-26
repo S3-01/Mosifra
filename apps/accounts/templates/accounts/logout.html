@@ -1,19 +1,17 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Déconnexion - MOSIFRA</title>
-</head>
-<body>
-    <main>
-        <h1>Déconnexion</h1>
-        <p>Voulez-vous vraiment vous déconnecter ?</p>
-        <form method="post">
-            {% csrf_token %}
+{% extends "base.html" %}
+
+{% block title %}Déconnexion - MOSIFRA{% endblock %}
+
+{% block main_class %} class="centered"{% endblock %}
+
+{% block content %}
+    <h1>Déconnexion</h1>
+    <p>Voulez-vous vraiment vous déconnecter ?</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="actions">
             <button type="submit">Se déconnecter</button>
-            <a href="{% url 'accounts:login' %}">Annuler</a>
-        </form>
-    </main>
-</body>
-</html>
+            <a class="btn btn-outline" href="{% url 'accounts:login' %}">Annuler</a>
+        </div>
+    </form>
+{% endblock %}
