@@ -34,10 +34,12 @@ def create_user(email, role):
     )
 
 
-def create_institution(name, manager=None):
+def create_institution(name, manager):
     return Institution.objects.create(
         name=name,
-        domain='https://institution.org',
+        website='https://institution.org',
+        country='FR',
+        city='Paris',
         address='1 Test Street',
         manager=manager,
     )

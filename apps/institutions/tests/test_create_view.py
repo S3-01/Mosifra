@@ -72,7 +72,9 @@ class InstitutionCreateViewTests(TestCase):
             fetch_redirect_response=False,
         )
         self.assertEqual(institution.name, 'New University')
-        self.assertEqual(institution.domain, 'https://new-university.org')
+        self.assertEqual(institution.website, 'https://new-university.org')
+        self.assertEqual(institution.country, 'FR')
+        self.assertEqual(institution.city, 'Lyon')
         self.assertEqual(institution.address, '10 University Road')
 
         manager = institution.manager

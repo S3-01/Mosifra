@@ -1,6 +1,7 @@
-from django.db import models
 from django.conf import settings
+from django.db import models
 from django_countries.fields import CountryField
+
 
 class Institution(models.Model):
     name = models.CharField(max_length=150)
@@ -9,11 +10,9 @@ class Institution(models.Model):
     city = models.CharField(max_length=200)
     address = models.CharField(max_length=255)
     manager = models.OneToOneField(
-    settings.AUTH_USER_MODEL,
-    on_delete=models.PROTECT,
-    related_name='institution',
-    null=True,
-    blank=True,
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        related_name='institution',
     )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
