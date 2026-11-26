@@ -3,7 +3,7 @@ from django.conf import settings
 
 class Institution(models.Model):
     name = models.CharField(max_length=150)
-    domain = models.CharField(max_length=150)
+    website = models.URLField(max_length=150, blank=True)
     address = models.CharField(max_length=255)
     manager = models.OneToOneField(
     settings.AUTH_USER_MODEL,

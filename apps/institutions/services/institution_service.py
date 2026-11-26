@@ -26,7 +26,7 @@ class InstitutionService:
         manager = RegistrationService.register_university(cleaned_data['email'], data)
         institution = Institution.objects.create(
             name=cleaned_data['organisation_name'],
-            domain=cleaned_data['website'],
+            website=cleaned_data['website'],
             address=cleaned_data['address'],
             manager=manager
         )
