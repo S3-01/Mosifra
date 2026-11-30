@@ -1,19 +1,19 @@
 {% extends "base.html" %}
 
-{% block title %}MOSIFRA - Accueil{% endblock %}
+{% block title %}MOSIFRA - Home{% endblock %}
 
 {% block main_class %} class="centered"{% endblock %}
 
 {% block content %}
     <p class="display">MOSIFRA</p>
-    <h1>Bienvenue sur MOSIFRA</h1>
+    <h1>Welcome to MOSIFRA</h1>
     <p>
-        Votre plateforme dédiée à la gestion et à la recherche de stages à l'international.
+        Your platform dedicated to managing and finding international internships.
         <br>
-        Connectez-vous pour accéder à votre espace personnel.
+        Log in to access your personal space.
     </p>
     <div class="actions">
-        <a class="btn" href="{% url 'accounts:login' %}">Se connecter</a>
+        <a class="btn" href="{% url 'accounts:login' %}">Log in</a>
     </div>
-    <p class="footer">MOSIFRA - Gestion des stages à l'international</p>
+    <p class="footer">MOSIFRA - International internship management</p>
 {% endblock %}

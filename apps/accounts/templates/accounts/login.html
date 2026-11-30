@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 
-{% block title %}Connexion - MOSIFRA{% endblock %}
+{% block title %}Login - MOSIFRA{% endblock %}
 
 {% block main_class %} class="centered"{% endblock %}
 
 {% block content %}
-    <h1>Connexion</h1>
+    <h1>Login</h1>
     <form method="post">
         {% csrf_token %}
         {{ form.non_field_errors }}
@@ -14,7 +14,7 @@
         </div>
         <input type="hidden" name="next" value="{{ next }}">
         <div class="actions">
-            <button type="submit">Se connecter</button>
+            <button type="submit">Log in</button>
         </div>
     </form>
 {% endblock %}

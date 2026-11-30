@@ -1,17 +1,17 @@
 {% extends "base.html" %}
 
-{% block title %}Déconnexion - MOSIFRA{% endblock %}
+{% block title %}Logout - MOSIFRA{% endblock %}
 
 {% block main_class %} class="centered"{% endblock %}
 
 {% block content %}
-    <h1>Déconnexion</h1>
-    <p>Voulez-vous vraiment vous déconnecter ?</p>
+    <h1>Logout</h1>
+    <p>Do you really want to log out?</p>
     <form method="post">
         {% csrf_token %}
         <div class="actions">
-            <button type="submit">Se déconnecter</button>
-            <a class="btn btn-outline" href="{% url 'accounts:login' %}">Annuler</a>
+            <button type="submit">Log out</button>
+            <a class="btn btn-outline" href="{% url 'accounts:login' %}">Cancel</a>
         </div>
     </form>
 {% endblock %}
