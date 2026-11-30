@@ -1,11 +1,12 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Login - MOSIFRA{% endblock %}
+{% block title %}{% trans "Login" %} - MOSIFRA{% endblock %}
 
 {% block main_class %} class="centered"{% endblock %}
 
 {% block content %}
-    <h1>Login</h1>
+    <h1>{% trans "Login" %}</h1>
     <form method="post">
         {% csrf_token %}
         {{ form.non_field_errors }}
@@ -14,7 +15,7 @@
         </div>
         <input type="hidden" name="next" value="{{ next }}">
         <div class="actions">
-            <button type="submit">Log in</button>
+            <button type="submit">{% trans "Log in" %}</button>
         </div>
     </form>
 {% endblock %}

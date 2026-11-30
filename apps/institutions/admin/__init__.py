@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Institution
+from ..models import Institution
 
 
 @admin.register(Institution)

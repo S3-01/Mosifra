@@ -1,17 +1,16 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block lang %}en{% endblock %}
-
-{% block title %}Create an institution - MOSIFRA{% endblock %}
+{% block title %}{% trans "Create an institution" %} - MOSIFRA{% endblock %}
 
 {% block content %}
-    <h1>Create an institution</h1>
+    <h1>{% trans "Create an institution" %}</h1>
     <form method="post">
         {% csrf_token %}
         {{ form.non_field_errors }}
 
         <fieldset>
-            <legend>Organisation</legend>
+            <legend>{% trans "Organisation" %}</legend>
             <div>{{ form.organisation_name.as_field_group }}</div>
             <div>{{ form.website.as_field_group }}</div>
             <div>{{ form.country.as_field_group }}</div>
@@ -20,15 +19,15 @@
         </fieldset>
 
         <fieldset>
-            <legend>Manager</legend>
+            <legend>{% trans "Manager" %}</legend>
             <div>{{ form.first_name.as_field_group }}</div>
             <div>{{ form.last_name.as_field_group }}</div>
             <div>{{ form.email.as_field_group }}</div>
         </fieldset>
 
         <div class="actions">
-            <button type="submit">Create the institution</button>
-            <a class="btn btn-outline" href="{% url 'accounts:home' %}">Back to home</a>
+            <button type="submit">{% trans "Create the institution" %}</button>
+            <a class="btn btn-outline" href="{% url 'accounts:home' %}">{% trans "Back to home" %}</a>
         </div>
     </form>
 {% endblock %}

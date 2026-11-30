@@ -1,5 +1,5 @@
-<!DOCTYPE html>
-<html lang="{% block lang %}en{% endblock %}">
+{% load i18n %}{% get_current_language as LANGUAGE_CODE %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -37,13 +37,25 @@
             font-size: 1rem;
         }
 
-        main {
+        .page {
             width: 100%;
             max-width: 680px;
+        }
+
+        main {
+            width: 100%;
             padding: 32px;
             background-color: var(--card);
             border: 1px solid var(--border);
             border-radius: 20px;
+        }
+
+        main main {
+            max-width: none;
+            padding: 0;
+            background: none;
+            border: 0;
+            border-radius: 0;
         }
 
         h1 {
@@ -69,6 +81,48 @@
 
         a:hover {
             color: var(--red-dark);
+        }
+
+        /* Header */
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px 24px;
+            margin: 0 0 16px;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            font-size: 0.9rem;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            color: var(--red);
+            text-decoration: underline;
+        }
+
+        .language form {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .language select,
+        .language button {
+            padding: 6px 12px;
+            font-size: 0.9rem;
         }
 
         /* Forms */
@@ -234,6 +288,26 @@
             margin: 0;
         }
 
+        /* Tables */
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        caption {
+            margin-bottom: 8px;
+            color: var(--text-light);
+            text-align: left;
+        }
+
+        th,
+        td {
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--placeholder);
+            text-align: left;
+        }
+
         /* Record */
 
         dl {
@@ -256,6 +330,7 @@
 
         .centered {
             max-width: 480px;
+            margin: 0 auto;
             text-align: center;
         }
 
@@ -283,8 +358,29 @@
     </style>
 </head>
 <body>
-    <main{% block main_class %}{% endblock %}>
-        {% block content %}{% endblock %}
-    </main>
+    <div class="page">
+        <div class="toolbar">
+            {% if user.is_authenticated %}
+                <nav aria-label="Administration navigation">
+                    <a href="{% url 'accounts:dashboard' %}">{% trans "Dashboard" %}</a>
+                    <a href="{% url 'institutions:list' %}">{% trans "Institutions" %}</a>
+                    <a href="{% url 'accounts:admin_section' 'students' %}">{% trans "Students" %}</a>
+                    <a href="{% url 'accounts:admin_section' 'companies' %}">{% trans "Companies" %}</a>
+                    <a href="{% url 'accounts:admin_section' 'internships' %}">{% trans "Internships" %}</a>
+                    <a href="{% url 'accounts:admin_section' 'applications' %}">{% trans "Applications" %}</a>
+                    <a href="{% url 'accounts:admin_section' 'notifications' %}">{% trans "Notifications" %}</a>
+                    <a href="{% url 'accounts:admin_section' 'support' %}">{% trans "Support" %}</a>
+                    <a href="{% url 'accounts:logout' %}">{% trans "Log out" %}</a>
+                </nav>
+            {% endif %}
+            <div class="language">
+                {% include "accounts/language_selector.html" %}
+            </div>
+        </div>
+
+        <main{% block main_class %}{% endblock %}>
+            {% block content %}{% endblock %}
+        </main>
+    </div>
 </body>
 </html>

@@ -4,8 +4,8 @@ from django_countries.fields import CountryField
 
 
 class Institution(models.Model):
-    name = models.CharField(max_length=150)
-    website = models.URLField(max_length=150, blank=True)
+    name = models.CharField(max_length=255)
+    website = models.URLField(max_length=255, blank=True)
     country = CountryField()
     city = models.CharField(max_length=200)
     address = models.CharField(max_length=255)
@@ -19,6 +19,8 @@ class Institution(models.Model):
 
     class Meta:
         ordering = ["name"]
+        verbose_name = "institution"
+        verbose_name_plural = "institutions"
 
     def __str__(self):
         return self.name

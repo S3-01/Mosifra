@@ -1,6 +1,8 @@
 from django.core import signing
 from django.core.mail import send_mail
 from django.urls import reverse
+from django.utils.translation import gettext
+from django.utils.translation import gettext_lazy as _
 
 from apps.accounts.models import User
 
@@ -8,7 +10,7 @@ from apps.accounts.models import User
 class ManagerActivationService:
     SALT = 'institutions.manager_activation'
     MAX_AGE_SECONDS = 604800
-    EMAIL_SUBJECT = 'Activate your Mosifra account'
+    EMAIL_SUBJECT = _('Activate your Mosifra account')
 
     @classmethod
     def send_activation(cls, request, manager):
@@ -23,8 +25,11 @@ class ManagerActivationService:
         token = signing.dumps(str(manager.pk), salt=cls.SALT)
         url = request.build_absolute_uri(reverse('institutions:activate_manager', args=[token]))
         send_mail(
-            subject=cls.EMAIL_SUBJECT,
-            message=f'An account has been created for you on Mosifra.\n-> To choose your password and activate your account : {url}',
+            subject=str(cls.EMAIL_SUBJECT),
+            message=gettext(
+                'An account has been created for you on Mosifra.\n'
+                '-> To choose your password and activate your account : %(url)s'
+            ) % {'url': url},
             from_email=None,
             recipient_list=[manager.email],
         )

@@ -1,9 +1,10 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Temporary invitation - MOSIFRA{% endblock %}
+{% block title %}{% trans "Temporary invitation" %} - MOSIFRA{% endblock %}
 
 {% block content %}
-    <h1>Temporary registration link</h1>
+    <h1>{% trans "Temporary registration link" %}</h1>
     <form method="post">
         {% csrf_token %}
         {{ form.non_field_errors }}
@@ -11,12 +12,12 @@
             {{ form.as_div }}
         </div>
         <div class="actions">
-            <button type="submit">Generate the link</button>
+            <button type="submit">{% trans "Generate the link" %}</button>
         </div>
     </form>
 
     {% if invitation_url %}
-        <h2>Generated link</h2>
+        <h2>{% trans "Generated link" %}</h2>
         <p><a href="{{ invitation_url }}">{{ invitation_url }}</a></p>
     {% endif %}
 {% endblock %}

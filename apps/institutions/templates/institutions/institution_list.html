@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Institutions - MOSIFRA{% endblock %}
+
+{% block content %}
+    <main>
+        <h1>Institutions</h1>
+        <p>Consultez les institutions enregistrées dans MOSIFRA.</p>
+
+        {% if institutions %}
+            <table>
+                <caption>Liste des institutions</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Nom</th>
+                        <th scope="col">Site web</th>
+                        <th scope="col">Adresse</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for institution in institutions %}
+                        <tr>
+                            <td>{{ institution.name }}</td>
+                            <td>{{ institution.website }}</td>
+                            <td>{{ institution.address }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p role="status">Aucune institution à afficher.</p>
+        {% endif %}
+    </main>
+{% endblock %}

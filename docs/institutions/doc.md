@@ -2,7 +2,7 @@
 
 [← Back to the main documentation](../doc.md)
 
-Institution management for Mosifra: creation of an institution together with the account of its manager, activation of that account, and display of the institution record.
+Institution management for Mosifra: creation of an institution together with the account of its manager, activation of that account, display of the institution record and an authenticated list of the institutions.
 
 ## Contents
 
@@ -10,6 +10,7 @@ Institution management for Mosifra: creation of an institution together with the
 - [Structure](#structure)
 - [Models](#models)
 - [Creation flow](#creation-flow)
+- [Institution list](#institution-list)
 - [Access rules](#access-rules)
 - [URLs](#urls)
 - [Services](#services)
@@ -26,13 +27,14 @@ Only a CITEF user can create an institution. The same form creates the instituti
 
 | Path | Purpose |
 |---|---|
-| [models.py](../../apps/institutions/models.py) | `Institution` model |
+| [models/institution.py](../../apps/institutions/models/institution.py) | `Institution` model |
 | [forms/institution.py](../../apps/institutions/forms/institution.py) | institution and manager creation form |
 | [services/institution_service.py](../../apps/institutions/services/institution_service.py) | creation of the manager account and the institution |
 | [services/manager_activation_service.py](../../apps/institutions/services/manager_activation_service.py) | sending and reading of the activation link, activation of the account |
-| [views/institution.py](../../apps/institutions/views/institution.py) | creation and detail views |
+| [views/institution.py](../../apps/institutions/views/institution.py) | list, creation and detail views |
 | [views/manager_activation.py](../../apps/institutions/views/manager_activation.py) | password choice view of the manager |
-| [admin.py](../../apps/institutions/admin.py) | `Institution` in the Django admin |
+| [admin/__init__.py](../../apps/institutions/admin/__init__.py) | `Institution` in the Django admin |
+| [migrations/](../../apps/institutions/migrations) | schema and data migrations |
 | [tests/](../../apps/institutions/tests) | service and view tests |
 
 The role check used by the views is `RoleRequiredMixin`, in [apps/accounts/mixins.py](../../apps/accounts/mixins.py).
@@ -49,6 +51,18 @@ The role check used by the views is `RoleRequiredMixin`, in [apps/accounts/mixin
 - `country` is a `CountryField` (`django-countries`) and stores the two-letter country code.
 - Institutions are ordered by name.
 
+### Migrations
+
+| Migration | Purpose |
+|---|---|
+| `0001_initial` | `Institution` with `name`, `domain` and `address` |
+| `0002_import_existing_universities` | creates one institution for each existing university profile |
+| `0003_institution_website_country_city_manager` | renames `domain` to `website`, adds `country`, `city`, `created_at`, `updated_at` and an optional `manager` |
+| `0004_fill_institution_managers` | gives each imported institution its manager, country and city from the university profile with the same organisation name |
+| `0005_institution_manager_required` | makes `manager` required |
+
+`0004` stops with an error when an institution has no university profile with the same name, so no institution is deleted silently.
+
 ## Creation flow
 
 1. A CITEF user opens `institutions/create/` and fills in the organisation (name, website, country, city, address) and the manager (first name, last name, email).
@@ -63,10 +77,15 @@ The role check used by the views is `RoleRequiredMixin`, in [apps/accounts/mixin
 - account already activated (the link works only once);
 - institution id that does not exist.
 
+## Institution list
+
+The page at `/institutions/` displays the name, website and address of each institution. If the list is empty, it displays “Aucune institution à afficher.” Login is required to view the page.
+
 ## Access rules
 
 | Page | Anonymous | `citef` | `university` | `student`, `professional` |
 |---|---|---|---|---|
+| list | login page | allowed | allowed | allowed |
 | creation | login page | allowed | 403 | 403 |
 | detail | login page | every institution | their own institution only, 403 otherwise | 403 |
 | activation | allowed with a valid token | allowed with a valid token | allowed with a valid token | allowed with a valid token |
@@ -79,6 +98,7 @@ All routes belong to the `institutions` namespace and are mounted under `/instit
 
 | Route | Name | Purpose |
 |---|---|---|
+| `` | `institutions:list` | list of the institutions |
 | `create/` | `institutions:create` | creation of an institution and its manager |
 | `<int:pk>/` | `institutions:detail` | record of an institution |
 | `activate/<token>/` | `institutions:activate_manager` | password choice of a new manager |
@@ -99,7 +119,8 @@ All routes belong to the `institutions` namespace and are mounted under `/instit
 - **One form for the institution and its manager**: an institution always has a manager, so both are created together.
 - **Signed tokens** (`django.core.signing`), as in `accounts`: nothing is stored in the database for the activation link.
 - **`SetPasswordForm`** from Django for the password choice: it applies the password validators of the project.
-- **Templates in memory for the tests**: the view tests use a `locmem` template loader (`TEST_TEMPLATES` in [tests/helpers.py](../../apps/institutions/tests/helpers.py)), so they do not depend on the HTML pages.
+- **Templates in memory for most view tests**: the view tests use a `locmem` template loader (`TEST_TEMPLATES` in [tests/helpers.py](../../apps/institutions/tests/helpers.py)), so they do not depend on the HTML pages. `test_templates.py` renders the real templates.
+- **Translations**: the texts of the pages and of the activation email go through the translation system of the project (see the `language/` folder).
 
 ## Required configuration
 
@@ -111,6 +132,7 @@ Templates expected by the views:
 
 | Template | Context |
 |---|---|
+| `institutions/institution_list.html` | `institutions` |
 | `institutions/institution_create.html` | `form` |
 | `institutions/institution_detail.html` | `institution` |
 | `institutions/manager_activation.html` | `form` (`new_password1`, `new_password2`) |
@@ -149,6 +171,8 @@ docker compose --env-file .env -f docker/compose.yaml exec web python manage.py 
 | `test_create_view.py` | creation page: access rules, creation of the institution and the manager, activation email, refused data |
 | `test_detail_view.py` | detail page: access rules, 404 |
 | `test_manager_activation.py` | `ManagerActivationService` and the password choice page |
+| `test_institution.py` | institution list page |
+| `test_templates.py` | the real templates of the institution pages and the 403 page |
 
 The role check itself is tested in [apps/accounts/tests/test_mixins.py](../../apps/accounts/tests/test_mixins.py).
 

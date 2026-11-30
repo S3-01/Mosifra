@@ -1,52 +1,54 @@
 from django import forms
 from django.core.exceptions import ValidationError
+from django.utils.translation import gettext_lazy as _
 from django_countries.fields import CountryField
 
 from apps.accounts.models import User
 
+
 class InstitutionCreationForm(forms.Form):
     organisation_name = forms.CharField(
-        label='Organisation name',
+        label=_('Organisation name'),
         required=True,
         max_length=150
-        )
+    )
 
-    website = forms.URLField( 
-        label='Website',
+    website = forms.URLField(
+        label=_('Website'),
         required=False,
-        )
-    
-    country = CountryField(blank_label='Select a country').formfield(label='Country')
+    )
+
+    country = CountryField(blank_label=_('Select a country')).formfield(label=_('Country'))
 
     city = forms.CharField(
-        label='City',
+        label=_('City'),
         required=True,
         max_length=200
-        )
+    )
 
     address = forms.CharField(
-        label='Address',
+        label=_('Address'),
         required=True,
         max_length=255
     )
 
     first_name = forms.CharField(
-        label='First name',
+        label=_('First name'),
         required=True
     )
 
     last_name = forms.CharField(
-        label='Last name',
-        required=True  
+        label=_('Last name'),
+        required=True
     )
 
     email = forms.EmailField(
-        label='Email',
+        label=_('Email'),
         required=True
     )
 
     def clean_email(self):
         email = self.cleaned_data.get('email')
         if User.objects.filter(email=email).exists():
-            raise ValidationError("A user with that email already exists.")
+            raise ValidationError(_("A user with that email already exists."))
         return email

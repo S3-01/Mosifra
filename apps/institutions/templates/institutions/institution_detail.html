@@ -1,49 +1,48 @@
 {% extends "base.html" %}
-
-{% block lang %}en{% endblock %}
+{% load i18n %}
 
 {% block title %}{{ institution.name }} - MOSIFRA{% endblock %}
 
 {% block content %}
     <h1>{{ institution.name }}</h1>
 
-    <h2>Organisation</h2>
+    <h2>{% trans "Organisation" %}</h2>
     <dl>
-        <dt>Website</dt>
+        <dt>{% trans "Website" %}</dt>
         <dd>
             {% if institution.website %}
                 <a href="{{ institution.website }}">{{ institution.website }}</a>
             {% else %}
-                Not provided
+                {% trans "Not provided" %}
             {% endif %}
         </dd>
-        <dt>Country</dt>
+        <dt>{% trans "Country" %}</dt>
         <dd>{{ institution.country.name }}</dd>
-        <dt>City</dt>
+        <dt>{% trans "City" %}</dt>
         <dd>{{ institution.city }}</dd>
-        <dt>Address</dt>
+        <dt>{% trans "Address" %}</dt>
         <dd>{{ institution.address }}</dd>
-        <dt>Created on</dt>
+        <dt>{% trans "Created on" %}</dt>
         <dd>{{ institution.created_at|date:"Y-m-d" }}</dd>
     </dl>
 
-    <h2>Manager</h2>
+    <h2>{% trans "Manager" %}</h2>
     <dl>
-        <dt>Name</dt>
+        <dt>{% trans "Name" %}</dt>
         <dd>{{ institution.manager.first_name }} {{ institution.manager.last_name }}</dd>
-        <dt>Email</dt>
+        <dt>{% trans "Email" %}</dt>
         <dd>{{ institution.manager.email }}</dd>
-        <dt>Account</dt>
+        <dt>{% trans "Account" %}</dt>
         <dd>
             {% if institution.manager.is_active %}
-                Active
+                {% trans "Active" %}
             {% else %}
-                Waiting for activation
+                {% trans "Waiting for activation" %}
             {% endif %}
         </dd>
     </dl>
 
     <div class="actions">
-        <a class="btn btn-outline" href="{% url 'accounts:home' %}">Back to home</a>
+        <a class="btn btn-outline" href="{% url 'accounts:home' %}">{% trans "Back to home" %}</a>
     </div>
 {% endblock %}

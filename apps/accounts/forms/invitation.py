@@ -1,5 +1,7 @@
 from django import forms
 
+from apps.accounts.models import Role
+
 
 class TemporaryInvitationForm(forms.Form):
     email = forms.EmailField(
@@ -10,4 +12,13 @@ class TemporaryInvitationForm(forms.Form):
                 "autocomplete": "email",
             }
         ),
+    )
+    role = forms.ChoiceField(
+        label="Rôle",
+        choices=(
+            (Role.STUDENT, "Étudiant"),
+            (Role.UNIVERSITY, "Institution"),
+            (Role.PROFESSIONAL, "Professionnel"),
+        ),
+        widget=forms.Select,
     )

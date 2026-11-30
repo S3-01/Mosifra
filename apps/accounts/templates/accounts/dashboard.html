@@ -1,10 +1,11 @@
 {% extends "base.html" %}
 
-{% block lang %}en{% endblock %}
-
 {% block title %}Dashboard - MOSIFRA{% endblock %}
 
 {% block content %}
-    <h1>Dashboard</h1>
-    <p>Welcome, {{ user.get_full_name|default:user.username }}.</p>
+    <main>
+        <h1>Dashboard</h1>
+        <p>Welcome, {{ user.get_full_name|default:user.username }}.</p>
+        <p>Use the administration navigation to access each MOSIFRA area.</p>
+    </main>
 {% endblock %}

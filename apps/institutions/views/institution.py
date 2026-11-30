@@ -1,6 +1,7 @@
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import redirect
-from django.views.generic import DetailView, FormView
+from django.views.generic import DetailView, FormView, ListView
 
 from apps.accounts.mixins import RoleRequiredMixin
 from apps.accounts.models import Role
@@ -8,6 +9,12 @@ from apps.institutions.forms.institution import InstitutionCreationForm
 from apps.institutions.models import Institution
 from apps.institutions.services.institution_service import InstitutionService
 from apps.institutions.services.manager_activation_service import ManagerActivationService
+
+
+class InstitutionListView(LoginRequiredMixin, ListView):
+    model = Institution
+    context_object_name = "institutions"
+    template_name = "institutions/institution_list.html"
 
 
 class InstitutionCreateView(RoleRequiredMixin, FormView):

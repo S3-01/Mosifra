@@ -1,14 +1,15 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Access denied - 403 - MOSIFRA{% endblock %}
+{% block title %}{% trans "Access denied" %} - 403 - MOSIFRA{% endblock %}
 
 {% block main_class %} class="centered"{% endblock %}
 
 {% block content %}
     <p class="display">403</p>
-    <h1>Oops! Access denied</h1>
-    <p>You do not have the required permissions to access this page. If you think this is a mistake, contact the administrator.</p>
+    <h1>{% trans "Oops! Access denied" %}</h1>
+    <p>{% trans "You do not have the required permissions to access this page. If you think this is a mistake, contact the administrator." %}</p>
     <div class="actions">
-        <a class="btn" href="/">Back to home</a>
+        <a class="btn" href="/">{% trans "Back to home" %}</a>
     </div>
 {% endblock %}

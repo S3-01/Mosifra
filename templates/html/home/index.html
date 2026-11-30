@@ -1,19 +1,20 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}MOSIFRA - Home{% endblock %}
+{% block title %}MOSIFRA{% endblock %}
 
 {% block main_class %} class="centered"{% endblock %}
 
 {% block content %}
     <p class="display">MOSIFRA</p>
-    <h1>Welcome to MOSIFRA</h1>
+    <h1>{% trans "Welcome to Mosifra" %}</h1>
     <p>
-        Your platform dedicated to managing and finding international internships.
+        {% trans "Your dedicated platform for managing and searching for international internships." %}
         <br>
-        Log in to access your personal space.
+        {% trans "Log in to access your personal space." %}
     </p>
     <div class="actions">
-        <a class="btn" href="{% url 'accounts:login' %}">Log in</a>
+        <a class="btn" href="{% url 'accounts:login' %}">{% trans "Login" %}</a>
     </div>
-    <p class="footer">MOSIFRA - International internship management</p>
+    <p class="footer">MOSIFRA - {% trans "International internship management" %}</p>
 {% endblock %}

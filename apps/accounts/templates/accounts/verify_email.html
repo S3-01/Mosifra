@@ -1,12 +1,11 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block lang %}en{% endblock %}
-
-{% block title %}Check your email - MOSIFRA{% endblock %}
+{% block title %}{% trans "Check your email" %} - MOSIFRA{% endblock %}
 
 {% block main_class %} class="centered"{% endblock %}
 
 {% block content %}
-    <h1>Check your email</h1>
-    <p>A confirmation email has just been sent to you. Click the link it contains to activate your account.</p>
+    <h1>{% trans "Check your email" %}</h1>
+    <p>{% trans "A confirmation email has just been sent to you. Click the link it contains to activate your account." %}</p>
 {% endblock %}
