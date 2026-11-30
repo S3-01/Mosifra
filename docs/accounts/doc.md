@@ -129,6 +129,7 @@ Every user-facing text of the application is translatable:
 | form labels and validation messages | [forms/registration.py](../../apps/accounts/forms/registration.py) |
 | subjects and bodies of the emails | the invitation and email verification services |
 | page texts | the templates in [templates/accounts/](../../apps/accounts/templates/accounts) |
+| labels of the language selector | [language_selector.html](../../apps/accounts/templates/accounts/language_selector.html) |
 
 The translations are not stored in the application: they live in the shared `language/` folder at the root of the project. See [Internationalisation](../doc.md#internationalisation) in the main documentation to add or update a translation.
 
@@ -136,7 +137,7 @@ The translations are not stored in the application: they live in the shared `lan
 
 - `AUTH_USER_MODEL = 'accounts.User'`
 - `django_countries` and `apps.accounts` in `INSTALLED_APPS`
-- `LOCALE_PATHS` and `LocaleMiddleware`, see [Internationalisation](../doc.md#internationalisation)
+- `LOCALE_PATHS`, `LocaleMiddleware` and the `i18n/` route of the language selector, see [Internationalisation](../doc.md#internationalisation)
 - an `EMAIL_BACKEND`: in development, the console backend prints the emails in the logs of the `web` container.
 
 ## Generating an invitation link by hand
