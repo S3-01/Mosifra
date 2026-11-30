@@ -3,19 +3,15 @@
 
 {% block title %}{% trans "Login" %} - MOSIFRA{% endblock %}
 
-{% block main_class %} class="centered"{% endblock %}
-
 {% block content %}
-    <h1>{% trans "Login" %}</h1>
-    <form method="post">
-        {% csrf_token %}
-        {{ form.non_field_errors }}
-        <div class="fields">
+    <main>
+        <h1>{% trans "Login" %}</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
             {{ form.as_div }}
-        </div>
-        <input type="hidden" name="next" value="{{ next }}">
-        <div class="actions">
+            <input type="hidden" name="next" value="{{ next }}">
             <button type="submit">{% trans "Log in" %}</button>
-        </div>
-    </form>
+        </form>
+    </main>
 {% endblock %}

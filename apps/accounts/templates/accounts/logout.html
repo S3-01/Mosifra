@@ -3,16 +3,14 @@
 
 {% block title %}{% trans "Logout" %} - MOSIFRA{% endblock %}
 
-{% block main_class %} class="centered"{% endblock %}
-
 {% block content %}
-    <h1>{% trans "Logout" %}</h1>
-    <p>{% trans "Do you really want to log out?" %}</p>
-    <form method="post">
-        {% csrf_token %}
-        <div class="actions">
+    <main>
+        <h1>{% trans "Logout" %}</h1>
+        <p>{% trans "Do you really want to log out?" %}</p>
+        <form method="post">
+            {% csrf_token %}
             <button type="submit">{% trans "Log out" %}</button>
-            <a class="btn btn-outline" href="{% url 'accounts:login' %}">{% trans "Cancel" %}</a>
-        </div>
-    </form>
+            <a href="{% url 'accounts:login' %}">{% trans "Cancel" %}</a>
+        </form>
+    </main>
 {% endblock %}

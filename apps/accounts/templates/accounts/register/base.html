@@ -2,16 +2,14 @@
 {% load i18n %}
 
 {% block content %}
-    <h1>{% block heading %}{% endblock %}</h1>
-    <p>{% trans "Email" %}: <strong>{{ email }}</strong></p>
-    <form method="post">
-        {% csrf_token %}
-        {{ form.non_field_errors }}
-        <div class="fields">
+    <main>
+        <h1>{% block heading %}{% endblock %}</h1>
+        <p>{% trans "Email" %}: <strong>{{ email }}</strong></p>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
             {{ form.as_div }}
-        </div>
-        <div class="actions">
             <button type="submit">{% trans "Create my account" %}</button>
-        </div>
-    </form>
+        </form>
+    </main>
 {% endblock %}

@@ -2,6 +2,15 @@ from django.db import migrations
 
 
 def fill_managers_from_universities(apps, schema_editor):
+    """
+    Give each institution without manager the user of the university profile with the
+    same name, and copy the country and city of that profile.
+
+    :param apps: registry of the historical models.
+    :param schema_editor: schema editor of the migration.
+    :raises RuntimeError: if an institution has no university profile with its name,
+        nothing is deleted in that case.
+    """
     Institution = apps.get_model('institutions', 'Institution')
     University = apps.get_model('accounts', 'University')
 

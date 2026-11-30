@@ -4,19 +4,19 @@
 {% block title %}{% trans "Home" %} - MOSIFRA{% endblock %}
 
 {% block content %}
-    <h1>{% blocktrans with name=user.first_name %}Welcome {{ name }}{% endblocktrans %}</h1>
-    <p>{% blocktrans with email=user.email %}You are signed in with {{ email }}.{% endblocktrans %}</p>
+    <main>
+        <h1>{% blocktrans with name=user.first_name %}Welcome {{ name }}{% endblocktrans %}</h1>
+        <p>{% blocktrans with email=user.email %}You are signed in with {{ email }}.{% endblocktrans %}</p>
 
-    <div class="actions">
         {% if user.role == 'citef' %}
-            <a class="btn" href="{% url 'institutions:create' %}">{% trans "Create an institution" %}</a>
+            <p><a href="{% url 'institutions:create' %}">{% trans "Create an institution" %}</a></p>
         {% elif user.role == 'university' and user.institution %}
-            <a class="btn" href="{% url 'institutions:detail' user.institution.pk %}">{% trans "View my institution" %}</a>
+            <p><a href="{% url 'institutions:detail' user.institution.pk %}">{% trans "View my institution" %}</a></p>
         {% endif %}
 
         <form method="post" action="{% url 'accounts:logout' %}">
             {% csrf_token %}
-            <button class="btn-outline" type="submit">{% trans "Log out" %}</button>
+            <button type="submit">{% trans "Log out" %}</button>
         </form>
-    </div>
+    </main>
 {% endblock %}

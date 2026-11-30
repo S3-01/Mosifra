@@ -169,39 +169,6 @@ msgstr "Connexion"
 msgid "International internship management"
 msgstr "Gestion des stages à l’international"
 
-#: templates/base.html
-msgid "Dashboard"
-msgstr "Tableau de bord"
-
-#: templates/base.html
-msgid "Institutions"
-msgstr "Institutions"
-
-#: templates/base.html
-msgid "Students"
-msgstr "Étudiants"
-
-#: templates/base.html
-msgid "Companies"
-msgstr "Entreprises"
-
-#: templates/base.html
-msgid "Internships"
-msgstr "Stages"
-
-#: templates/base.html
-msgid "Applications"
-msgstr "Candidatures"
-
-#: templates/base.html
-msgid "Notifications"
-msgstr "Notifications"
-
-#: templates/base.html
-msgid "Support"
-msgstr "Support"
-
-#: templates/base.html
 #: apps/accounts/templates/accounts/home.html
 #: apps/accounts/templates/accounts/logout.html
 msgid "Log out"

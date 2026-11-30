@@ -48,6 +48,13 @@ class InstitutionCreationForm(forms.Form):
     )
 
     def clean_email(self):
+        """
+        Refuse an email address that is already used by an account.
+
+        :return: the email address of the manager.
+        :rtype: str
+        :raises ValidationError: if a user already has this email address.
+        """
         email = self.cleaned_data.get('email')
         if User.objects.filter(email=email).exists():
             raise ValidationError(_("A user with that email already exists."))
