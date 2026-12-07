@@ -1,34 +1,79 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Institutions - MOSIFRA{% endblock %}
+{% block title %}{% trans "Institutions" %} - MOSIFRA{% endblock %}
 
 {% block content %}
     <main>
-        <h1>Institutions</h1>
-        <p>Consultez les institutions enregistrées dans MOSIFRA.</p>
+        <h1>{% trans "Institutions" %}</h1>
+        <p>{% trans "Browse the institutions registered in MOSIFRA." %}</p>
+        {% if user.role == "citef" %}
+            <p><a href="{% url 'institutions:create' %}">{% trans "Create an institution" %}</a></p>
+        {% endif %}
 
         {% if institutions %}
             <table>
-                <caption>Liste des institutions</caption>
+                <caption>{% trans "Registered institutions" %}</caption>
                 <thead>
                     <tr>
-                        <th scope="col">Nom</th>
-                        <th scope="col">Site web</th>
-                        <th scope="col">Adresse</th>
+                        <th scope="col">{% trans "Institution" %}</th>
+                        <th scope="col">{% trans "University profile" %}</th>
+                        <th scope="col">{% trans "University website" %}</th>
+                        <th scope="col">{% trans "Country" %}</th>
+                        <th scope="col">{% trans "City" %}</th>
+                        <th scope="col">{% trans "Website" %}</th>
+                        <th scope="col">{% trans "Address" %}</th>
+                        <th scope="col">{% trans "Manager" %}</th>
                     </tr>
                 </thead>
                 <tbody>
                     {% for institution in institutions %}
                         <tr>
-                            <td>{{ institution.name }}</td>
-                            <td>{{ institution.website }}</td>
+                            <td>
+                                {% if user.role == "citef" or user.role == "university" %}
+                                    <a href="{% url 'institutions:detail' institution.pk %}">{{ institution.name }}</a>
+                                {% else %}
+                                    {{ institution.name }}
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if institution.manager.university %}
+                                    {% if user.role == "citef" or user.role == "university" %}
+                                        <a href="{% url 'institutions:detail' institution.pk %}">{{ institution.manager.university.organisation_name }}</a>
+                                    {% else %}
+                                        {{ institution.manager.university.organisation_name }}
+                                    {% endif %}
+                                {% else %}
+                                    {% trans "Not available" %}
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if institution.manager.university.website %}
+                                    <a href="{{ institution.manager.university.website }}">{{ institution.manager.university.website }}</a>
+                                {% else %}
+                                    {% trans "Not provided" %}
+                                {% endif %}
+                            </td>
+                            <td>{{ institution.country.name }}</td>
+                            <td>{{ institution.city }}</td>
+                            <td>
+                                {% if institution.website %}
+                                    <a href="{{ institution.website }}">{{ institution.website }}</a>
+                                {% else %}
+                                    {% trans "Not provided" %}
+                                {% endif %}
+                            </td>
                             <td>{{ institution.address }}</td>
+                            <td>
+                                {% if institution.manager.get_full_name %}{{ institution.manager.get_full_name }} - {% endif %}
+                                <a href="mailto:{{ institution.manager.email }}">{{ institution.manager.email }}</a>
+                            </td>
                         </tr>
                     {% endfor %}
                 </tbody>
             </table>
         {% else %}
-            <p role="status">Aucune institution à afficher.</p>
+            <p role="status">{% trans "No institutions to display." %}</p>
         {% endif %}
     </main>
 {% endblock %}

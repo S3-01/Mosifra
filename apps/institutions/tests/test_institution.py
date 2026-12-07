@@ -2,7 +2,10 @@ from django.test import TestCase
 from django.urls import reverse
 
 from apps.accounts.models import Role, User
+from apps.accounts.models.profiles import University
 from apps.institutions.models import Institution
+
+from .helpers import create_user
 
 
 class InstitutionListViewTests(TestCase):
@@ -32,7 +35,7 @@ class InstitutionListViewTests(TestCase):
             role=Role.UNIVERSITY,
             is_active=True,
         )
-        Institution.objects.create(
+        institution = Institution.objects.create(
             name="IUT de Nantes",
             website="https://iut-nantes.example.com",
             country="FR",
@@ -40,7 +43,15 @@ class InstitutionListViewTests(TestCase):
             address="Nantes",
             manager=manager,
         )
-        self.client.force_login(self.user)
+        University.objects.create(
+            user=manager,
+            organisation_name="Université de Nantes",
+            country="FR",
+            city="Nantes",
+            website="https://univ-nantes.example.com",
+        )
+        citef = create_user("citef@example.com", Role.CITEF)
+        self.client.force_login(citef)
 
         response = self.client.get(self.url)
 
@@ -51,7 +62,16 @@ class InstitutionListViewTests(TestCase):
         )
         self.assertContains(response, "IUT de Nantes")
         self.assertContains(response, "https://iut-nantes.example.com")
+        self.assertContains(response, "Université de Nantes")
+        self.assertContains(response, "https://univ-nantes.example.com")
+        self.assertContains(
+            response,
+            reverse("institutions:detail", args=[institution.pk]),
+        )
         self.assertContains(response, "Nantes")
+        self.assertContains(response, reverse("accounts:dashboard"))
+        self.assertContains(response, reverse("set_language"))
+        self.assertContains(response, 'name="language"')
 
     def test_list_displays_empty_state(self):
         self.client.force_login(self.user)
@@ -59,4 +79,4 @@ class InstitutionListViewTests(TestCase):
         response = self.client.get(self.url)
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Aucune institution à afficher.")
+        self.assertContains(response, "No institutions to display.")

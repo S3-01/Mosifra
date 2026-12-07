@@ -80,6 +80,46 @@ msgstr "Langue"
 msgid "Change"
 msgstr "Changer"
 
+#: templates/base.html
+msgid "Main navigation"
+msgstr "Navigation principale"
+
+#: templates/base.html
+msgid "Dashboard"
+msgstr "Tableau de bord"
+
+#: templates/base.html apps/institutions/templates/institutions/institution_list.html
+msgid "Institutions"
+msgstr "Institutions"
+
+#: apps/institutions/templates/institutions/institution_list.html
+msgid "Browse the institutions registered in MOSIFRA."
+msgstr "Consultez les institutions enregistrées dans MOSIFRA."
+
+#: apps/institutions/templates/institutions/institution_list.html
+msgid "Registered institutions"
+msgstr "Liste des institutions"
+
+#: apps/institutions/templates/institutions/institution_list.html
+msgid "Institution"
+msgstr "Institution"
+
+#: apps/institutions/templates/institutions/institution_list.html
+msgid "University profile"
+msgstr "Profil universitaire"
+
+#: apps/institutions/templates/institutions/institution_list.html
+msgid "University website"
+msgstr "Site web de l’université"
+
+#: apps/institutions/templates/institutions/institution_list.html
+msgid "No institutions to display."
+msgstr "Aucune institution à afficher."
+
+#: apps/institutions/templates/institutions/institution_list.html
+msgid "Back to institutions"
+msgstr "Retour aux institutions"
+
 #: apps/accounts/templates/accounts/register/base.html:11
 msgid "Email"
 msgstr "Email"

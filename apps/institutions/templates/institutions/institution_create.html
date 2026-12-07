@@ -27,6 +27,7 @@
             </fieldset>
 
             <button type="submit">{% trans "Create the institution" %}</button>
+            <a href="{% url 'institutions:list' %}">{% trans "Back to institutions" %}</a>
             <a href="{% url 'accounts:home' %}">{% trans "Back to home" %}</a>
         </form>
     </main>

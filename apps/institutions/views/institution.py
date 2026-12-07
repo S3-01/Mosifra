@@ -16,6 +16,9 @@ class InstitutionListView(LoginRequiredMixin, ListView):
     context_object_name = "institutions"
     template_name = "institutions/institution_list.html"
 
+    def get_queryset(self):
+        return Institution.objects.select_related("manager", "manager__university")
+
 
 class InstitutionCreateView(RoleRequiredMixin, FormView):
     form_class = InstitutionCreationForm
