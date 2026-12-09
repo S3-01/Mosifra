@@ -1,0 +1,16 @@
+{# @prop type:text | default:"button" | description:"type bouton" #}
+{# @prop variant:text | default:"primary" | description:"type de bouton" #}
+{# @prop href:text | default:"" | description:"lien de redirection du bouton" #}
+{# @prop text:text |default:"mon bouton" | description:"texte du bouton" #}
+<c-vars 
+    type="button" 
+    variant="primary" 
+    href=""
+    text="mon bouton"
+/>
+
+{% if href %}
+    <a href="{{ href }}" class="btn btn-{{ variant }} "></a>
+{% else %}
+    <button type="{{ type }}" class="btn btn-{{ variant }} " style = "background-color: #E0263C; color: #FFFFFF; border: 2px solid #E0263C; border-radius: 9999px;">{{ text }}</button>
+{% endif %}
