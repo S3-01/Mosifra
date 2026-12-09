@@ -1,0 +1,33 @@
+{# @prop label:text | default:"label" | description:"label du text" #}
+<c-vars label=""/>
+
+<div class="mb-4">
+  {% if label %}
+    <label for="{{ name }}" class="block text-sm font-medium mb-1">
+      {{ label }}
+    </label>
+  {% endif %}
+
+  {% if multiline %}
+    <textarea
+      id="{{ name }}"
+      name="{{ name }}"
+      rows="{{ rows|default:4 }}"
+      placeholder="{{ placeholder|default:'' }}"
+      class="w-full border rounded px-3 py-2"
+    >{{ value|default:'' }}</textarea>
+  {% else %}
+    <input
+      type="{{ type|default:'text' }}"
+      id="{{ name }}"
+      name="{{ name }}"
+      value="{{ value|default:'' }}"
+      placeholder="{{ placeholder|default:'' }}"
+      class="w-full border rounded px-3 py-2"
+    />
+  {% endif %}
+
+  {% if help_text %}
+    <p class="text-xs text-gray-500 mt-1">{{ help_text }}</p>
+  {% endif %}
+</div>
