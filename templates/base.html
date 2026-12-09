@@ -17,6 +17,7 @@
                 <a href="{% url 'accounts:admin_section' 'applications' %}">Applications</a>
                 <a href="{% url 'accounts:admin_section' 'notifications' %}">Notifications</a>
                 <a href="{% url 'accounts:admin_section' 'support' %}">Support</a>
+                <a href="{% url 'accounts:user_profile' user.pk %}">Mon profil</a>
                 <a href="{% url 'accounts:logout' %}">Log out</a>
                 {% include "accounts/language_selector.html" %}
             </nav>

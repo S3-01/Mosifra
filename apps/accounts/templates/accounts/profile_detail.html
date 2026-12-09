@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Profil - MOSIFRA{% endblock %}
+
+{% block content %}
+    <main>
+        <h1>{{ profile_user.get_full_name|default:profile_user.email }}</h1>
+
+        <dl>
+            <dt>Rôle</dt>
+            <dd>{{ profile_user.get_role_display }}</dd>
+
+            <dt>Email</dt>
+            <dd>{{ profile_user.email }}</dd>
+        </dl>
+
+        {% if role_profile %}
+            {% if profile_user.role == "university" or profile_user.role == "professional" %}
+                <h2>Organisation</h2>
+                <dl>
+                    <dt>Nom</dt>
+                    <dd>{{ role_profile.organisation_name }}</dd>
+
+                    <dt>Pays</dt>
+                    <dd>{{ role_profile.country }}</dd>
+
+                    <dt>Ville</dt>
+                    <dd>{{ role_profile.city }}</dd>
+
+                    {% if role_profile.website %}
+                        <dt>Site web</dt>
+                        <dd><a href="{{ role_profile.website }}">{{ role_profile.website }}</a></dd>
+                    {% endif %}
+                </dl>
+            {% elif profile_user.role == "student" %}
+                <h2>Profil étudiant</h2>
+                <p>Aucune information complémentaire pour le moment.</p>
+            {% endif %}
+        {% endif %}
+
+        {% if institution %}
+            <h2>Institution gérée</h2>
+            <p><a href="{% url 'institutions:detail' institution.pk %}">{{ institution.name }}</a></p>
+        {% endif %}
+    </main>
+{% endblock %}
