@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'django_countries',
     'apps.accounts',
     'apps.institutions',
+    "apps.academic",
 ]
 
 AUTH_USER_MODEL = 'accounts.User'
