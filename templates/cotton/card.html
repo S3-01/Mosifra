@@ -1,0 +1,43 @@
+{# @prop title:text | default:"Internship Title" | description:"sujet de stage" #}
+{# @prop href:text | default:"#" | description:"liens ver le détail du stage" #}
+{# @prop img:text | default:"" | description:"liens ver une icone pour organisation" #}
+{# @prop imgdesc:text | default:"logo" | description:"description image" #}
+{# @prop corp:text | default:"corporation" | description:"nom organisation" #}
+{# @prop town:text | default:"Town" | description:"ville du stage" #}
+{# @prop country:text | default:"Country" | description:"pays du stage" #}
+{# @prop desc:text | default:"description" | description:"description basique du stage" #}
+{# @prop dateBegin:text | default:"dd/mm/yyyy" | description:"debut du stage" #}
+{# @prop dateEnd:text | default:"dd/mm/yyyy" | description:"fin du stage" #}
+<c-vars 
+  title="Internship Title" 
+  href="#" 
+  img="" 
+  imgdesc="logo" 
+  corp="corporation"
+  town="Town"
+  country="Country"
+  desc="description"
+  dateBegin="dd/mm/yyyy"
+  dateEnd="dd/mm/yyyy"
+  />
+
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
+
+
+<div style="background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+  <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color : rgb(224,38,60);">{{ title }}</h2>
+  <div style="display: flex; align-items: center; gap: 12px;">
+    {% if img %}
+      <img src="{{ img }}" alt="{{ imgdesc }}" style="width: 48px; height: 48px; object-fit: cover; flex-shrink: 0;">
+    {% endif %}
+    <h3 style="margin:0; font-family : 'Inter', sans-serif; font-weight: 400; color : rgb(160,160,160) ">{{ corp }}</h3>
+  </div>
+
+  <p>📍<b>Location :</b>{{ town }},{{ country }}</p>
+  <p>📝<b>Description :</b> {{ desc }}</p>
+  <p>📅<b>Duration :</b> {{ dateBegin }} to {{ dateEnd }}</p>
+  <a href="{{ href }}">details</a>
+</div>
+
