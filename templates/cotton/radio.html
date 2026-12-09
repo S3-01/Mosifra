@@ -1,0 +1,67 @@
+{# @prop label:text | default:"" | description:"label du bouton" #}
+{# @prop id:text | default:"" | description:"id du bouton" #}
+{# @prop color:text | default:"#E0263C" | description:"" #}
+<c-vars label id color="#E0263C" />
+
+<style>
+    .cotton-radio-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .cotton-radio-input {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 18px;
+        height: 18px;
+        margin: 0;
+        border: 2px solid var(--radio-color);
+        border-radius: 50%;
+        background-color: #ffffff;
+        cursor: pointer;
+        position: relative;
+        display: grid;
+        place-content: center;
+    }
+
+    /* Rond coloré au milieu quand coché */
+    .cotton-radio-input::after {
+        content: "";
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background-color: var(--radio-color);
+        transform: scale(0);
+        transition: transform 0.15s ease-in-out;
+    }
+
+    .cotton-radio-input:checked::after {
+        transform: scale(1);
+    }
+
+    .cotton-radio-input:focus-visible {
+        outline: 2px solid var(--radio-color);
+        outline-offset: 2px;
+    }
+
+    .cotton-radio-label {
+        cursor: pointer;
+        user-select: none;
+    }
+</style>
+
+<div class="cotton-radio-group" style="--radio-color: {{ color }};">
+    <input 
+        type="radio" 
+        class="cotton-radio-input"
+        {% if id %}id="{{ id }}"{% endif %}
+        {{ attrs }}
+    >
+    {% if label %}
+        <label {% if id %}for="{{ id }}"{% endif %} class="cotton-radio-label">
+            {{ label }}
+        </label>
+    {% endif %}
+</div>
+
