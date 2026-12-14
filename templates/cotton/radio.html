@@ -1,67 +1,41 @@
-{# @prop label:text | default:"" | description:"label du bouton" #}
-{# @prop id:text | default:"" | description:"id du bouton" #}
-{# @prop color:text | default:"#E0263C" | description:"couleur du bouton" #}
-<c-vars label id color="#E0263C" />
+<c-vars name="" value="" label="" checked="" />
+
+<label class="radio">
+    <input type="radio" name="{{ name }}" value="{{ value }}"
+    {% if checked %}checked{% endif %}>
+    <span class="radio-mark"></span>
+    {% if label %}
+        <span class="radio-label">{{ label }}</span>
+    {% endif %}
+</label>
 
 <style>
-    .cotton-radio-group {
+    .radio {
         display: inline-flex;
         align-items: center;
-        gap: 0.5rem;
-    }
-
-    .cotton-radio-input {
-        appearance: none;
-        -webkit-appearance: none;
-        width: 18px;
-        height: 18px;
-        margin: 0;
-        border: 2px solid var(--radio-color);
-        border-radius: 50%;
-        background-color: #ffffff;
+        gap: 10px;
         cursor: pointer;
+    }
+    .radio input { 
+        position: absolute; 
+        opacity: 0; 
+        pointer-events: none; }
+
+    .radio-mark {
         position: relative;
-        display: grid;
-        place-content: center;
-    }
-
-    /* Rond coloré au milieu quand coché */
-    .cotton-radio-input::after {
-        content: "";
-        width: 10px;
-        height: 10px;
+        width: 28px;
+        height: 28px;
+        border: 3px solid #e11d48;
         border-radius: 50%;
-        background-color: var(--radio-color);
+        background: #fff;
+    }
+    .radio-mark::after {
+        content: "";
+        position: absolute;
+        inset: 4px;
+        border-radius: 50%;
+        background: #e11d48;
         transform: scale(0);
-        transition: transform 0.15s ease-in-out;
     }
-
-    .cotton-radio-input:checked::after {
-        transform: scale(1);
-    }
-
-    .cotton-radio-input:focus-visible {
-        outline: 2px solid var(--radio-color);
-        outline-offset: 2px;
-    }
-
-    .cotton-radio-label {
-        cursor: pointer;
-        user-select: none;
-    }
+    .radio input:checked + .radio-mark::after { transform: scale(1); }
 </style>
-
-<div class="cotton-radio-group" style="--radio-color: {{ color }};">
-    <input 
-        type="radio" 
-        class="cotton-radio-input"
-        {% if id %}id="{{ id }}"{% endif %}
-        {{ attrs }}
-    >
-    {% if label %}
-        <label {% if id %}for="{{ id }}"{% endif %} class="cotton-radio-label">
-            {{ label }}
-        </label>
-    {% endif %}
-</div>
-
