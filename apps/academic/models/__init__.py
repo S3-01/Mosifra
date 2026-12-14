@@ -1,3 +1,4 @@
-from django.db import models
+from .cohort import Cohort
+from .cohort_student import CohortStudent
 
-# Create your models here.
+__all__ = ["Cohort", "CohortStudent"]
