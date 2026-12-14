@@ -1,43 +1,85 @@
-{# @prop title:text | default:"Internship Title" | description:"sujet de stage" #}
-{# @prop href:text | default:"#" | description:"liens ver le détail du stage" #}
-{# @prop img:text | default:"" | description:"liens ver une icone pour organisation" #}
-{# @prop imgdesc:text | default:"logo" | description:"description image" #}
-{# @prop corp:text | default:"corporation" | description:"nom organisation" #}
-{# @prop town:text | default:"Town" | description:"ville du stage" #}
-{# @prop country:text | default:"Country" | description:"pays du stage" #}
-{# @prop desc:text | default:"description" | description:"description basique du stage" #}
-{# @prop dateBegin:text | default:"dd/mm/yyyy" | description:"debut du stage" #}
-{# @prop dateEnd:text | default:"dd/mm/yyyy" | description:"fin du stage" #}
+{# @prop title:text | default:"Titre" | description:"sujet du stage" #}
+{# @prop corporation:text | default:"corporation" | description:"entreprise" #}
+{# @prop location:text | default:"Town, Country" | description:"emplacement" #}
+{# @prop description:text | default:"Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat." | description:"description courte du stage" #}
+{# @prop start:text | default:"jj/mm/yyyy" | description:"date de début" #}
+{# @prop end:text | default:"jj/mm/yyyy" | description:"date de fin" #}
+{# @prop logo:text | default:"" | description:"emplacement du logo" #}
 <c-vars 
-  title="Internship Title" 
-  href="#" 
-  img="" 
-  imgdesc="logo" 
-  corp="corporation"
-  town="Town"
-  country="Country"
-  desc="description"
-  dateBegin="dd/mm/yyyy"
-  dateEnd="dd/mm/yyyy"
+  title="Titre"
+  corporation="corporation"
+  location="Town, Country"
+  description="Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+  start="jj/mm/yyyy"
+  end="jj/mm/yyyy"
+  logo=""
   />
 
 <link rel="preconnect" href="https://googleapis.com">
 <link rel="preconnect" href="https://gstatic.com" crossorigin>
 <link href="https://googleapis.com" rel="stylesheet">
 
+<article class="card">
+  <header class="card-header">
+      {% if logo %}
+      <div class="card-logo">
+        <img src="{{ logo }}" alt="{{ corporation }}">
+      </div>
+      {% else %}{{ slot }}{% endif %}
+    <div>
+      <h1 class="card-title">{{ title }}</h1>
+      <p class="card-corp">{{ corporation }}</p>
+    </div>
+  </header>
 
-<div style="background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
-  <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color : rgb(224,38,60);">{{ title }}</h2>
-  <div style="display: flex; align-items: center; gap: 12px;">
-    {% if img %}
-      <img src="{{ img }}" alt="{{ imgdesc }}" style="width: 48px; height: 48px; object-fit: cover; flex-shrink: 0;">
-    {% endif %}
-    <h3 style="margin:0; font-family : 'Inter', sans-serif; font-weight: 400; color : rgb(160,160,160) ">{{ corp }}</h3>
-  </div>
+    <p>📍 Location : {{ location }}</p>
+    <p>📄 Description : {{ description }}</p>
+    <p>📅 Duration : {{ start }} to {{ end }}</p>
+</article>
 
-  <p>📍<b>Location :</b>{{ town }},{{ country }}</p>
-  <p>📝<b>Description :</b> {{ desc }}</p>
-  <p>📅<b>Duration :</b> {{ dateBegin }} to {{ dateEnd }}</p>
-  <a href="{{ href }}">details</a>
-</div>
-
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 340px;
+    padding: 16px;
+    background: #fff;
+    border: 2px solid #e8e2d4;
+    border-radius: 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+  }
+  .card p { 
+    margin:0;
+  }
+  .card-header {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  .card-logo {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+  }
+  .card-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit:contain;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #e11d48
+  }
+  .card-corp {
+    margin-top: 6px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #b5b5b5;
+  }
+</style>
