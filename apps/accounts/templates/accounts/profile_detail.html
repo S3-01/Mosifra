@@ -3,44 +3,102 @@
 {% block title %}Profil - MOSIFRA{% endblock %}
 
 {% block content %}
-    <main>
-        <h1>{{ profile_user.get_full_name|default:profile_user.email }}</h1>
 
-        <dl>
-            <dt>Rôle</dt>
-            <dd>{{ profile_user.get_role_display }}</dd>
 
-            <dt>Email</dt>
-            <dd>{{ profile_user.email }}</dd>
-        </dl>
+<main>
+    <section aria-labelledby="profile-title">
+        <header>
+            <h1>Profil</h1>
+            <span aria-hidden="true">MOSIFRA</span>
+        </header>
 
-        {% if role_profile %}
-            {% if profile_user.role == "university" or profile_user.role == "professional" %}
-                <h2>Organisation</h2>
-                <dl>
-                    <dt>Nom</dt>
-                    <dd>{{ role_profile.organisation_name }}</dd>
-
-                    <dt>Pays</dt>
-                    <dd>{{ role_profile.country }}</dd>
-
-                    <dt>Ville</dt>
-                    <dd>{{ role_profile.city }}</dd>
-
-                    {% if role_profile.website %}
-                        <dt>Site web</dt>
-                        <dd><a href="{{ role_profile.website }}">{{ role_profile.website }}</a></dd>
+        <div class="profile-card__content">
+            <section aria-label="Résumé du profil">
+                <div aria-hidden="true">
+                    {% if profile_user.first_name %}
+                        {{ profile_user.first_name|first|upper }}
+                    {% else %}
+                        {{ profile_user.email|first|upper }}
                     {% endif %}
-                </dl>
-            {% elif profile_user.role == "student" %}
-                <h2>Profil étudiant</h2>
-                <p>Aucune information complémentaire pour le moment.</p>
-            {% endif %}
-        {% endif %}
+                </div>
+                <div>
+                    <h2>{{ profile_user.get_full_name|default:profile_user.email }}</h2>
+                    <p>{{ profile_user.email }}</p>
+                    <span>{{ profile_user.get_role_display }}</span>
+                </div>
+            </section>
 
-        {% if institution %}
-            <h2>Institution gérée</h2>
-            <p><a href="{% url 'institutions:detail' institution.pk %}">{{ institution.name }}</a></p>
-        {% endif %}
-    </main>
+            <details open>
+                <summary>Mon compte</summary>
+                <div>
+                    <dl>
+                        <dt>Adresse e-mail</dt>
+                        <dd>{{ profile_user.email }}</dd>
+                        <dt>Nom d'utilisateur</dt>
+                        <dd>{{ profile_user.username }}</dd>
+                    </dl>
+                </div>
+            </details>
+
+            <details>
+                <summary>Mes informations personnelles</summary>
+                <div class="profile-section__body">
+                    <dl>
+                        <dt>Prénom</dt>
+                        <dd>{{ profile_user.first_name|default:"Non renseigné" }}</dd>
+                        <dt>Nom</dt>
+                        <dd>{{ profile_user.last_name|default:"Non renseigné" }}</dd>
+                        <dt>Rôle</dt>
+                        <dd>{{ profile_user.get_role_display }}</dd>
+                    </dl>
+                </div>
+            </details>
+
+            <details>
+                <summary>
+                    {% if profile_user.role == "student" %}
+                        Mes informations de scolarité
+                    {% elif profile_user.role == "university" %}
+                        Mon établissement
+                    {% elif profile_user.role == "professional" %}
+                        Mes informations professionnelles
+                    {% else %}
+                        Informations complémentaires
+                    {% endif %}
+                </summary>
+                <div >
+                    {% if role_profile %}
+                        {% if profile_user.role == "university" or profile_user.role == "professional" %}
+                            <dl>
+                                <dt>Organisation</dt>
+                                <dd>{{ role_profile.organisation_name }}</dd>
+                                <dt>Pays</dt>
+                                <dd>{{ role_profile.country }}</dd>
+                                <dt>Ville</dt>
+                                <dd>{{ role_profile.city }}</dd>
+                                {% if role_profile.website %}
+                                    <dt>Site web</dt>
+                                    <dd><a href="{{ role_profile.website }}">{{ role_profile.website }}</a></dd>
+                                {% endif %}
+                            </dl>
+                        {% else %}
+                            <p>Aucune information complémentaire renseignée.</p>
+                        {% endif %}
+                    {% else %}
+                        <p>Aucune information complémentaire renseignée.</p>
+                    {% endif %}
+                </div>
+            </details>
+
+            {% if institution %}
+                <details>
+                    <summary>Institution gérée</summary>
+                    <div>
+                        <p><a href="{% url 'institutions:detail' institution.pk %}">{{ institution.name }}</a></p>
+                    </div>
+                </details>
+            {% endif %}
+        </div>
+    </section>
+</main>
 {% endblock %}
