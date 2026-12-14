@@ -10,6 +10,9 @@
         <header>
             <h1>Profil</h1>
             <span aria-hidden="true">MOSIFRA</span>
+            {% if user.pk == profile_user.pk %}
+                <a href="{% url 'accounts:user_profile_edit' profile_user.pk %}">Modifier mon profil</a>
+            {% endif %}
         </header>
 
         <div class="profile-card__content">
