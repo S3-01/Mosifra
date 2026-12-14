@@ -1,0 +1,102 @@
+<c-vars
+    name="name institute"
+    logo=""
+    placeholder="Value"
+    value1=""
+    value2=""
+    value3=""
+    edit_url="#"
+/>
+
+<div class="institute-card">
+    <div class="institute-card__logo">
+        {% if logo %}
+            <img src="{{ logo }}" alt="{{ name }}">
+        {% else %}
+            {{ slot }}
+        {% endif %}
+    </div>
+
+    <span class="institute-card__name">{{ name }}</span>
+
+    <input type="text" class="institute-card__input" placeholder="{{ placeholder }}" value="{{ value1 }}">
+    <input type="text" class="institute-card__input institute-card__input--accent" placeholder="{{ placeholder }}" value="{{ value2 }}">
+    <input type="text" class="institute-card__input institute-card__input--accent" placeholder="{{ placeholder }}" value="{{ value3 }}">
+
+    <a href="{{ edit_url }}" class="institute-card__edit">Edit</a>
+</div>
+
+<style>
+    .institute-card {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 16px 8px 8px;
+        background: #fffdf0;
+        border: 1px solid #222;
+        border-radius: 14px;
+        font-family: Inter, system-ui, sans-serif;
+    }
+
+    .institute-card__logo {
+        width: 56px;
+        height: 56px;
+        flex-shrink: 0;
+        border: 1.5px solid #000;
+        border-radius: 50%;
+        background: #fff;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .institute-card__logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .institute-card__name {
+        font-size: 20px;
+        white-space: nowrap;
+        margin-right: 8px;
+    }
+
+    .institute-card__input {
+        flex: 1;
+        min-width: 0;
+        height: 40px;
+        padding: 0 16px;
+        font-size: 15px;
+        background: #fff;
+        border: 1.5px solid #000;
+        border-radius: 12px;
+        outline: none;
+    }
+    .institute-card__input::placeholder {
+        color: #bbb;
+    }
+
+    /* Bordure dégradée rose */
+    .institute-card__input--accent {
+        border: 1.5px solid transparent;
+        background:
+            linear-gradient(#fff, #fff) padding-box,
+            linear-gradient(90deg, #e11d48, #d946ef) border-box;
+    }
+
+    .institute-card__edit {
+        padding: 8px 14px;
+        font-size: 15px;
+        color: #000;
+        text-decoration: none;
+        border: 1.5px solid #000;
+        border-radius: 999px;
+        background: #fff;
+        transition: background .15s;
+    }
+    .institute-card__edit:hover {
+        background: #000;
+        color: #fff;
+    }
+</style>
