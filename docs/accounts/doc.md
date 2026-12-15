@@ -63,9 +63,22 @@ Each layer has one job: the form validates the input, the view checks the contex
 
 The login page is available at `/accounts/login/` and accepts the user's email and password. Inactive accounts cannot log in. “Remember me” keeps the session for two days; otherwise, the session expires when the browser is closed. Successful login redirects to `/accounts/home/`. Logout is available at `/accounts/logout/`.
 
-The authenticated navigation provides a dashboard and sections for students, companies, internships, applications, notifications and support. The dashboard welcomes the current user; the other sections currently show placeholder pages. These pages require authentication but do not currently restrict access to staff or superusers.
+The dashboard and the sections for students, companies, internships, applications, notifications and support are reserved to CITEF users (`RoleRequiredMixin`): an anonymous user is sent to the login page and any other role gets a 403. The dashboard welcomes the current user; the other sections currently show placeholder pages.
 
-The navigation also links to the institution list at `/institutions/`; see the [`institutions` documentation](../institutions/doc.md).
+### Navigation
+
+The navigation bar is defined in [templates/base.html](../../templates/base.html) and is only displayed to authenticated users. Its links depend on the role of the user:
+
+| Role | Links |
+|---|---|
+| `citef` | Dashboard, Institutions, Students, Companies, Internships, Applications, Notifications, Support |
+| `university` | Home, My institution (when the user manages one), Institutions |
+| `student` | Home |
+| `professional` | Home |
+
+Every authenticated user also gets the Log out link and the language selector. A user without a role, such as a superuser created with `createsuperuser`, only gets these two.
+
+To change the menu of a role, edit its branch of the `{% if user.role == ... %}` block in `base.html`.
 
 ## Registration flow
 
@@ -170,5 +183,6 @@ docker compose --env-file .env -f docker/compose.yaml exec web python manage.py 
 | `test_email_verification_service.py` | `EmailVerificationService` |
 | `test_authentication.py` | login, session expiry and redirects |
 | `test_views.py` | registration, verification and confirmation pages |
+| `test_navigation.py` | links of the navigation bar for each role, access to the administration pages |
 
 [← Back to the main documentation](../doc.md)

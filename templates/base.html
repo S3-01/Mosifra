@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+{% load i18n %}
 <html lang="en">
 <head>
     <meta charset="utf-8">
@@ -8,16 +9,28 @@
 <body>
     {% if user.is_authenticated %}
         <header>
-            <nav aria-label="Administration navigation">
-                <a href="{% url 'accounts:dashboard' %}">Dashboard</a>
-                <a href="{% url 'institutions:list' %}">Institutions</a>
-                <a href="{% url 'accounts:admin_section' 'students' %}">Students</a>
-                <a href="{% url 'accounts:admin_section' 'companies' %}">Companies</a>
-                <a href="{% url 'accounts:admin_section' 'internships' %}">Internships</a>
-                <a href="{% url 'accounts:admin_section' 'applications' %}">Applications</a>
-                <a href="{% url 'accounts:admin_section' 'notifications' %}">Notifications</a>
-                <a href="{% url 'accounts:admin_section' 'support' %}">Support</a>
-                <a href="{% url 'accounts:logout' %}">Log out</a>
+            <nav aria-label="{% trans 'Main navigation' %}">
+                {% if user.role == 'citef' %}
+                    <a href="{% url 'accounts:dashboard' %}">{% trans "Dashboard" %}</a>
+                    <a href="{% url 'institutions:list' %}">{% trans "Institutions" %}</a>
+                    <a href="{% url 'accounts:admin_section' 'students' %}">{% trans "Students" %}</a>
+                    <a href="{% url 'accounts:admin_section' 'companies' %}">{% trans "Companies" %}</a>
+                    <a href="{% url 'accounts:admin_section' 'internships' %}">{% trans "Internships" %}</a>
+                    <a href="{% url 'accounts:admin_section' 'applications' %}">{% trans "Applications" %}</a>
+                    <a href="{% url 'accounts:admin_section' 'notifications' %}">{% trans "Notifications" %}</a>
+                    <a href="{% url 'accounts:admin_section' 'support' %}">{% trans "Support" %}</a>
+                {% elif user.role == 'university' %}
+                    <a href="{% url 'accounts:home' %}">{% trans "Home" %}</a>
+                    {% if user.institution %}
+                        <a href="{% url 'institutions:detail' user.institution.pk %}">{% trans "My institution" %}</a>
+                    {% endif %}
+                    <a href="{% url 'institutions:list' %}">{% trans "Institutions" %}</a>
+                {% elif user.role == 'student' %}
+                    <a href="{% url 'accounts:home' %}">{% trans "Home" %}</a>
+                {% elif user.role == 'professional' %}
+                    <a href="{% url 'accounts:home' %}">{% trans "Home" %}</a>
+                {% endif %}
+                <a href="{% url 'accounts:logout' %}">{% trans "Log out" %}</a>
                 {% include "accounts/language_selector.html" %}
             </nav>
         </header>
