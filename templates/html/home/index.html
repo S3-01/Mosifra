@@ -17,8 +17,23 @@
             background-color: oldlace;
             min-height: 100vh;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
+            padding-top: 4.5rem;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4rem;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 0 1.5rem;
+            z-index: 1000;
         }
 
         .container {
@@ -74,11 +89,31 @@
             font-size: 0.8rem;
             color: #999;
         }
-    </style>
-</head>
+        .language_selector {
+            display: inline-flex;
+        }
 
+        .language_selector form {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .language_selector select,
+        .language_selector button {
+            padding: 0.45rem 0.6rem;
+        }
+
+    </style>
+
+</head>
 <body>
-    {% include "accounts/language_selector.html" %}
+    <header>
+        <div class="language_selector">
+            {% include "accounts/language_selector.html" %}
+        </div>
+    </header>
+
     <div class="container">
 
         <div class="logo">MOSIFRA</div>

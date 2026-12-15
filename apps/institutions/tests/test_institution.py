@@ -4,6 +4,8 @@ from django.urls import reverse
 from apps.accounts.models import Role, University, User
 from apps.institutions.models import Institution
 
+from .helpers import create_user
+
 
 class InstitutionListViewTests(TestCase):
     def setUp(self):
@@ -47,7 +49,15 @@ class InstitutionListViewTests(TestCase):
             address="Nantes",
             manager=manager,
         )
-        self.client.force_login(self.user)
+        University.objects.create(
+            user=manager,
+            organisation_name="Université de Nantes",
+            country="FR",
+            city="Nantes",
+            website="https://univ-nantes.example.com",
+        )
+        citef = create_user("citef@example.com", Role.CITEF)
+        self.client.force_login(citef)
 
         response = self.client.get(self.url, HTTP_ACCEPT_LANGUAGE="fr")
 
@@ -61,7 +71,16 @@ class InstitutionListViewTests(TestCase):
         self.assertContains(response, "Université de Nantes")
         self.assertContains(response, "https://university.example.com")
         self.assertContains(response, "https://iut-nantes.example.com")
+        self.assertContains(response, "Université de Nantes")
+        self.assertContains(response, "https://univ-nantes.example.com")
+        self.assertContains(
+            response,
+            reverse("institutions:detail", args=[institution.pk]),
+        )
         self.assertContains(response, "Nantes")
+        self.assertContains(response, reverse("accounts:dashboard"))
+        self.assertContains(response, reverse("set_language"))
+        self.assertContains(response, 'name="language"')
 
     def test_list_displays_french_empty_state_when_requested(self):
         self.client.force_login(self.user)

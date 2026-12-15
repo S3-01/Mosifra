@@ -101,13 +101,13 @@ There is one folder per translated language. English is the source language and 
 
 The language of a request is chosen in this order: the cookie set by the language selector, the `Accept-Language` header of the browser, then `LANGUAGE_CODE` (English).
 
-The `makemessages` and `compilemessages` commands need the GNU `gettext` tools, which the Docker image installs.
+The `makemessages` and `compilemessages` commands need the GNU `gettext` tools, which the Docker image installs. The Compose service compiles the catalogs on startup before running migrations and starting Django, so edits to a `.po` file take effect without committing generated `.mo` files.
 
 Always run them with `python manage.py`, never with `django-admin`: `django-admin` does not load the project settings, so it does not see `LOCALE_PATHS` and fails with `Unable to find a locale path`. `compilemessages` is given `--ignore=.venv` so that it skips the virtual environment stored in the project folder.
 
 ### Language selector
 
-The [language_selector.html](../apps/accounts/templates/accounts/language_selector.html) template displays a drop-down list of the languages of `LANGUAGES` and a button. Submitting it posts to the `set_language` view of Django, which stores the choice in the `django_language` cookie and redirects to the current page.
+The [language_selector.html](../apps/accounts/templates/accounts/language_selector.html) template displays a drop-down list of the languages of `LANGUAGES` and a button. It is included in the shared navigation bar for authenticated users and separately on the public home page. Submitting it posts to the `set_language` view of Django, which stores the choice in the `django_language` cookie and redirects to the current page.
 
 Include it in any page with:
 

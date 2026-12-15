@@ -43,6 +43,9 @@
             </dd>
         </dl>
 
-        <p><a href="{% url 'accounts:home' %}">{% trans "Back to home" %}</a></p>
+        <p>
+            <a href="{% url 'institutions:list' %}">{% trans "Back to institutions" %}</a>
+            <a href="{% url 'accounts:home' %}">{% trans "Back to home" %}</a>
+        </p>
     </main>
 {% endblock %}
