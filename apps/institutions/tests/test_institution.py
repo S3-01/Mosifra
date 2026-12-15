@@ -42,21 +42,22 @@ class InstitutionListViewTests(TestCase):
         )
         self.client.force_login(self.user)
 
-        response = self.client.get(self.url)
+        response = self.client.get(self.url, HTTP_ACCEPT_LANGUAGE="fr")
 
         self.assertEqual(response.status_code, 200)
         self.assertTemplateUsed(
             response,
             "institutions/institution_list.html",
         )
+        self.assertContains(response, "<caption>Liste des institutions</caption>")
         self.assertContains(response, "IUT de Nantes")
         self.assertContains(response, "https://iut-nantes.example.com")
         self.assertContains(response, "Nantes")
 
-    def test_list_displays_empty_state(self):
+    def test_list_displays_french_empty_state_when_requested(self):
         self.client.force_login(self.user)
 
-        response = self.client.get(self.url)
+        response = self.client.get(self.url, HTTP_ACCEPT_LANGUAGE="fr")
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Aucune institution à afficher.")

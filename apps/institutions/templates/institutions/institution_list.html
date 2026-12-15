@@ -1,20 +1,21 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Institutions - MOSIFRA{% endblock %}
+{% block title %}{% trans "Institutions" %} - MOSIFRA{% endblock %}
 
 {% block content %}
     <main>
-        <h1>Institutions</h1>
-        <p>Consultez les institutions enregistrées dans MOSIFRA.</p>
+        <h1>{% trans "Institutions" %}</h1>
+        <p>{% trans "Browse the institutions registered with MOSIFRA." %}</p>
 
         {% if institutions %}
             <table>
-                <caption>Liste des institutions</caption>
+                <caption>{% trans "Institution list" %}</caption>
                 <thead>
                     <tr>
-                        <th scope="col">Nom</th>
-                        <th scope="col">Site web</th>
-                        <th scope="col">Adresse</th>
+                        <th scope="col">{% trans "Name" %}</th>
+                        <th scope="col">{% trans "Website" %}</th>
+                        <th scope="col">{% trans "Address" %}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -28,7 +29,7 @@
                 </tbody>
             </table>
         {% else %}
-            <p role="status">Aucune institution à afficher.</p>
+            <p role="status">{% trans "No institutions to display." %}</p>
         {% endif %}
     </main>
 {% endblock %}

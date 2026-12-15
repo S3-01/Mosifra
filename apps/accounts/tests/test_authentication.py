@@ -42,7 +42,14 @@ class AuthenticationTests(TestCase):
         self.assertContains(response, 'name="username"')
         self.assertContains(response, 'name="password"')
         self.assertContains(response, 'name="remember_me"')
+        self.assertContains(response, 'name="language"')
         self.assertContains(response, "csrfmiddlewaretoken")
+
+    def test_login_form_uses_requested_language_for_labels(self):
+        response = self.client.get(self.login_url(), HTTP_ACCEPT_LANGUAGE="fr")
+
+        self.assertContains(response, "Adresse e-mail")
+        self.assertContains(response, "Se souvenir de moi")
 
     def test_login_with_valid_credentials_redirects_to_home(self):
         response = self.client.post(
@@ -163,6 +170,24 @@ class AuthenticationTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertTemplateUsed(response, "accounts/home.html")
         self.assertTrue(response.wsgi_request.user.is_authenticated)
+
+    def test_admin_navigation_and_section_are_translated(self):
+        self.client.force_login(self.user)
+
+        dashboard_response = self.client.get(
+            reverse("accounts:dashboard"),
+            HTTP_ACCEPT_LANGUAGE="fr",
+        )
+
+        self.assertContains(dashboard_response, "Tableau de bord")
+        self.assertContains(dashboard_response, "Étudiants")
+
+        section_response = self.client.get(
+            reverse("accounts:admin_section", args=["students"]),
+            HTTP_ACCEPT_LANGUAGE="fr",
+        )
+
+        self.assertContains(section_response, "<h1>Étudiants</h1>")
 
     def test_get_logout_page_does_not_end_the_session(self):
         self.client.force_login(self.user)
