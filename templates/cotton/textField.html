@@ -1,33 +1,31 @@
-{# @prop label:text | default:"label" | description:"label du text" #}
-<c-vars label="label"/>
+<c-vars name="" label="" placeholder="Value" value="" type="text" />
 
-<div class="mb-4">
-  {% if label %}
-    <label for="{{ name }}" class="block text-sm font-medium mb-1">
-      {{ label }}
-    </label>
-  {% endif %}
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
 
-  {% if multiline %}
-    <textarea
-      id="{{ name }}"
-      name="{{ name }}"
-      rows="{{ rows|default:4 }}"
-      placeholder="{{ placeholder|default:'' }}"
-      class="w-full border rounded px-3 py-2"
-    >{{ value|default:'' }}</textarea>
-  {% else %}
-    <input
-      type="{{ type|default:'text' }}"
-      id="{{ name }}"
-      name="{{ name }}"
-      value="{{ value|default:'' }}"
-      placeholder="{{ placeholder|default:'' }}"
-      class="w-full border rounded px-3 py-2"
-    />
-  {% endif %}
+<label class="field">
+  {% if label %}<span class="field-label">{{ label }}</span>{% endif %}
+  <input class="field-input" type="{{ type }}" name="{{ name }}" placeholder="{{ placeholder }}" value="{{ value }}">
+</label>
 
-  {% if help_text %}
-    <p class="text-xs text-gray-500 mt-1">{{ help_text }}</p>
-  {% endif %}
-</div>
+<style>
+  .field{
+    display:flex;
+    flex-direction: column;
+    gap: 10px;
+    font-family: Inter,sans-serif;
+  }
+  .field-label{
+    color:#000;
+  }
+  .field-input{
+    max-width: 100px;
+    padding: 0 24px;
+    border: 2px solid #000;
+    border-radius: 16px;
+  }
+  .field-input::placeholder{
+    color:#d0d0d0;
+  }
+</style>
