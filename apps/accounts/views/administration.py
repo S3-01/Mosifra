@@ -25,3 +25,7 @@ class StudentSectionView(AdminSectionView):
 
 class UniversitySectionView(AdminSectionView):
     allowed_roles = [Role.UNIVERSITY]
+
+
+class ProfessionalSectionView(AdminSectionView):
+    allowed_roles = [Role.PROFESSIONAL]

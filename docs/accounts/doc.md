@@ -74,11 +74,11 @@ The navigation bar is defined in [templates/base.html](../../templates/base.html
 | `citef` | Dashboard, Institutions, Students, Companies, Internships, Applications, Notifications, Support |
 | `university` | Dashboard (home page), Institution profile (when the user manages one), Students, Applications, Notifications |
 | `student` | Internship catalogue, My applications |
-| `professional` | Home |
+| `professional` | Dashboard (home page), Internships, Applications, Notifications |
 
 Every authenticated user also gets the Log out link and the language selector. A user without a role, such as a superuser created with `createsuperuser`, only gets these two.
 
-The links to pages that do not exist yet open a placeholder page reserved to the role: `accounts:university_section` for universities and `accounts:student_section` for students. Both reuse the template of `accounts:admin_section`. When a feature is implemented, its link points to the real page instead.
+The links to pages that do not exist yet open a placeholder page reserved to the role: `accounts:university_section` for universities, `accounts:student_section` for students and `accounts:professional_section` for professionals. They reuse the template of `accounts:admin_section`. When a feature is implemented, its link points to the real page instead.
 
 To change the menu of a role, edit its branch of the `{% if user.role == ... %}` block in `base.html`.
 
@@ -111,6 +111,7 @@ All routes belong to the `accounts` namespace and are mounted under `/accounts/`
 | `admin-section/<section_name>/` | `accounts:admin_section` | administration placeholder section |
 | `student-section/<section_name>/` | `accounts:student_section` | student placeholder section |
 | `university-section/<section_name>/` | `accounts:university_section` | university placeholder section |
+| `professional-section/<section_name>/` | `accounts:professional_section` | professional placeholder section |
 | `logout/` | `accounts:logout` | logout confirmation and action |
 | `register/student/<token>/` | `accounts:register_student` | student registration |
 | `register/university/<token>/` | `accounts:register_university` | university registration |
@@ -187,6 +188,6 @@ docker compose --env-file .env -f docker/compose.yaml exec web python manage.py 
 | `test_email_verification_service.py` | `EmailVerificationService` |
 | `test_authentication.py` | login, session expiry and redirects |
 | `test_views.py` | registration, verification and confirmation pages |
-| `test_navigation.py` | links of the navigation bar for each role, access to the administration, student and university pages |
+| `test_navigation.py` | links of the navigation bar for each role, access to the administration, student, university and professional pages |
 
 [← Back to the main documentation](../doc.md)

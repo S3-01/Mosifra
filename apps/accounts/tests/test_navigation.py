@@ -52,11 +52,15 @@ class NavigationTests(TestCase):
         self.assertNotContains(response, reverse('institutions:list'))
         self.assertNotContains(response, reverse('accounts:university_section', args=['students']))
 
-    def test_professional_does_not_see_the_administration_links(self):
+    def test_professional_sees_internships_and_applications(self):
         response = self.get_home(Role.PROFESSIONAL)
 
+        self.assertContains(response, reverse('accounts:professional_section', args=['internships']))
+        self.assertContains(response, reverse('accounts:professional_section', args=['applications']))
+        self.assertContains(response, reverse('accounts:professional_section', args=['notifications']))
         self.assertContains(response, reverse('accounts:logout'))
         self.assertNotContains(response, reverse('accounts:dashboard'))
+        self.assertNotContains(response, reverse('accounts:student_section', args=['internships']))
 
 
 class AdministrationAccessTests(TestCase):
@@ -97,6 +101,18 @@ class SectionAccessTests(TestCase):
 
         self.assertEqual(
             self.client.get(reverse('accounts:university_section', args=['students'])).status_code,
+            200,
+        )
+        self.assertEqual(
+            self.client.get(reverse('accounts:student_section', args=['internships'])).status_code,
+            403,
+        )
+
+    def test_professional_can_open_only_professional_sections(self):
+        self.client.force_login(create_user(email='professional@test.com', role=Role.PROFESSIONAL))
+
+        self.assertEqual(
+            self.client.get(reverse('accounts:professional_section', args=['internships'])).status_code,
             200,
         )
         self.assertEqual(

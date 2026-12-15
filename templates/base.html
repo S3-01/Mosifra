@@ -31,7 +31,10 @@
                     <a href="{% url 'accounts:student_section' 'internships' %}">{% trans "Internship catalogue" %}</a>
                     <a href="{% url 'accounts:student_section' 'applications' %}">{% trans "My applications" %}</a>
                 {% elif user.role == 'professional' %}
-                    <a href="{% url 'accounts:home' %}">{% trans "Home" %}</a>
+                    <a href="{% url 'accounts:home' %}">{% trans "Dashboard" %}</a>
+                    <a href="{% url 'accounts:professional_section' 'internships' %}">{% trans "Internships" %}</a>
+                    <a href="{% url 'accounts:professional_section' 'applications' %}">{% trans "Applications" %}</a>
+                    <a href="{% url 'accounts:professional_section' 'notifications' %}">{% trans "Notifications" %}</a>
                 {% endif %}
                 <a href="{% url 'accounts:logout' %}">{% trans "Log out" %}</a>
                 {% include "accounts/language_selector.html" %}
