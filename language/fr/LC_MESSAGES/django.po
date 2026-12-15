@@ -356,3 +356,104 @@ msgstr ""
 #: apps/institutions/forms/institution.py
 msgid "A user with that email already exists."
 msgstr "Un compte existe déjà avec cet email."
+
+#: templates/base.html
+msgid "Administration navigation"
+msgstr "Navigation d’administration"
+
+#: templates/base.html apps/accounts/templates/accounts/dashboard.html
+msgid "Dashboard"
+msgstr "Tableau de bord"
+
+#: templates/base.html apps/institutions/templates/institutions/institution_list.html
+msgid "Institutions"
+msgstr "Institutions"
+
+#: templates/base.html apps/accounts/views/administration.py
+msgid "Students"
+msgstr "Étudiants"
+
+#: templates/base.html apps/accounts/views/administration.py
+msgid "Companies"
+msgstr "Entreprises"
+
+#: templates/base.html apps/accounts/views/administration.py
+msgid "Internships"
+msgstr "Stages"
+
+#: templates/base.html apps/accounts/views/administration.py
+msgid "Applications"
+msgstr "Candidatures"
+
+#: templates/base.html apps/accounts/views/administration.py
+msgid "Notifications"
+msgstr "Notifications"
+
+#: templates/base.html apps/accounts/views/administration.py
+msgid "Support"
+msgstr "Assistance"
+
+#: apps/accounts/templates/accounts/dashboard.html
+#, python-format
+msgid "Welcome, %(name)s."
+msgstr "Bienvenue, %(name)s."
+
+#: apps/accounts/templates/accounts/dashboard.html
+msgid "Use the administration navigation to access each MOSIFRA area."
+msgstr "Utilisez la navigation d’administration pour accéder aux différentes sections de MOSIFRA."
+
+#: apps/accounts/templates/accounts/admin_section.html
+msgid "This section is ready in the administration navigation and will be available when its management features are implemented."
+msgstr "Cette section est prête dans la navigation d’administration et sera disponible lorsque ses fonctionnalités de gestion seront implémentées."
+
+#: apps/institutions/templates/institutions/institution_list.html
+msgid "Browse the institutions registered with MOSIFRA."
+msgstr "Consultez les institutions enregistrées dans MOSIFRA."
+
+#: apps/institutions/templates/institutions/institution_list.html
+msgid "Institution list"
+msgstr "Liste des institutions"
+
+#: apps/institutions/templates/institutions/institution_list.html
+msgid "No institutions to display."
+msgstr "Aucune institution à afficher."
+
+#: apps/institutions/templates/institutions/institution_list.html
+msgid "Registered institutions"
+msgstr "Établissements enregistrés"
+
+#: apps/institutions/templates/institutions/institution_list.html
+msgid "University profile"
+msgstr "Profil de l’université"
+
+#: apps/institutions/templates/institutions/institution_list.html
+msgid "University website"
+msgstr "Site web de l’université"
+
+#: apps/institutions/templates/institutions/institution_list.html
+msgid "Not available"
+msgstr "Non disponible"
+
+#: apps/accounts/forms/login.py apps/accounts/forms/invitation.py
+msgid "Email address"
+msgstr "Adresse e-mail"
+
+#: apps/accounts/forms/login.py
+msgid "Remember me"
+msgstr "Se souvenir de moi"
+
+#: apps/accounts/forms/invitation.py
+msgid "Role"
+msgstr "Rôle"
+
+#: apps/accounts/forms/invitation.py
+msgid "Student"
+msgstr "Étudiant"
+
+#: apps/accounts/forms/invitation.py
+msgid "Institution"
+msgstr "Établissement"
+
+#: apps/accounts/forms/invitation.py
+msgid "Professional"
+msgstr "Professionnel"
