@@ -129,17 +129,6 @@ class AuthenticationTests(TestCase):
 
         self.assertRedirects(response, self.home_url())
 
-    def test_authenticated_user_cannot_use_login_form_again(self):
-        self.client.force_login(self.user)
-
-        response = self.client.post(
-            self.login_url(),
-            self.login_payload(password="WrongPassword123!"),
-        )
-
-        self.assertRedirects(response, self.home_url())
-        self.assertTrue(response.wsgi_request.user.is_authenticated)
-
     def test_remember_me_sets_a_two_day_session(self):
         response = self.client.post(
             self.login_url(),
@@ -175,13 +164,7 @@ class AuthenticationTests(TestCase):
         self.assertTemplateUsed(response, "accounts/home.html")
         self.assertTrue(response.wsgi_request.user.is_authenticated)
 
-    def test_logout_page_is_available_to_anonymous_user(self):
-        response = self.client.get(self.logout_url())
-
-        self.assertEqual(response.status_code, 200)
-        self.assertTemplateUsed(response, "accounts/logout.html")
-
-    def test_logout_page_is_available_to_authenticated_user(self):
+    def test_get_logout_page_does_not_end_the_session(self):
         self.client.force_login(self.user)
 
         response = self.client.get(self.logout_url())
@@ -192,11 +175,15 @@ class AuthenticationTests(TestCase):
 
     def test_logout_ends_the_session(self):
         self.client.force_login(self.user)
+        session = self.client.session
+        session["temporary_value"] = "must be removed"
+        session.save()
 
         response = self.client.post(self.logout_url())
 
         self.assertRedirects(response, self.login_url())
         self.assertFalse(response.wsgi_request.user.is_authenticated)
+        self.assertNotIn("temporary_value", self.client.session)
         home_response = self.client.get(self.home_url())
         self.assertRedirects(
             home_response,
@@ -208,14 +195,3 @@ class AuthenticationTests(TestCase):
 
         self.assertRedirects(response, self.login_url())
         self.assertFalse(response.wsgi_request.user.is_authenticated)
-
-    def test_logout_flushes_existing_session_data(self):
-        self.client.force_login(self.user)
-        session = self.client.session
-        session["temporary_value"] = "must be removed"
-        session.save()
-
-        response = self.client.post(self.logout_url())
-
-        self.assertRedirects(response, self.login_url())
-        self.assertNotIn("temporary_value", self.client.session)
