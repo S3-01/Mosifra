@@ -1,0 +1,45 @@
+<c-vars name="" label="label" day="" month="" year=""/>
+
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
+
+<fieldset class="date">
+    <legend class="date-label">{{ label }}</legend>
+    <div class="date-row">
+        <input class="date-input" type="text" inputmode="numeric" maxlength="2" name="{{ name }}-day" placeholder="DD" value="{{ day }}">
+        <input class="date-input" type="text" inputmode="numeric" maxlength="2" name="{{ name }}-month" placeholder="MM" value="{{ month }}">
+        <input class="date-input date-input-year" type="text" inputmode="numeric" maxlength="4" name="{{ name }}-year" placeholder="YYYY" value="{{ year }}">
+    </div>
+</fieldset>
+
+<style>
+    .date{
+        font-family: Inter, sans-serif;
+        border:none;
+    }
+    .date-label{
+        margin-bottom: 10px;
+        font-size: 22px;
+        color:#000;
+    }
+    .date-row{
+        display: flex;
+        gap:14px;
+    }
+    .date-input {
+        width: 100px;
+        height: 56px;
+        padding: 0 24px;
+        font-size: 20px;
+        background-color: #fff;
+        border: 2px solid #000;
+        border-radius: 16px;
+    }
+    .date-input-year {
+        width: 130px;
+    }
+    .date-input::placeholder {
+        color:#d0d0d0
+    }
+</style>
