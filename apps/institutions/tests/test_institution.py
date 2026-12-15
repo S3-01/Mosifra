@@ -1,7 +1,7 @@
 from django.test import TestCase
 from django.urls import reverse
 
-from apps.accounts.models import Role, User
+from apps.accounts.models import Role, University, User
 from apps.institutions.models import Institution
 
 
@@ -32,6 +32,13 @@ class InstitutionListViewTests(TestCase):
             role=Role.UNIVERSITY,
             is_active=True,
         )
+        University.objects.create(
+            user=manager,
+            organisation_name="Université de Nantes",
+            country="FR",
+            city="Nantes",
+            website="https://university.example.com",
+        )
         Institution.objects.create(
             name="IUT de Nantes",
             website="https://iut-nantes.example.com",
@@ -49,8 +56,10 @@ class InstitutionListViewTests(TestCase):
             response,
             "institutions/institution_list.html",
         )
-        self.assertContains(response, "<caption>Liste des institutions</caption>")
+        self.assertContains(response, "<caption>Établissements enregistrés</caption>")
         self.assertContains(response, "IUT de Nantes")
+        self.assertContains(response, "Université de Nantes")
+        self.assertContains(response, "https://university.example.com")
         self.assertContains(response, "https://iut-nantes.example.com")
         self.assertContains(response, "Nantes")
 
@@ -61,3 +70,17 @@ class InstitutionListViewTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Aucune institution à afficher.")
+
+    def test_citef_can_create_institution_from_the_list(self):
+        citef = User.objects.create_user(
+            username="citef@example.com",
+            email="citef@example.com",
+            password="StrongPassword123!",
+            role=Role.CITEF,
+            is_active=True,
+        )
+        self.client.force_login(citef)
+
+        response = self.client.get(self.url)
+
+        self.assertContains(response, reverse("institutions:create"))

@@ -378,6 +378,22 @@ msgstr "Liste des institutions"
 msgid "No institutions to display."
 msgstr "Aucune institution à afficher."
 
+#: apps/institutions/templates/institutions/institution_list.html
+msgid "Registered institutions"
+msgstr "Établissements enregistrés"
+
+#: apps/institutions/templates/institutions/institution_list.html
+msgid "University profile"
+msgstr "Profil de l’université"
+
+#: apps/institutions/templates/institutions/institution_list.html
+msgid "University website"
+msgstr "Site web de l’université"
+
+#: apps/institutions/templates/institutions/institution_list.html
+msgid "Not available"
+msgstr "Non disponible"
+
 #: apps/accounts/forms/login.py apps/accounts/forms/invitation.py
 msgid "Email address"
 msgstr "Adresse e-mail"
