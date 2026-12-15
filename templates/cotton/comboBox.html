@@ -1,0 +1,49 @@
+{# @prop name:text | default:"" | description:"nom de l'input" #}
+{# @prop label:text | default:"" | description:"label descriptif" #}
+{# @prop placeholder:text | default:"choisir une option" | description:"indication utilisateur" #}
+{# @prop :options:text | default:"[]" | description:"liste des options" #}
+<c-vars name="" label="" placeholder="choisir une option" :options="[]" />
+
+{% if label %}
+  <label for="select_{{ name }}">{{ label }}</label>
+{% endif %}
+
+<select id="select_{{ name }}" name="{{ name }}" class="select" required>
+  <option value="" disabled selected>{{ placeholder }}</option>
+  {% for option in options %}
+    <option value="{{ option }}">{{ option }}</option>
+  {% endfor %}
+</select>
+
+<style>
+    .select {
+        appearance: none;
+        padding: .5rem 2.25rem .5rem .75rem;
+        border: 1px solid #fff;
+        border-radius: .5rem;
+        background: #fff no-repeat right .75rem center / .75rem;
+    }
+
+    .select:invalid {
+        color: #d0d0d0;
+    }
+    
+    @supports (appearance: base-select) {
+        .select,
+        .select::picker(select) { appearance: base-select; }        
+        .select::picker(select) {
+            border: 1px solid #ccc;
+            border-radius: .5rem;
+            padding: .25rem;
+        }       
+        .select option {
+            border: 1px solid transparent;
+            border-radius: .375rem;
+            padding: .5rem .75rem;
+        }       
+        .select option:hover {
+            border: solid 2px#e11d48;
+            background: #fff;
+    }
+}
+</style>
