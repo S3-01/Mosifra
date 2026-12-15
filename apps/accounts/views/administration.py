@@ -17,3 +17,11 @@ class AdminSectionView(RoleRequiredMixin, TemplateView):
         context = super().get_context_data(**kwargs)
         context["section_name"] = self.kwargs["section_name"]
         return context
+
+
+class StudentSectionView(AdminSectionView):
+    allowed_roles = [Role.STUDENT]
+
+
+class UniversitySectionView(AdminSectionView):
+    allowed_roles = [Role.UNIVERSITY]

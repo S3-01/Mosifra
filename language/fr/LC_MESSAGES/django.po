@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Mosifra\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 07:32+0000\n"
+"POT-Creation-Date: 2026-12-15 09:19+0000\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -85,8 +85,11 @@ msgstr "Invitation à rejoindre Mosifra"
 msgid "Create your account using this link : %(url)s"
 msgstr "Créez votre compte avec ce lien : %(url)s"
 
-#: apps/accounts/templates/accounts/home.html:4 templates/base.html:23
-#: templates/base.html:29 templates/base.html:31
+#: apps/accounts/templates/accounts/admin_section.html:9
+msgid "This section will be available when its features are implemented."
+msgstr "Cette section sera disponible lorsque ses fonctionnalités seront développées."
+
+#: apps/accounts/templates/accounts/home.html:4 templates/base.html:34
 msgid "Home"
 msgstr "Accueil"
 
@@ -112,7 +115,7 @@ msgid "View my institution"
 msgstr "Voir mon institution"
 
 #: apps/accounts/templates/accounts/home.html:19
-#: apps/accounts/templates/accounts/logout.html:12 templates/base.html:33
+#: apps/accounts/templates/accounts/logout.html:12 templates/base.html:36
 msgid "Log out"
 msgstr "Se déconnecter"
 
@@ -287,7 +290,7 @@ msgstr "En attente d’activation"
 
 #: apps/institutions/templates/institutions/institution_list.html:4
 #: apps/institutions/templates/institutions/institution_list.html:8
-#: templates/base.html:15 templates/base.html:27
+#: templates/base.html:15
 msgid "Institutions"
 msgstr "Institutions"
 
@@ -368,11 +371,11 @@ msgstr ""
 msgid "Main navigation"
 msgstr "Navigation principale"
 
-#: templates/base.html:14
+#: templates/base.html:14 templates/base.html:23
 msgid "Dashboard"
 msgstr "Tableau de bord"
 
-#: templates/base.html:16
+#: templates/base.html:16 templates/base.html:27
 msgid "Students"
 msgstr "Étudiants"
 
@@ -384,11 +387,11 @@ msgstr "Entreprises"
 msgid "Internships"
 msgstr "Stages"
 
-#: templates/base.html:19
+#: templates/base.html:19 templates/base.html:28
 msgid "Applications"
 msgstr "Candidatures"
 
-#: templates/base.html:20
+#: templates/base.html:20 templates/base.html:29
 msgid "Notifications"
 msgstr "Notifications"
 
@@ -397,8 +400,16 @@ msgid "Support"
 msgstr "Assistance"
 
 #: templates/base.html:25
-msgid "My institution"
-msgstr "Mon institution"
+msgid "Institution profile"
+msgstr "Profil établissement"
+
+#: templates/base.html:31
+msgid "Internship catalogue"
+msgstr "Catalogue des stages"
+
+#: templates/base.html:32
+msgid "My applications"
+msgstr "Mes candidatures"
 
 #: templates/html/home/index.html:121
 msgid "Welcome to Mosifra"
@@ -419,3 +430,6 @@ msgstr "Connectez-vous pour accéder à votre espace personnel."
 #: templates/html/home/index.html:134
 msgid "International internship management"
 msgstr "Gestion des stages à l’international"
+
+#~ msgid "My institution"
+#~ msgstr "Mon institution"

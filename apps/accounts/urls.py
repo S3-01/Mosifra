@@ -16,6 +16,8 @@ from apps.accounts.views.login import (
 from apps.accounts.views.administration import (
     AdminDashboardView,
     AdminSectionView,
+    StudentSectionView,
+    UniversitySectionView,
 )
 
 app_name = 'accounts'
@@ -28,6 +30,16 @@ urlpatterns = [
         'admin-section/<slug:section_name>/',
         AdminSectionView.as_view(),
         name='admin_section',
+    ),
+    path(
+        'student-section/<slug:section_name>/',
+        StudentSectionView.as_view(),
+        name='student_section',
+    ),
+    path(
+        'university-section/<slug:section_name>/',
+        UniversitySectionView.as_view(),
+        name='university_section',
     ),
     path('logout/', AccountLogoutView.as_view(), name='logout'),
     path(

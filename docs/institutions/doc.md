@@ -81,7 +81,7 @@ The role check used by the views is `RoleRequiredMixin`, in [apps/accounts/mixin
 
 The page at `/institutions/` displays each institution's name, its linked university profile and website, country, city, website, address and manager contact. The institution and university profile names link to the institution detail page for CITEF and university users, who are allowed to open it. If a legacy manager has no university profile, the list displays “Not available.” A CITEF user can also open the creation form from this page. Login is required to view the page.
 
-The shared navigation bar links to this page for CITEF and university users; see [Navigation](../accounts/doc.md#navigation) in the `accounts` documentation. The public home page includes the language selector separately. Changing language returns the user to the page they were viewing.
+The shared navigation bar links to this page for CITEF users; see [Navigation](../accounts/doc.md#navigation) in the `accounts` documentation. The public home page includes the language selector separately. Changing language returns the user to the page they were viewing.
 
 ## Access rules
 

@@ -39,15 +39,18 @@ class NavigationTests(TestCase):
         response = self.client.get(reverse('accounts:home'))
 
         self.assertContains(response, reverse('institutions:detail', args=[institution.pk]))
-        self.assertContains(response, reverse('institutions:list'))
+        self.assertContains(response, reverse('accounts:university_section', args=['students']))
+        self.assertNotContains(response, f'href="{reverse("institutions:list")}"')
         self.assertNotContains(response, reverse('accounts:dashboard'))
 
-    def test_student_sees_only_home(self):
+    def test_student_sees_internships_and_applications(self):
         response = self.get_home(Role.STUDENT)
 
-        self.assertContains(response, reverse('accounts:logout'))
+        self.assertContains(response, reverse('accounts:student_section', args=['internships']))
+        self.assertContains(response, reverse('accounts:student_section', args=['applications']))
         self.assertNotContains(response, reverse('accounts:dashboard'))
         self.assertNotContains(response, reverse('institutions:list'))
+        self.assertNotContains(response, reverse('accounts:university_section', args=['students']))
 
     def test_professional_does_not_see_the_administration_links(self):
         response = self.get_home(Role.PROFESSIONAL)
@@ -72,5 +75,31 @@ class AdministrationAccessTests(TestCase):
         self.assertEqual(self.client.get(reverse('accounts:dashboard')).status_code, 403)
         self.assertEqual(
             self.client.get(reverse('accounts:admin_section', args=['students'])).status_code,
+            403,
+        )
+
+
+class SectionAccessTests(TestCase):
+    def test_student_can_open_only_student_sections(self):
+        self.client.force_login(create_user(email='student@test.com', role=Role.STUDENT))
+
+        self.assertEqual(
+            self.client.get(reverse('accounts:student_section', args=['internships'])).status_code,
+            200,
+        )
+        self.assertEqual(
+            self.client.get(reverse('accounts:university_section', args=['students'])).status_code,
+            403,
+        )
+
+    def test_university_can_open_only_university_sections(self):
+        self.client.force_login(create_user(email='university@test.com', role=Role.UNIVERSITY))
+
+        self.assertEqual(
+            self.client.get(reverse('accounts:university_section', args=['students'])).status_code,
+            200,
+        )
+        self.assertEqual(
+            self.client.get(reverse('accounts:student_section', args=['internships'])).status_code,
             403,
         )

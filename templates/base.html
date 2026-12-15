@@ -20,13 +20,16 @@
                     <a href="{% url 'accounts:admin_section' 'notifications' %}">{% trans "Notifications" %}</a>
                     <a href="{% url 'accounts:admin_section' 'support' %}">{% trans "Support" %}</a>
                 {% elif user.role == 'university' %}
-                    <a href="{% url 'accounts:home' %}">{% trans "Home" %}</a>
+                    <a href="{% url 'accounts:home' %}">{% trans "Dashboard" %}</a>
                     {% if user.institution %}
-                        <a href="{% url 'institutions:detail' user.institution.pk %}">{% trans "My institution" %}</a>
+                        <a href="{% url 'institutions:detail' user.institution.pk %}">{% trans "Institution profile" %}</a>
                     {% endif %}
-                    <a href="{% url 'institutions:list' %}">{% trans "Institutions" %}</a>
+                    <a href="{% url 'accounts:university_section' 'students' %}">{% trans "Students" %}</a>
+                    <a href="{% url 'accounts:university_section' 'applications' %}">{% trans "Applications" %}</a>
+                    <a href="{% url 'accounts:university_section' 'notifications' %}">{% trans "Notifications" %}</a>
                 {% elif user.role == 'student' %}
-                    <a href="{% url 'accounts:home' %}">{% trans "Home" %}</a>
+                    <a href="{% url 'accounts:student_section' 'internships' %}">{% trans "Internship catalogue" %}</a>
+                    <a href="{% url 'accounts:student_section' 'applications' %}">{% trans "My applications" %}</a>
                 {% elif user.role == 'professional' %}
                     <a href="{% url 'accounts:home' %}">{% trans "Home" %}</a>
                 {% endif %}
