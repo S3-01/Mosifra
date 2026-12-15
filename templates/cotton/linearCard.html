@@ -1,44 +1,59 @@
+{# @prop name:text | default:"name" | description:"nom donné" #}
+{# @prop logo:text | default:"" | description:"chemin vers le logo" #}
+{# @prop placeholder:text | default:"Value" | description:"prompt utilisateur" #}
+{# @prop numberValue:number | default:1 | description:"nombre de champs" #}
+{# @prop prefix:text | default:"field" | description:"prefix du nom des champs" #}
+{# @prop edit:text | default:"#" | description:"lien du bouton d'edition" #}
 <c-vars
-    name="name institute"
+    name="name"
     logo=""
     placeholder="Value"
-    value1=""
-    value2=""
-    value3=""
-    edit_url="#"
+    numberValue="1"
+    prefix="field"
+    edit="#"
 />
 
-<div class="institute-card">
-    <div class="institute-card__logo">
-        {% if logo %}
+
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
+
+<div class="linear-card">
+    {% if logo %}
+        <div class="linear-card-logo">
             <img src="{{ logo }}" alt="{{ name }}">
-        {% else %}
-            {{ slot }}
-        {% endif %}
-    </div>
+        </div>
+    {% endif %}
+    <span class="linear-card-name">{{ name }}</span>
 
-    <span class="institute-card__name">{{ name }}</span>
+    {% with ''|center:numberValue as range %}
+        {% for _ in range %}
+            <input 
+                name="{{ prefix }}_{{ forloop.counter }}" 
+                type="text" 
+                class="linear-card-input" 
+                placeholder="{{ placeholder }}"
+            >
+        {% endfor %}
+    {% endwith %}
 
-    <input type="text" class="institute-card__input" placeholder="{{ placeholder }}" value="{{ value1 }}">
-    <input type="text" class="institute-card__input institute-card__input--accent" placeholder="{{ placeholder }}" value="{{ value2 }}">
-    <input type="text" class="institute-card__input institute-card__input--accent" placeholder="{{ placeholder }}" value="{{ value3 }}">
-
-    <a href="{{ edit_url }}" class="institute-card__edit">Edit</a>
+    <a href="{{ edit }}" class="linear-card-edit">Edit</a>
 </div>
 
+
 <style>
-    .institute-card {
-        display: flex;
+    .linear-card {
+        display: inline-flex;
         align-items: center;
         gap: 12px;
         padding: 8px 16px 8px 8px;
-        background: #fffdf0;
-        border: 1px solid #222;
+        background: #fff;
+        border: 1px solid #000;
         border-radius: 14px;
         font-family: Inter, system-ui, sans-serif;
     }
 
-    .institute-card__logo {
+    .linear-card-logo {
         width: 56px;
         height: 56px;
         flex-shrink: 0;
@@ -50,22 +65,22 @@
         align-items: center;
         justify-content: center;
     }
-    .institute-card__logo img {
+    .linear-card-logo img {
         width: 100%;
         height: 100%;
         object-fit: cover;
     }
 
-    .institute-card__name {
+    .linear-card-name {
         font-size: 20px;
         white-space: nowrap;
         margin-right: 8px;
     }
 
-    .institute-card__input {
+    .linear-card-input {
         flex: 1;
-        min-width: 0;
         height: 40px;
+        max-width:200px;
         padding: 0 16px;
         font-size: 15px;
         background: #fff;
@@ -73,19 +88,17 @@
         border-radius: 12px;
         outline: none;
     }
-    .institute-card__input::placeholder {
+    .linear-card-input::placeholder {
         color: #bbb;
     }
 
-    /* Bordure dégradée rose */
-    .institute-card__input--accent {
-        border: 1.5px solid transparent;
-        background:
-            linear-gradient(#fff, #fff) padding-box,
-            linear-gradient(90deg, #e11d48, #d946ef) border-box;
+    .linear-card-input:hover,
+    .linear-card-input:focus,
+    .linear-card-input:active {
+        border-color: #e11d48;
     }
 
-    .institute-card__edit {
+    .linear-card-edit {
         padding: 8px 14px;
         font-size: 15px;
         color: #000;
@@ -93,9 +106,8 @@
         border: 1.5px solid #000;
         border-radius: 999px;
         background: #fff;
-        transition: background .15s;
     }
-    .institute-card__edit:hover {
+    .linear-card-edit:hover {
         background: #000;
         color: #fff;
     }

@@ -1,3 +1,8 @@
+{# @prop name:text | default:"" | description:"nom du champ" #}
+{# @prop label:text | default:"" | description:"label descriptif" #}
+{# @prop placeholder:text | default:"Value" | description:"prompt utilisateur" #}
+{# @prop value:text | default:"" | description:"valeur du champ" #}
+{# @prop type:text | default:"text" | description:"type du champ" #}
 <c-vars name="" label="" placeholder="Value" value="" type="text" />
 
 <link rel="preconnect" href="https://googleapis.com">
@@ -24,6 +29,11 @@
     padding: 0 24px;
     border: 2px solid #000;
     border-radius: 16px;
+  }
+  .field-input:hover,
+  .field-input:focus,
+  .field-input:active {
+      border-color: #e11d48;
   }
   .field-input::placeholder{
     color:#d0d0d0;

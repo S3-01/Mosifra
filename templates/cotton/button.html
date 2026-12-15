@@ -1,4 +1,11 @@
+{# @prop href:text | default:"" | description:"lien du bouton" #}
+{# @prop type:text | default:"button" | description:"type du bouton" #}
+{# @prop label:text | default:"label" | description:"text du bouton" #}
 <c-vars href="" type="button" label="label"/>
+
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
 
 {% if href %}
     <a href="{{ href }}" class="btn">{{ label }}</a>
@@ -14,6 +21,7 @@
         font-size: 20px;
         color: #fff;
         background: #e11d48;
+        border:none;
         border-radius: 999px;
         cursor:pointer;
     }
