@@ -1,10 +1,22 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Home - MOSIFRA{% endblock %}
+{% block title %}{% trans "Home" %} - MOSIFRA{% endblock %}
 
 {% block content %}
     <main>
-        <h1>Welcome {{ user.first_name }}</h1>
-        <p>You are signed in with {{ user.email }}.</p>
+        <h1>{% blocktrans with name=user.first_name %}Welcome {{ name }}{% endblocktrans %}</h1>
+        <p>{% blocktrans with email=user.email %}You are signed in with {{ email }}.{% endblocktrans %}</p>
+
+        {% if user.role == 'citef' %}
+            <p><a href="{% url 'institutions:create' %}">{% trans "Create an institution" %}</a></p>
+        {% elif user.role == 'university' and user.institution %}
+            <p><a href="{% url 'institutions:detail' user.institution.pk %}">{% trans "View my institution" %}</a></p>
+        {% endif %}
+
+        <form method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+            <button type="submit">{% trans "Log out" %}</button>
+        </form>
     </main>
 {% endblock %}

@@ -24,14 +24,15 @@ The stack is Django with PostgreSQL, run through Docker Compose. The interface i
 | Application | Description | Documentation |
 |---|---|---|
 | `accounts` | User model, role profiles and invitation-based registration with email confirmation | [docs/accounts/doc.md](accounts/doc.md) |
-| `institutions` | Institution model and authenticated institution list | [docs/institutions/doc.md](institutions/doc.md) |
+| `institutions` | Institution creation by CITEF with its manager account, manager activation, institution record and authenticated institution list | [docs/institutions/doc.md](institutions/doc.md) |
 
 ## Project layout
 
 ```
 .
 ├── apps/           Django applications, one folder per application
-│   └── accounts/
+│   ├── accounts/
+│   └── institutions/
 ├── config/         project settings and root URL configuration
 ├── docker/         Docker Compose configuration (compose.yaml)
 ├── docs/           documentation (this folder)
@@ -50,8 +51,8 @@ Every command runs through Docker Compose. The `web` service runs Django and the
 | Generate the migrations of an app | `docker compose --env-file .env -f docker/compose.yaml exec web python manage.py makemigrations <app>` |
 | Open a Django shell | `docker compose --env-file .env -f docker/compose.yaml exec web python manage.py shell` |
 | Run the tests of an app | `docker compose --env-file .env -f docker/compose.yaml exec web python manage.py test apps.<app>` |
-| Extract the texts to translate | `docker compose --env-file .env -f docker/compose.yaml exec web django-admin makemessages -l <language> --ignore=docs` |
-| Compile the translations | `docker compose --env-file .env -f docker/compose.yaml exec web django-admin compilemessages` |
+| Extract the texts to translate | `docker compose --env-file .env -f docker/compose.yaml exec web python manage.py makemessages -l <language> --ignore=docs` |
+| Compile the translations | `docker compose --env-file .env -f docker/compose.yaml exec web python manage.py compilemessages --ignore=.venv` |
 | Follow the server logs | `docker compose --env-file .env -f docker/compose.yaml logs -f web` |
 | Stop and erase the database | `docker compose --env-file .env -f docker/compose.yaml down -v` |
 
@@ -95,29 +96,45 @@ There is one folder per translated language. English is the source language and 
 | `LOCALE_PATHS` | `[BASE_DIR / 'language']` |
 | `LANGUAGES` | the supported languages: English and French |
 | `MIDDLEWARE` | `django.middleware.locale.LocaleMiddleware`, after the session middleware and before `CommonMiddleware` |
+| Root URL configuration (`config/urls.py`) | `path('i18n/', include('django.conf.urls.i18n'))`, which provides the `set_language` route used by the language selector |
+| `LANGUAGE_COOKIE_AGE` | optional, how long the chosen language is remembered (until the browser is closed by default) |
 
-The language of a request is chosen from the `Accept-Language` header of the browser, and English is used when no supported language matches.
+The language of a request is chosen in this order: the cookie set by the language selector, the `Accept-Language` header of the browser, then `LANGUAGE_CODE` (English).
 
-The `makemessages` and `compilemessages` commands need the GNU `gettext` tools, which the Docker image installs.
+The `makemessages` and `compilemessages` commands need the GNU `gettext` tools, which the Docker image installs. The Compose service compiles the catalogs on startup before running migrations and starting Django, so edits to a `.po` file take effect without committing generated `.mo` files.
+
+Always run them with `python manage.py`, never with `django-admin`: `django-admin` does not load the project settings, so it does not see `LOCALE_PATHS` and fails with `Unable to find a locale path`. `compilemessages` is given `--ignore=.venv` so that it skips the virtual environment stored in the project folder.
+
+### Language selector
+
+The [language_selector.html](../apps/accounts/templates/accounts/language_selector.html) template displays a drop-down list of the languages of `LANGUAGES` and a button. It is included in the shared navigation bar for authenticated users and separately on the public home page. Submitting it posts to the `set_language` view of Django, which stores the choice in the `django_language` cookie and redirects to the current page.
+
+Include it in any page with:
+
+```
+{% include "accounts/language_selector.html" %}
+```
+
+A language added to `LANGUAGES` appears in the list without any change in the template. The names of the languages are shown in their own language, and the two labels of the selector, "Language" and "Change", are translated like any other text.
 
 ### Translating
 
 1. Write the new text in English with `_()` or `{% trans %}`.
-2. Run `makemessages -l fr --ignore=docs`. Existing translations are kept and new texts are added to `django.po`.
+2. Run `python manage.py makemessages -l fr --ignore=docs`. Existing translations are kept and new texts are added to `django.po`.
 3. Fill in the `msgstr` of each new `msgid` in `language/fr/LC_MESSAGES/django.po`.
-4. Run `compilemessages`.
+4. Run `python manage.py compilemessages --ignore=.venv`.
 5. Restart the server.
 
 ### Adding a language
 
 1. Add the language to `LANGUAGES`.
-2. Run `makemessages -l <code> --ignore=docs`. A code with a region uses an underscore for the folder, for example `pt_BR`.
-3. Translate the `django.po` file and run `compilemessages`.
+2. Run `python manage.py makemessages -l <code> --ignore=docs`. A code with a region uses an underscore for the folder, for example `pt_BR`.
+3. Translate the `django.po` file and run `python manage.py compilemessages --ignore=.venv`.
 
 ### Limits
 
 - An email is sent in the language of the request that triggers it, which is the sender's language, not the recipient's.
-- There is no language selector yet: the browser decides.
+- The chosen language is stored in a cookie, not on the user account: it is lost when the cookie is cleared and it is not used to pick the language of the emails.
 
 ## Conventions
 

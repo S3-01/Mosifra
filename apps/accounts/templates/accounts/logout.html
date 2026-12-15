@@ -1,19 +1,16 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Déconnexion - MOSIFRA</title>
-</head>
-<body>
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Logout" %} - MOSIFRA{% endblock %}
+
+{% block content %}
     <main>
-        <h1>Déconnexion</h1>
-        <p>Voulez-vous vraiment vous déconnecter ?</p>
+        <h1>{% trans "Logout" %}</h1>
+        <p>{% trans "Do you really want to log out?" %}</p>
         <form method="post">
             {% csrf_token %}
-            <button type="submit">Se déconnecter</button>
-            <a href="{% url 'accounts:login' %}">Annuler</a>
+            <button type="submit">{% trans "Log out" %}</button>
+            <a href="{% url 'accounts:login' %}">{% trans "Cancel" %}</a>
         </form>
     </main>
-</body>
-</html>
+{% endblock %}

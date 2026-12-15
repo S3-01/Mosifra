@@ -13,3 +13,4 @@ staticfiles/
 .idea/
 .vscode/
 .DS_Store
+*.mo

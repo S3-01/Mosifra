@@ -1,19 +1,15 @@
-{% load i18n %}{% get_current_language as LANGUAGE_CODE %}<!DOCTYPE html>
-<html lang="{{ LANGUAGE_CODE }}">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}{% endblock %} - Mosifra</title>
-</head>
-<body>
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
     <main>
         <h1>{% block heading %}{% endblock %}</h1>
         <p>{% trans "Email" %}: <strong>{{ email }}</strong></p>
         <form method="post">
             {% csrf_token %}
-            {{ form.as_p }}
+            {{ form.non_field_errors }}
+            {{ form.as_div }}
             <button type="submit">{% trans "Create my account" %}</button>
         </form>
     </main>
-</body>
-</html>
+{% endblock %}

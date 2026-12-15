@@ -1,23 +1,21 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Invitation temporaire - MOSIFRA</title>
-</head>
-<body>
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Temporary invitation" %} - MOSIFRA{% endblock %}
+
+{% block content %}
     <main>
-        <h1>Lien d'inscription temporaire</h1>
+        <h1>{% trans "Temporary registration link" %}</h1>
         <form method="post">
             {% csrf_token %}
-            {{ form.as_p }}
-            <button type="submit">Générer le lien</button>
+            {{ form.non_field_errors }}
+            {{ form.as_div }}
+            <button type="submit">{% trans "Generate the link" %}</button>
         </form>
 
         {% if invitation_url %}
-            <h2>Lien généré</h2>
+            <h2>{% trans "Generated link" %}</h2>
             <p><a href="{{ invitation_url }}">{{ invitation_url }}</a></p>
         {% endif %}
     </main>
-</body>
-</html>
+{% endblock %}

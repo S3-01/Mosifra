@@ -1,14 +1,11 @@
-{% load i18n %}{% get_current_language as LANGUAGE_CODE %}<!DOCTYPE html>
-<html lang="{{ LANGUAGE_CODE }}">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% trans "Check your email" %} - Mosifra</title>
-</head>
-<body>
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Check your email" %} - MOSIFRA{% endblock %}
+
+{% block content %}
     <main>
         <h1>{% trans "Check your email" %}</h1>
         <p>{% trans "A confirmation email has just been sent to you. Click the link it contains to activate your account." %}</p>
     </main>
-</body>
-</html>
+{% endblock %}

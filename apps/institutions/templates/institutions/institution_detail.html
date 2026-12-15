@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ institution.name }} - MOSIFRA{% endblock %}
+
+{% block content %}
+    <main>
+        <h1>{{ institution.name }}</h1>
+
+        <h2>{% trans "Organisation" %}</h2>
+        <dl>
+            <dt>{% trans "Website" %}</dt>
+            <dd>
+                {% if institution.website %}
+                    <a href="{{ institution.website }}">{{ institution.website }}</a>
+                {% else %}
+                    {% trans "Not provided" %}
+                {% endif %}
+            </dd>
+            <dt>{% trans "Country" %}</dt>
+            <dd>{{ institution.country.name }}</dd>
+            <dt>{% trans "City" %}</dt>
+            <dd>{{ institution.city }}</dd>
+            <dt>{% trans "Address" %}</dt>
+            <dd>{{ institution.address }}</dd>
+            <dt>{% trans "Created on" %}</dt>
+            <dd>{{ institution.created_at|date:"Y-m-d" }}</dd>
+        </dl>
+
+        <h2>{% trans "Manager" %}</h2>
+        <dl>
+            <dt>{% trans "Name" %}</dt>
+            <dd>{{ institution.manager.first_name }} {{ institution.manager.last_name }}</dd>
+            <dt>{% trans "Email" %}</dt>
+            <dd>{{ institution.manager.email }}</dd>
+            <dt>{% trans "Account" %}</dt>
+            <dd>
+                {% if institution.manager.is_active %}
+                    {% trans "Active" %}
+                {% else %}
+                    {% trans "Waiting for activation" %}
+                {% endif %}
+            </dd>
+        </dl>
+
+        <p>
+            <a href="{% url 'institutions:list' %}">{% trans "Back to institutions" %}</a>
+            <a href="{% url 'accounts:home' %}">{% trans "Back to home" %}</a>
+        </p>
+    </main>
+{% endblock %}
