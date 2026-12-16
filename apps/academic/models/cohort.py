@@ -4,6 +4,8 @@ from django.db import models
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
 
+from apps.accounts.models import University
+
 
 class Cohort(models.Model):
 
@@ -14,22 +16,22 @@ class Cohort(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
-    institution = models.ForeignKey(
-        "institutions.Institution",
+    university = models.ForeignKey(
+        University,
         on_delete=models.CASCADE,
         related_name="cohorts"
     )
 
 
     class Meta:
-        verbose_name = "Cohort"
-        verbose_name_plural = "Cohorts"
+        verbose_name = _("Cohort")
+        verbose_name_plural = _("Cohorts")
         ordering = ["-start_year", "name"]
 
         constraints = [
             models.UniqueConstraint(
-                fields=["institution", "name"],
-                name="unique_cohort_name_per_institution"
+                fields=["university", "name"],
+                name="unique_cohort_name_per_university"
             )
         ]
 

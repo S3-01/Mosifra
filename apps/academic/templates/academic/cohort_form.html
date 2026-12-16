@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+
+{% if object %}
+    <h1>{% trans "Edit a cohort" %}</h1>
+{% else %}
+    <h1>{% trans "Create a cohort" %}</h1>
+{% endif %}
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit" name="action" value="preview">
+        {% trans "Continue" %}
+    </button>
+
+    <a href="{% url 'academic:cohort-list' %}">
+        {% trans "Cancel" %}
+    </a>
+</form>
+
+{% endblock %}

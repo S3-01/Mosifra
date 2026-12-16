@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+
+<h1>{% trans "Add students" %}</h1>
+<p>
+    {% trans "Cohort" %}: {{ cohort.name }}
+</p>
+
+<form method="post" enctype="multipart/form-data">
+    <h2>{% trans "Import from CSV" %}</h2>
+    {{ csv_form.as_p }}
+    <button type="submit">
+        {% trans "Preview import" %}
+    </button>
+    <a href="{% url 'academic:cohort-detail' cohort.pk %}">
+        {% trans "Cancel" %}
+    </a>
+</form>
+
+{% endblock %}
