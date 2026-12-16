@@ -534,10 +534,6 @@ msgstr ""
 msgid "Address"
 msgstr "Adresse"
 
-#: apps/institutions/forms/institution.py:60
-msgid "A user with that email already exists."
-msgstr "Un compte existe déjà avec cet email."
-
 #: apps/institutions/services/manager_activation_service.py:13
 msgid "Activate your Mosifra account"
 msgstr "Activez votre compte Mosifra"
@@ -598,29 +594,9 @@ msgstr "Institutions"
 msgid "Browse the institutions registered in MOSIFRA."
 msgstr "Consultez les institutions enregistrées dans MOSIFRA."
 
-#: apps/institutions/templates/institutions/institution_list.html:16
-msgid "Registered institutions"
-msgstr "Liste des institutions"
-
 #: apps/institutions/templates/institutions/institution_list.html:19
 msgid "Institution"
 msgstr "Institution"
-
-#: apps/institutions/templates/institutions/institution_list.html:20
-msgid "University profile"
-msgstr "Profil universitaire"
-
-#: apps/institutions/templates/institutions/institution_list.html:21
-msgid "University website"
-msgstr "Site web de l’université"
-
-#: apps/institutions/templates/institutions/institution_list.html:47
-msgid "Not available"
-msgstr ""
-
-#: apps/institutions/templates/institutions/institution_list.html:76
-msgid "No institutions to display."
-msgstr "Aucune institution à afficher."
 
 #: apps/institutions/templates/institutions/manager_activation.html:4
 #: apps/institutions/templates/institutions/manager_activation.html:8
@@ -681,6 +657,99 @@ msgstr "Connectez-vous pour accéder à votre espace personnel."
 msgid "International internship management"
 msgstr "Gestion des stages à l’international"
 
+#: apps/institutions/forms/institution.py
+msgid "A user with that email already exists."
+msgstr "Un compte existe déjà avec cet email."
+
+#: templates/base.html
+msgid "Administration navigation"
+msgstr "Navigation d’administration"
+
+#: templates/base.html apps/accounts/templates/accounts/dashboard.html
+msgid "Dashboard"
+msgstr "Tableau de bord"
+
+#: templates/base.html apps/accounts/views/administration.py
+msgid "Students"
+msgstr "Étudiants"
+
+#: templates/base.html apps/accounts/views/administration.py
+msgid "Companies"
+msgstr "Entreprises"
+
+#: templates/base.html apps/accounts/views/administration.py
+msgid "Internships"
+msgstr "Stages"
+
+#: templates/base.html apps/accounts/views/administration.py
+msgid "Applications"
+msgstr "Candidatures"
+
+#: templates/base.html apps/accounts/views/administration.py
+msgid "Notifications"
+msgstr "Notifications"
+
+#: templates/base.html apps/accounts/views/administration.py
+msgid "Support"
+msgstr "Assistance"
+
+#: apps/accounts/templates/accounts/dashboard.html
+#, python-format
+msgid "Welcome, %(name)s."
+msgstr "Bienvenue, %(name)s."
+
+#: apps/accounts/templates/accounts/dashboard.html
+msgid "Use the administration navigation to access each MOSIFRA area."
+msgstr "Utilisez la navigation d’administration pour accéder aux différentes sections de MOSIFRA."
+
+#: apps/accounts/templates/accounts/admin_section.html
+msgid "This section is ready in the administration navigation and will be available when its management features are implemented."
+msgstr "Cette section est prête dans la navigation d’administration et sera disponible lorsque ses fonctionnalités de gestion seront implémentées."
+
+#: apps/institutions/templates/institutions/institution_list.html
+msgid "Browse the institutions registered with MOSIFRA."
+msgstr "Consultez les institutions enregistrées dans MOSIFRA."
+
+#: apps/institutions/templates/institutions/institution_list.html
+msgid "Institution list"
+msgstr "Liste des institutions"
+
+#: apps/institutions/templates/institutions/institution_list.html
+msgid "No institutions to display."
+msgstr "Aucune institution à afficher."
+
+#: apps/institutions/templates/institutions/institution_list.html
+msgid "Registered institutions"
+msgstr "Établissements enregistrés"
+
+#: apps/institutions/templates/institutions/institution_list.html
+msgid "University profile"
+msgstr "Profil de l’université"
+
+#: apps/institutions/templates/institutions/institution_list.html
+msgid "University website"
+msgstr "Site web de l’université"
+
+#: apps/institutions/templates/institutions/institution_list.html
+msgid "Not available"
+msgstr "Non disponible"
+
+#: apps/accounts/forms/login.py apps/accounts/forms/invitation.py
+msgid "Email address"
+msgstr "Adresse e-mail"
+
+#: apps/accounts/forms/login.py
+msgid "Remember me"
+msgstr "Se souvenir de moi"
+
+#: apps/accounts/forms/invitation.py
+msgid "Role"
+msgstr "Rôle"
+
+#: apps/accounts/forms/invitation.py
+msgid "Professional"
+msgstr "Professionnel"
+
 #~ msgid "Update cohort"
 #~ msgstr "Modifier la promotion"
 
@@ -693,23 +762,10 @@ msgstr "Gestion des stages à l’international"
 #~ msgid "Main navigation"
 #~ msgstr "Navigation principale"
 
-#~ msgid "Dashboard"
-#~ msgstr "Tableau de bord"
-
-#~ msgid "Welcome {{ name }}"
-#~ msgstr "Bienvenue {{ name }}"
-
-#~ msgid "You are signed in with {{ email }}."
-#~ msgstr "Vous êtes connecté avec {{ email }}."
-
 #~ msgid "If you did not request this, do not click the link below."
 #~ msgstr ""
 #~ "Si vous n'êtes pas à l'origine de cette demande, ne cliquez pas sur le "
 #~ "lien ci-dessous."
-
-#~ msgid "Are you sure you want to delete the cohort \"{{ cohort_name }}\"?"
-#~ msgstr ""
-#~ "Êtes-vous sûr de vouloir supprimer la promotion « {{ cohort_name }} » ?"
 
 #~ msgid "An account has been created for you on Mosifra."
 #~ msgstr "Un compte a été créé pour vous sur Mosifra."

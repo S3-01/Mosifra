@@ -1,9 +1,10 @@
 {% extends "base.html" %}
-{% block title %}Dashboard - MOSIFRA{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Dashboard" %} - MOSIFRA{% endblock %}
 {% block content %}
     <main>
-        <h1>Dashboard</h1>
-        <p>Welcome, {{ user.get_full_name|default:user.username }}.</p>
+        <h1>{% trans "Dashboard" %}</h1>
+        <p>{% blocktrans with name=user.get_full_name|default:user.username %}Welcome, {{ name }}.{% endblocktrans %}</p>
         <section>
             <h2>Academic management</h2>
             <p>Manage your university cohorts and students.</p>
@@ -17,5 +18,4 @@
                 View institutions
             </a>
         </section>
-    </main>
 {% endblock %}
