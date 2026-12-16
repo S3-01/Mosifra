@@ -6,6 +6,15 @@ from apps.academic.models import Cohort
 
 class CohortForm(forms.ModelForm):
 
+    csv_file = forms.FileField(
+        label=_("Import students from CSV"),
+        required=False,
+        widget=forms.ClearableFileInput(attrs={
+            "class": "form-control",
+            "accept": ".csv",
+        })
+    )
+
     class Meta:
         model = Cohort
 
@@ -36,9 +45,8 @@ class CohortForm(forms.ModelForm):
             }),
         }
 
-    def __init__(self, *args, institution=None, **kwargs):
+    def __init__(self, *args, university=None, **kwargs):
         super().__init__(*args, **kwargs)
 
-        if institution is not None:
-            self.instance.institution = institution
-
+        if university is not None:
+            self.instance.university = university

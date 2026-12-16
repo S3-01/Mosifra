@@ -15,9 +15,9 @@ class CohortStudentInline(admin.TabularInline):
 @admin.register(Cohort)
 class CohortAdmin(admin.ModelAdmin):
 
-    list_display = ("name", "institution", "start_year", "end_year", "created_at")
+    list_display = ("name", "university", "start_year", "end_year", "created_at")
 
-    list_filter = ("start_year", "end_year", "institution")
+    list_filter = ("start_year", "end_year", "university")
 
     search_fields = ("name",)
 
