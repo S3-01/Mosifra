@@ -5,13 +5,12 @@
 <form action="{% url 'set_language' %}" method="post">
     {% csrf_token %}
     <input type="hidden" name="next" value="{{ request.get_full_path }}">
-    <label for="language">{% trans "Language" %}</label>
-    <select name="language" id="language">
-        {% for language in languages %}
-            <option value="{{ language.code }}"{% if language.code == LANGUAGE_CODE %} selected{% endif %}>
-                {{ language.name_local }}
-            </option>
-        {% endfor %}
-    </select>
+    <c-comboBox
+        label="{% trans "Language" %}"
+        name="language"
+        placeholder="{% trans 'Choose a language' %}"
+        :options="languages"
+        :selected="LANGUAGE_CODE"
+    />
     <button type="submit">{% trans "Change" %}</button>
 </form>

@@ -2,21 +2,29 @@
 {# @prop label:text | default:"" | description:"label descriptif" #}
 {# @prop placeholder:text | default:"choisir une option" | description:"indication utilisateur" #}
 {# @prop :options:text | default:"[]" | description:"liste des options" #}
-<c-vars name="" label="" placeholder="choisir une option" :options="[]" />
+{# @prop selected:text | default:"" | description:"option choisit" #}
+<c-vars name="" label="" placeholder="choisir une option" :options="[]" selected="" />
+
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
 
 {% if label %}
   <label for="select_{{ name }}">{{ label }}</label>
 {% endif %}
 
 <select id="select_{{ name }}" name="{{ name }}" class="select" required>
-  <option value="" disabled selected>{{ placeholder }}</option>
+  <option value="" disabled {% if not selected %}selected{% endif %}>{{ placeholder }}</option>
   {% for option in options %}
-    <option value="{{ option }}">{{ option }}</option>
+    <option value="{{ option.code|default:option }}"{% if option.code|default:option == selected %} selected{% endif %}>{{ option.name_local|default:option }}</option>
   {% endfor %}
 </select>
 
 <style>
-    .select {
+    label {
+        font-family: Inter, sans-serif;
+    }
+    select {
         appearance: none;
         padding: .5rem 2.25rem .5rem .75rem;
         border: 1px solid #fff;
