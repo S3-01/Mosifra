@@ -19,6 +19,34 @@ class StudentImportService:
     MAX_FILE_SIZE = 5 * 1024 * 1024
 
     @staticmethod
+    @transaction.atomic
+    def resend_invitation(*, student_id, cohort, request):
+        student = CohortStudent.objects.select_for_update().get(
+            id=student_id,
+            cohort=cohort,
+        )
+
+        if student.user_id is not None:
+            raise ValidationError(
+                _("This student already has an account.")
+            )
+
+        if User.objects.filter(email__iexact=student.email).exists():
+            raise ValidationError(
+                _("An account already exists for this email address.")
+            )
+
+        transaction.on_commit(
+            lambda: InvitationService.send_invitation(
+                request,
+                student.email,
+                Role.STUDENT,
+            )
+        )
+
+        return student
+
+    @staticmethod
     def get_students(cohort):
         return CohortStudent.objects.filter(
             cohort=cohort

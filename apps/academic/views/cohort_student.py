@@ -1,12 +1,14 @@
 from django.contrib import messages
 from django.core.exceptions import ValidationError
 from django.http import Http404, HttpResponseRedirect
+from django.shortcuts import render
 from django.urls import reverse, reverse_lazy
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import DetailView, CreateView, View
 
 from apps.academic.models import Cohort, CohortStudent
-from apps.academic.forms.cohort_student import CohortStudentForm
+from apps.academic.forms.cohort_student import CohortStudentForm, StudentManualFormSet, \
+    StudentCSVForm
 from apps.academic.services.cohort_service import CohortService
 from apps.academic.services.student_import_service import StudentImportService
 
@@ -171,7 +173,8 @@ class CohortStudentCreateView(UniversityRequiredMixin, View):
         try:
             imported = StudentImportService.import_students(
                 cohort=cohort,
-                students=data["students"]
+                students=data["students"],
+                request=self.request,
             )
         except ValidationError as error:
             messages.error(self.request, error)
@@ -227,5 +230,45 @@ class CohortStudentDeleteView(UniversityRequiredMixin, View):
             reverse(
                 "academic:cohort-detail",
                 kwargs={"pk": cohort_pk}
+            )
+        )
+
+class CohortStudentResendInvitationView(UniversityRequiredMixin, View):
+
+    def post(self, request, cohort_pk, student_pk):
+        try:
+            cohort = CohortService.get_cohort(
+                cohort_pk,
+                self.get_university(),
+            )
+
+            StudentImportService.resend_invitation(
+                student_id=student_pk,
+                cohort=cohort,
+                request=request,
+            )
+
+        except Cohort.DoesNotExist:
+            raise Http404
+        except CohortStudent.DoesNotExist:
+            raise Http404
+        except ValidationError as error:
+            messages.error(request, error)
+            return HttpResponseRedirect(
+                reverse(
+                    "academic:cohort-detail",
+                    kwargs={"pk": cohort_pk},
+                )
+            )
+
+        messages.success(
+            request,
+            _("Invitation successfully resent."),
+        )
+
+        return HttpResponseRedirect(
+            reverse(
+                "academic:cohort-detail",
+                kwargs={"pk": cohort_pk},
             )
         )

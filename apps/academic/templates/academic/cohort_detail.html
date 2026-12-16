@@ -49,6 +49,14 @@
                                 </button>
                             </form>
                         {% endif %}
+                        {% if student.account_status == student.AccountStatus.PENDING %}
+                            <form method="post" action="{% url 'academic:cohort-student-resend-invitation' cohort.pk student.pk %}">
+                                {% csrf_token %}
+                                <button type="submit">
+                                    {% trans "Resend invitation" %}
+                                </button>
+                            </form>
+                        {% endif %}
                         <form
                             method="post"
                             action="{% url 'academic:cohort-student-delete' cohort.pk student.pk %}"

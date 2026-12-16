@@ -2,72 +2,152 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Mosifra\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 08:38+0000\n"
+"POT-Creation-Date: 2026-12-16 07:57+0000\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: apps/academic/forms/cohort.py:19 apps/academic/models/cohort.py:11
+#: apps/academic/forms/cohort.py:10 apps/academic/forms/cohort_student.py:23
+msgid "Import students from CSV"
+msgstr "Importer des étudiants depuis un fichier CSV"
+
+#: apps/academic/forms/cohort.py:28 apps/academic/models/cohort.py:13
 msgid "Cohort name"
 msgstr "Nom de la promotion"
 
-#: apps/academic/forms/cohort.py:20 apps/academic/models/cohort.py:12
+#: apps/academic/forms/cohort.py:29 apps/academic/models/cohort.py:14
+#: apps/academic/templates/academic/cohort_detail.html:7
 #: apps/academic/templates/academic/cohort_list.html:24
 msgid "Start year"
 msgstr "Année de début"
 
-#: apps/academic/forms/cohort.py:21 apps/academic/models/cohort.py:13
+#: apps/academic/forms/cohort.py:30 apps/academic/models/cohort.py:15
+#: apps/academic/templates/academic/cohort_detail.html:9
 #: apps/academic/templates/academic/cohort_list.html:25
 msgid "End year"
 msgstr "Année de fin"
 
-#: apps/academic/forms/cohort.py:27
+#: apps/academic/forms/cohort.py:36
 #, fuzzy
 #| msgid "Cohort name"
 msgid "Enter cohort name"
 msgstr "Nom de la promotion"
 
-#: apps/academic/models/cohort.py:25
+#: apps/academic/models/cohort.py:27
+#: apps/academic/templates/academic/cohort_student_form.html:7
 msgid "Cohort"
 msgstr "Promotion"
 
-#: apps/academic/models/cohort.py:26
+#: apps/academic/models/cohort.py:28
 #: apps/academic/templates/academic/cohort_list.html:6
 msgid "Cohorts"
 msgstr "Promotions"
 
-#: apps/academic/models/cohort.py:41
+#: apps/academic/models/cohort.py:43
 msgid "The end year cannot be before the start year."
 msgstr "L'année de fin ne peut pas être antérieure à l'année de début."
 
+#: apps/academic/models/cohort_student.py:10
+msgid "Pending"
+msgstr "En attente"
+
 #: apps/academic/models/cohort_student.py:11
+#: apps/institutions/templates/institutions/institution_detail.html:39
+msgid "Active"
+msgstr "Actif"
+
+#: apps/academic/models/cohort_student.py:12
+msgid "Deactivated"
+msgstr "Désactivé"
+
+#: apps/academic/models/cohort_student.py:16
+#: apps/academic/templates/academic/cohort_detail.html:20
+#: apps/academic/templates/academic/cohort_import_preview.html:34
 #: apps/accounts/forms/registration.py:12
 #: apps/institutions/forms/institution.py:36
 msgid "First name"
 msgstr "Prénom"
 
-#: apps/academic/models/cohort_student.py:12
+#: apps/academic/models/cohort_student.py:17
+#: apps/academic/templates/academic/cohort_detail.html:21
+#: apps/academic/templates/academic/cohort_import_preview.html:35
 #: apps/accounts/forms/registration.py:16
 #: apps/institutions/forms/institution.py:41
 msgid "Last name"
 msgstr "Nom"
 
-#: apps/academic/models/cohort_student.py:13
+#: apps/academic/models/cohort_student.py:18
+#: apps/academic/templates/academic/cohort_detail.html:22
+#: apps/academic/templates/academic/cohort_import_preview.html:36
 #: apps/accounts/templates/accounts/register/base.html:7
 #: apps/institutions/forms/institution.py:46
 #: apps/institutions/templates/institutions/institution_detail.html:34
 msgid "Email"
 msgstr "Adresse e-mail"
 
-#: apps/academic/models/cohort_student.py:32
+#: apps/academic/models/cohort_student.py:37
 msgid "Cohort student"
 msgstr "Étudiant de la promotion"
 
-#: apps/academic/models/cohort_student.py:33
+#: apps/academic/models/cohort_student.py:38
 msgid "Cohort students"
 msgstr "Étudiants de la promotion"
+
+#: apps/academic/services/student_import_service.py:33
+msgid "This student account is already deactivated."
+msgstr "Ce compte étudiant est déjà désactivé."
+
+#: apps/academic/services/student_import_service.py:53
+msgid "This student account is already active."
+msgstr "Ce compte étudiant est déjà actif."
+
+#: apps/academic/services/student_import_service.py:85
+msgid "This student has no account yet."
+msgstr "Cet étudiant ne possède pas encore de compte."
+
+#: apps/academic/services/student_import_service.py:103
+msgid "This student cannot be added."
+msgstr "Cet étudiant ne peut pas être ajouté."
+
+#: apps/academic/services/student_import_service.py:143
+msgid "The CSV file must not exceed 5 MB."
+msgstr "Le fichier CSV ne doit pas dépasser 5 Mo."
+
+#: apps/academic/services/student_import_service.py:146
+msgid "Only CSV files are accepted."
+msgstr "Seuls les fichiers CSV sont acceptés."
+
+#: apps/academic/services/student_import_service.py:152
+msgid "The CSV file must use UTF-8 encoding."
+msgstr "Le fichier CSV doit utiliser l'encodage UTF-8."
+
+#: apps/academic/services/student_import_service.py:156
+msgid "The CSV file is empty."
+msgstr "Le fichier CSV est vide."
+
+#: apps/academic/services/student_import_service.py:174
+msgid "The CSV must contain first_name, last_name and email columns."
+msgstr ""
+"Le fichier CSV doit contenir les colonnes first_name, last_name et email."
+
+#: apps/academic/services/student_import_service.py:241
+msgid "First name, last name and email are required."
+msgstr "Le prénom, le nom et l'adresse e-mail sont obligatoires."
+
+#: apps/academic/services/student_import_service.py:250
+msgid "Invalid email address."
+msgstr "Adresse e-mail invalide."
+
+#: apps/academic/services/student_import_service.py:293
+msgid "This email address belongs to a non-student account."
+msgstr ""
+"Cette adresse e-mail appartient à un compte qui n'est pas un compte étudiant."
+
+#: apps/academic/services/student_import_service.py:312
+msgid "This account cannot be reactivated automatically."
+msgstr "Ce compte ne peut pas être réactivé automatiquement."
 
 #: apps/academic/templates/academic/cohort_confirm_delete.html:6
 msgid "Delete cohort"
@@ -87,35 +167,116 @@ msgid "Confirm deletion"
 msgstr "Confirmer la suppression"
 
 #: apps/academic/templates/academic/cohort_confirm_delete.html:23
-#: apps/academic/templates/academic/cohort_form.html:23
+#: apps/academic/templates/academic/cohort_form.html:22
+#: apps/academic/templates/academic/cohort_student_form.html:17
 #: apps/accounts/templates/accounts/logout.html:13
 msgid "Cancel"
 msgstr "Annuler"
 
+#: apps/academic/templates/academic/cohort_detail.html:12
+msgid "Add a student"
+msgstr "Ajouter un étudiant"
+
+#: apps/academic/templates/academic/cohort_detail.html:14
+msgid "Students"
+msgstr "Étudiants"
+
+#: apps/academic/templates/academic/cohort_detail.html:23
+#: apps/institutions/templates/institutions/institution_detail.html:36
+msgid "Account"
+msgstr "Compte"
+
+#: apps/academic/templates/academic/cohort_detail.html:24
+#: apps/academic/templates/academic/cohort_list.html:26
+msgid "Actions"
+msgstr "Actions"
+
+#: apps/academic/templates/academic/cohort_detail.html:40
+msgid "Deactivate account"
+msgstr "Désactiver le compte"
+
+#: apps/academic/templates/academic/cohort_detail.html:48
+msgid "Reactivate account"
+msgstr "Réactiver le compte"
+
+#: apps/academic/templates/academic/cohort_detail.html:58
+#: apps/academic/templates/academic/cohort_import_preview.html:52
+msgid "Remove"
+msgstr "Supprimer"
+
+#: apps/academic/templates/academic/cohort_detail.html:67
+msgid "No students in this cohort yet."
+msgstr "Aucun étudiant dans cette promotion pour le moment."
+
+#: apps/academic/templates/academic/cohort_detail.html:70
+msgid "Back to cohorts"
+msgstr "Retour aux promotions"
+
 #: apps/academic/templates/academic/cohort_form.html:7
-msgid "Update cohort"
-msgstr "Modifier la promotion"
+msgid "Edit a cohort"
+msgstr "Modifier une promotion"
 
 #: apps/academic/templates/academic/cohort_form.html:9
-msgid "Create cohort"
-msgstr "Créer une promotion"
-
-#: apps/academic/templates/academic/cohort_form.html:19
-msgid "Save"
-msgstr "Enregistrer"
-
 #: apps/academic/templates/academic/cohort_list.html:9
 msgid "Create a cohort"
 msgstr "Créer une promotion"
+
+#: apps/academic/templates/academic/cohort_form.html:18
+msgid "Continue"
+msgstr "Continuer"
+
+#: apps/academic/templates/academic/cohort_import_preview.html:5
+msgid "Import preview"
+msgstr "Aperçu de l'importation"
+
+#: apps/academic/templates/academic/cohort_import_preview.html:7
+msgid "Summary"
+msgstr "Résumé"
+
+#: apps/academic/templates/academic/cohort_import_preview.html:9
+#: apps/academic/templates/academic/cohort_import_preview.html:30
+msgid "Students to import"
+msgstr "Étudiants à importer"
+
+#: apps/academic/templates/academic/cohort_import_preview.html:13
+#: apps/academic/templates/academic/cohort_import_preview.html:64
+msgid "Duplicates in CSV"
+msgstr "Doublons dans le fichier CSV"
+
+#: apps/academic/templates/academic/cohort_import_preview.html:17
+#: apps/academic/templates/academic/cohort_import_preview.html:76
+msgid "Already existing students"
+msgstr "Étudiants déjà existants"
+
+#: apps/academic/templates/academic/cohort_import_preview.html:21
+#: apps/academic/templates/academic/cohort_import_preview.html:88
+msgid "Invalid rows"
+msgstr "Lignes invalides"
+
+#: apps/academic/templates/academic/cohort_import_preview.html:37
+msgid "Action"
+msgstr "Action"
+
+#: apps/academic/templates/academic/cohort_import_preview.html:60
+msgid "No students to import."
+msgstr "Aucun étudiant à importer."
+
+#: apps/academic/templates/academic/cohort_import_preview.html:93
+msgid "Line"
+msgstr "Ligne"
+
+#: apps/academic/templates/academic/cohort_import_preview.html:104
+msgid "Confirm import"
+msgstr "Confirmer l'importation"
+
+#: apps/academic/templates/academic/cohort_import_preview.html:108
+msgid "Back"
+msgstr "Retour"
 
 #: apps/academic/templates/academic/cohort_list.html:23
 #: apps/institutions/templates/institutions/institution_detail.html:32
 msgid "Name"
 msgstr "Nom"
-
-#: apps/academic/templates/academic/cohort_list.html:26
-msgid "Actions"
-msgstr "Actions"
 
 #: apps/academic/templates/academic/cohort_list.html:39
 msgid "Edit"
@@ -125,21 +286,62 @@ msgstr "Modifier"
 msgid "Delete"
 msgstr "Supprimer"
 
-#: apps/academic/templates/academic/cohort_list.html:53
+#: apps/academic/templates/academic/cohort_list.html:47
+msgid "View students"
+msgstr "Voir les étudiants"
+
+#: apps/academic/templates/academic/cohort_list.html:57
 msgid "No cohorts found."
 msgstr "Aucune promotion trouvée."
 
-#: apps/academic/views/cohort.py:60
+#: apps/academic/templates/academic/cohort_student_form.html:5
+msgid "Add students"
+msgstr "Ajouter des étudiants"
+
+#: apps/academic/templates/academic/cohort_student_form.html:11
+msgid "Import from CSV"
+msgstr "Importer depuis un fichier CSV"
+
+#: apps/academic/templates/academic/cohort_student_form.html:14
+msgid "Preview import"
+msgstr "Prévisualiser l'importation"
+
+#: apps/academic/views/cohort.py:132 apps/academic/views/cohort_student.py:162
+msgid "Your preview has expired. Please try again."
+msgstr "Votre aperçu a expiré. Veuillez réessayer."
+
+#: apps/academic/views/cohort.py:151
 msgid "Cohort successfully created."
 msgstr "Promotion créée avec succès."
 
-#: apps/academic/views/cohort.py:88
+#: apps/academic/views/cohort.py:333
 msgid "Cohort successfully updated."
 msgstr "Promotion modifiée avec succès."
 
-#: apps/academic/views/cohort.py:108
+#: apps/academic/views/cohort.py:354
 msgid "Cohort successfully deleted."
 msgstr "Promotion supprimée avec succès."
+
+#: apps/academic/views/cohort.py:380
+msgid "Student account successfully deactivated."
+msgstr "Le compte étudiant a été désactivé avec succès."
+
+#: apps/academic/views/cohort.py:412
+msgid "Student account successfully reactivated."
+msgstr "Le compte étudiant a été réactivé avec succès."
+
+#: apps/academic/views/cohort_student.py:107
+msgid "Please add at least one student or select a CSV file."
+msgstr "Veuillez ajouter au moins un étudiant ou sélectionner un fichier CSV."
+
+#: apps/academic/views/cohort_student.py:189
+#, python-format
+msgid "%(count)s student(s) successfully imported."
+msgstr "%(count)s étudiant(s) importé(s) avec succès."
+
+#: apps/academic/views/cohort_student.py:223
+msgid "Student successfully removed."
+msgstr "Étudiant supprimé avec succès."
 
 #: apps/accounts/forms/registration.py:20
 msgid "Password"
@@ -183,6 +385,14 @@ msgstr "Ville"
 #: apps/institutions/templates/institutions/institution_list.html:24
 msgid "Website"
 msgstr "Site web"
+
+#: apps/accounts/models/user.py:13
+msgid "Cohort removal"
+msgstr "Suppression de promotion"
+
+#: apps/accounts/models/user.py:14
+msgid "Administrative"
+msgstr "Administratif"
 
 #: apps/accounts/services/email_verification_service.py:12
 msgid "Confirm your email"
@@ -315,6 +525,8 @@ msgid ""
 "A confirmation email has just been sent to you. Click the link it contains "
 "to activate your account."
 msgstr ""
+"Un e-mail de confirmation vient de vous être envoyé. Cliquez sur le lien "
+"qu'il contient pour activer votre compte."
 
 #: apps/institutions/forms/institution.py:30
 #: apps/institutions/templates/institutions/institution_detail.html:24
@@ -372,14 +584,6 @@ msgstr "Non renseigné"
 #: apps/institutions/templates/institutions/institution_detail.html:26
 msgid "Created on"
 msgstr "Créée le"
-
-#: apps/institutions/templates/institutions/institution_detail.html:36
-msgid "Account"
-msgstr "Compte"
-
-#: apps/institutions/templates/institutions/institution_detail.html:39
-msgid "Active"
-msgstr "Actif"
 
 #: apps/institutions/templates/institutions/institution_detail.html:41
 msgid "Waiting for activation"
@@ -477,8 +681,35 @@ msgstr "Connectez-vous pour accéder à votre espace personnel."
 msgid "International internship management"
 msgstr "Gestion des stages à l’international"
 
+#~ msgid "Update cohort"
+#~ msgstr "Modifier la promotion"
+
+#~ msgid "Create cohort"
+#~ msgstr "Créer une promotion"
+
+#~ msgid "Save"
+#~ msgstr "Enregistrer"
+
 #~ msgid "Main navigation"
 #~ msgstr "Navigation principale"
 
 #~ msgid "Dashboard"
 #~ msgstr "Tableau de bord"
+
+#~ msgid "Welcome {{ name }}"
+#~ msgstr "Bienvenue {{ name }}"
+
+#~ msgid "You are signed in with {{ email }}."
+#~ msgstr "Vous êtes connecté avec {{ email }}."
+
+#~ msgid "If you did not request this, do not click the link below."
+#~ msgstr ""
+#~ "Si vous n'êtes pas à l'origine de cette demande, ne cliquez pas sur le "
+#~ "lien ci-dessous."
+
+#~ msgid "Are you sure you want to delete the cohort \"{{ cohort_name }}\"?"
+#~ msgstr ""
+#~ "Êtes-vous sûr de vouloir supprimer la promotion « {{ cohort_name }} » ?"
+
+#~ msgid "An account has been created for you on Mosifra."
+#~ msgstr "Un compte a été créé pour vous sur Mosifra."
