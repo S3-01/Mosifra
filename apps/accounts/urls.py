@@ -18,6 +18,8 @@ from apps.accounts.views.administration import (
     AdminSectionView,
 )
 
+from apps.accounts.views.profile import UserProfileDetailView, UserProfileEditView
+
 app_name = 'accounts'
 
 urlpatterns = [
@@ -59,5 +61,15 @@ urlpatterns = [
         'confirm-email/<str:token>/',
         ConfirmEmailView.as_view(),
         name='confirm_email'
-    )
+    ),
+    path(
+        "users/<uuid:pk>/",
+        UserProfileDetailView.as_view(),
+        name="user_profile"
+    ),
+    path(
+        "users/<uuid:pk>/edit/",
+        UserProfileEditView.as_view(),
+        name="user_profile_edit",
+    ),
 ]
