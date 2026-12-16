@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<h1>{{ cohort.name }}</h1>
+
+<p>
+    {% trans "Start year" %} : {{ cohort.start_year }}
+    <br>
+    {% trans "End year" %} : {{ cohort.end_year }}
+</p>
+<a href="{% url 'academic:cohort-student-create' cohort.pk %}">
+    {% trans "Add a student" %}
+</a>
+<h2>{% trans "Students" %} ({{ students.count }})</h2>
+
+{% if students %}
+    <table>
+        <thead>
+            <tr>
+                <th>{% trans "First name" %}</th>
+                <th>{% trans "Last name" %}</th>
+                <th>{% trans "Email" %}</th>
+                <th>{% trans "Account" %}</th>
+                <th>{% trans "Actions" %}</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for student in students %}
+                <tr>
+                    <td>{{ student.first_name }}</td>
+                    <td>{{ student.last_name }}</td>
+                    <td>{{ student.email }}</td>
+                    <td>{{ student.account_status.label }}</td>
+                    <td>
+                        {% if student.account_status == student.AccountStatus.ACTIVE %}
+                            <form method="post" action="{% url 'academic:cohort-student-deactivate' cohort.pk student.pk %}">
+                                {% csrf_token %}
+                                <button type="submit">
+                                    {% trans "Deactivate account" %}
+                                </button>
+                            </form>
+                        {% endif %}
+                        {% if student.account_status == student.AccountStatus.DEACTIVATED %}
+                            <form method="post" action="{% url 'academic:cohort-student-activate' cohort.pk student.pk %}">
+                                {% csrf_token %}
+                                <button type="submit">
+                                    {% trans "Reactivate account" %}
+                                </button>
+                            </form>
+                        {% endif %}
+                        {% if student.account_status == student.AccountStatus.PENDING %}
+                            <form method="post" action="{% url 'academic:cohort-student-resend-invitation' cohort.pk student.pk %}">
+                                {% csrf_token %}
+                                <button type="submit">
+                                    {% trans "Resend invitation" %}
+                                </button>
+                            </form>
+                        {% endif %}
+                        <form
+                            method="post"
+                            action="{% url 'academic:cohort-student-delete' cohort.pk student.pk %}"
+                        >
+                            {% csrf_token %}
+                            <button type="submit">
+                                {% trans "Remove" %}
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>{% trans "No students in this cohort yet." %}</p>
+{% endif %}
+<a href="{% url 'academic:cohort-list' %}">
+    {% trans "Back to cohorts" %}
+</a>
+{% endblock %}

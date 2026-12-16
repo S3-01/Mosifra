@@ -1,5 +1,6 @@
 from django.db import transaction
 
+from apps.academic.models import CohortStudent
 from apps.accounts.models import Professional, Role, Student, University, User
 
 
@@ -47,24 +48,32 @@ class RegistrationService:
             'website': cleaned_data['website']
         }
 
+    @staticmethod
+    def _link_cohort_student(user):
+        """
+        Attach the user to every unattached cohort record sharing its email address.
+
+        :param user: freshly created student user.
+        :type user: User
+        :return: number of cohort records attached to the user.
+        :rtype: int
+        """
+        return CohortStudent.objects.filter(
+            email__iexact=user.email,
+            user__isnull=True
+        ).update(user=user)
+
     @classmethod
     @transaction.atomic
     def register_student(cls, email, cleaned_data):
         """
-        Register a student: create the user and its ``Student`` profile.
-
-        :param email: email address taken from the invitation.
-        :type email: str
-        :param cleaned_data: validated form data, must contain ``password``, ``first_name``
-            and ``last_name``.
-        :type cleaned_data: dict
-        :return: the created inactive user.
-        :rtype: User
-        :raises IntegrityError: if an account already exists for this email address,
-            nothing is saved in that case.
+        Register a student: create the user and its ``Student`` profile, then attach the user
+        to its cohort record.
+        ...
         """
         user = cls._create_user(email, cleaned_data, Role.STUDENT)
         Student.objects.create(user=user)
+        cls._link_cohort_student(user)
         return user
 
     @classmethod

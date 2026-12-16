@@ -4,6 +4,7 @@ from django.urls import reverse_lazy
 from django.views import View
 from django.views.generic import FormView, TemplateView
 
+from apps.academic.models import CohortStudent
 from apps.accounts.forms.registration import (
     ProfessionalRegistrationForm,
     StudentRegistrationForm,
@@ -37,9 +38,23 @@ class BaseRegisterView(FormView):
             raise Http404
         if User.objects.filter(email=invitation['email']).exists():
             raise Http404
+        if not self.is_invitation_still_valid(invitation['email']):
+            raise Http404
 
         self.email = invitation['email']
         return super().dispatch(request, *args, **kwargs)
+
+    def is_invitation_still_valid(self, email):
+        """
+        Extra check run once the token itself is verified. Subclasses override it to
+        revoke invitations whose source no longer exists.
+
+        :param email: email address taken from the invitation.
+        :type email: str
+        :return: True if the invitation can still be used.
+        :rtype: bool
+        """
+        return True
 
     def get_context_data(self, **kwargs):
         """
@@ -85,6 +100,21 @@ class StudentRegisterView(BaseRegisterView):
     role = Role.STUDENT
     form_class = StudentRegistrationForm
     template_name = 'accounts/register/student.html'
+
+    def is_invitation_still_valid(self, email):
+        """
+        A student invitation is only valid while the student is still listed in a cohort.
+        Removing the student from the cohort revokes the link already sent.
+
+        :param email: email address taken from the invitation.
+        :type email: str
+        :return: True if a cohort record without account exists for this email.
+        :rtype: bool
+        """
+        return CohortStudent.objects.filter(
+            email__iexact=email,
+            user__isnull=True
+        ).exists()
 
     def register(self, email, cleaned_data):
         """
