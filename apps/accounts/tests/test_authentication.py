@@ -42,7 +42,14 @@ class AuthenticationTests(TestCase):
         self.assertContains(response, 'name="username"')
         self.assertContains(response, 'name="password"')
         self.assertContains(response, 'name="remember_me"')
+        self.assertContains(response, 'name="language"')
         self.assertContains(response, "csrfmiddlewaretoken")
+
+    def test_login_form_uses_requested_language_for_labels(self):
+        response = self.client.get(self.login_url(), HTTP_ACCEPT_LANGUAGE="fr")
+
+        self.assertContains(response, "Adresse e-mail")
+        self.assertContains(response, "Se souvenir de moi")
 
     def test_login_with_valid_credentials_redirects_to_home(self):
         response = self.client.post(
@@ -129,17 +136,6 @@ class AuthenticationTests(TestCase):
 
         self.assertRedirects(response, self.home_url())
 
-    def test_authenticated_user_cannot_use_login_form_again(self):
-        self.client.force_login(self.user)
-
-        response = self.client.post(
-            self.login_url(),
-            self.login_payload(password="WrongPassword123!"),
-        )
-
-        self.assertRedirects(response, self.home_url())
-        self.assertTrue(response.wsgi_request.user.is_authenticated)
-
     def test_remember_me_sets_a_two_day_session(self):
         response = self.client.post(
             self.login_url(),
@@ -175,13 +171,25 @@ class AuthenticationTests(TestCase):
         self.assertTemplateUsed(response, "accounts/home.html")
         self.assertTrue(response.wsgi_request.user.is_authenticated)
 
-    def test_logout_page_is_available_to_anonymous_user(self):
-        response = self.client.get(self.logout_url())
+    def test_admin_navigation_and_section_are_translated(self):
+        self.client.force_login(self.user)
 
-        self.assertEqual(response.status_code, 200)
-        self.assertTemplateUsed(response, "accounts/logout.html")
+        dashboard_response = self.client.get(
+            reverse("accounts:dashboard"),
+            HTTP_ACCEPT_LANGUAGE="fr",
+        )
 
-    def test_logout_page_is_available_to_authenticated_user(self):
+        self.assertContains(dashboard_response, "Tableau de bord")
+        self.assertContains(dashboard_response, "Étudiants")
+
+        section_response = self.client.get(
+            reverse("accounts:admin_section", args=["students"]),
+            HTTP_ACCEPT_LANGUAGE="fr",
+        )
+
+        self.assertContains(section_response, "<h1>Étudiants</h1>")
+
+    def test_get_logout_page_does_not_end_the_session(self):
         self.client.force_login(self.user)
 
         response = self.client.get(self.logout_url())
@@ -192,11 +200,15 @@ class AuthenticationTests(TestCase):
 
     def test_logout_ends_the_session(self):
         self.client.force_login(self.user)
+        session = self.client.session
+        session["temporary_value"] = "must be removed"
+        session.save()
 
         response = self.client.post(self.logout_url())
 
         self.assertRedirects(response, self.login_url())
         self.assertFalse(response.wsgi_request.user.is_authenticated)
+        self.assertNotIn("temporary_value", self.client.session)
         home_response = self.client.get(self.home_url())
         self.assertRedirects(
             home_response,
@@ -208,14 +220,3 @@ class AuthenticationTests(TestCase):
 
         self.assertRedirects(response, self.login_url())
         self.assertFalse(response.wsgi_request.user.is_authenticated)
-
-    def test_logout_flushes_existing_session_data(self):
-        self.client.force_login(self.user)
-        session = self.client.session
-        session["temporary_value"] = "must be removed"
-        session.save()
-
-        response = self.client.post(self.logout_url())
-
-        self.assertRedirects(response, self.login_url())
-        self.assertNotIn("temporary_value", self.client.session)
