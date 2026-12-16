@@ -6,7 +6,7 @@
 {% block content %}
     <main>
         <h1>{% trans "Institutions" %}</h1>
-        <p>{% trans "Browse the institutions registered in MOSIFRA." %}</p>
+        <p>{% trans "Browse the institutions registered with MOSIFRA." %}</p>
         {% if user.role == "citef" %}
             <p><a href="{% url 'institutions:create' %}">{% trans "Create an institution" %}</a></p>
         {% endif %}

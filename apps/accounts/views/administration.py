@@ -1,4 +1,5 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.utils.translation import gettext
 from django.views.generic import TemplateView
 
 
@@ -11,5 +12,14 @@ class AdminSectionView(LoginRequiredMixin, TemplateView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context["section_name"] = self.kwargs["section_name"]
+        section_name = self.kwargs["section_name"]
+        section_names = {
+            "students": gettext("Students"),
+            "companies": gettext("Companies"),
+            "internships": gettext("Internships"),
+            "applications": gettext("Applications"),
+            "notifications": gettext("Notifications"),
+            "support": gettext("Support"),
+        }
+        context["section_name"] = section_names.get(section_name, section_name.title())
         return context

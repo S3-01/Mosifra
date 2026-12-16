@@ -1,24 +1,25 @@
 from django import forms
+from django.utils.translation import gettext_lazy as _
 
 from apps.accounts.models import Role
 
 
 class TemporaryInvitationForm(forms.Form):
     email = forms.EmailField(
-        label="Adresse email",
+        label=_("Email address"),
         widget=forms.EmailInput(
             attrs={
-                "placeholder": "etudiant@example.com",
+                "placeholder": "student@example.com",
                 "autocomplete": "email",
             }
         ),
     )
     role = forms.ChoiceField(
-        label="Rôle",
+        label=_("Role"),
         choices=(
-            (Role.STUDENT, "Étudiant"),
-            (Role.UNIVERSITY, "Institution"),
-            (Role.PROFESSIONAL, "Professionnel"),
+            (Role.STUDENT, _("Student")),
+            (Role.UNIVERSITY, _("Institution")),
+            (Role.PROFESSIONAL, _("Professional")),
         ),
         widget=forms.Select,
     )

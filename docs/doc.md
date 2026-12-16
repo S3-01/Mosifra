@@ -25,6 +25,7 @@ The stack is Django with PostgreSQL, run through Docker Compose. The interface i
 |---|---|---|
 | `accounts` | User model, role profiles and invitation-based registration with email confirmation | [docs/accounts/doc.md](accounts/doc.md) |
 | `institutions` | Institution creation by CITEF with its manager account, manager activation, institution record and authenticated institution list | [docs/institutions/doc.md](institutions/doc.md) |
+| `academic` | University cohorts, student lists, CSV imports and student account lifecycle | [docs/academic/doc.md](academic/doc.md) |
 
 ## Project layout
 

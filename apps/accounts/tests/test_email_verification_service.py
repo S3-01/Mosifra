@@ -29,7 +29,7 @@ class EmailVerificationServiceTests(TestCase):
         self.assertEqual(message.to, [self.user.email])
         self.assertEqual(message.subject, EmailVerificationService.EMAIL_SUBJECT)
 
-        url = message.body.split(' : ', 1)[1].strip()
+        url = message.body.split(': ', 1)[1].strip()
         token = url.rstrip('/').rsplit('/', 1)[1]
         self.assertEqual(
             url, request.build_absolute_uri(reverse('accounts:confirm_email', args=[token]))

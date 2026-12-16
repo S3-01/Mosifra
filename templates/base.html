@@ -1,25 +1,26 @@
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ LANGUAGE_CODE }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}MOSIFRA{% endblock %}</title>
 </head>
 <body>
+    {% include "accounts/language_selector.html" %}
     {% if user.is_authenticated %}
         <header>
-            <nav aria-label="Administration navigation">
-                <a href="{% url 'accounts:dashboard' %}">Dashboard</a>
-                <a href="{% url 'institutions:list' %}">Institutions</a>
-                <a href="{% url 'accounts:admin_section' 'students' %}">Students</a>
-                <a href="{% url 'accounts:admin_section' 'companies' %}">Companies</a>
-                <a href="{% url 'accounts:admin_section' 'internships' %}">Internships</a>
-                <a href="{% url 'accounts:admin_section' 'applications' %}">Applications</a>
-                <a href="{% url 'accounts:admin_section' 'notifications' %}">Notifications</a>
-                <a href="{% url 'accounts:admin_section' 'support' %}">Support</a>
-                <a href="{% url 'accounts:user_profile' user.pk %}">Mon profil</a>
-                <a href="{% url 'accounts:logout' %}">Log out</a>
-                {% include "accounts/language_selector.html" %}
+            <nav aria-label="{% trans 'Administration navigation' %}">
+                <a href="{% url 'accounts:dashboard' %}">{% trans "Dashboard" %}</a>
+                <a href="{% url 'institutions:list' %}">{% trans "Institutions" %}</a>
+                <a href="{% url 'accounts:admin_section' 'students' %}">{% trans "Students" %}</a>
+                <a href="{% url 'accounts:admin_section' 'companies' %}">{% trans "Companies" %}</a>
+                <a href="{% url 'accounts:admin_section' 'internships' %}">{% trans "Internships" %}</a>
+                <a href="{% url 'accounts:admin_section' 'applications' %}">{% trans "Applications" %}</a>
+                <a href="{% url 'accounts:admin_section' 'notifications' %}">{% trans "Notifications" %}</a>
+                <a href="{% url 'accounts:admin_section' 'support' %}">{% trans "Support" %}</a>
+                <a href="{% url 'accounts:logout' %}">{% trans "Log out" %}</a>
             </nav>
         </header>
     {% endif %}
