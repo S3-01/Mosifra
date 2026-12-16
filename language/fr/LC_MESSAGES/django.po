@@ -702,6 +702,26 @@ msgstr "Bienvenue, %(name)s."
 msgid "Use the administration navigation to access each MOSIFRA area."
 msgstr "Utilisez la navigation d’administration pour accéder aux différentes sections de MOSIFRA."
 
+#: apps/accounts/templates/accounts/dashboard.html
+msgid "Academic management"
+msgstr "Gestion académique"
+
+#: apps/accounts/templates/accounts/dashboard.html
+msgid "Manage your university cohorts and students."
+msgstr "Gérez les promotions universitaires et les étudiants."
+
+#: apps/accounts/templates/accounts/dashboard.html
+msgid "Manage cohorts"
+msgstr "Gérer les promotions"
+
+#: apps/accounts/templates/accounts/dashboard.html
+msgid "Institution management"
+msgstr "Gestion des institutions"
+
+#: apps/accounts/templates/accounts/dashboard.html
+msgid "View institutions"
+msgstr "Voir les institutions"
+
 #: apps/accounts/templates/accounts/admin_section.html
 msgid "This section is ready in the administration navigation and will be available when its management features are implemented."
 msgstr "Cette section est prête dans la navigation d’administration et sera disponible lorsque ses fonctionnalités de gestion seront implémentées."

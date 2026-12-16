@@ -6,16 +6,16 @@
         <h1>{% trans "Dashboard" %}</h1>
         <p>{% blocktrans with name=user.get_full_name|default:user.username %}Welcome, {{ name }}.{% endblocktrans %}</p>
         <section>
-            <h2>Academic management</h2>
-            <p>Manage your university cohorts and students.</p>
+            <h2>{% trans "Academic management" %}</h2>
+            <p>{% trans "Manage your university cohorts and students." %}</p>
             <a href="{% url 'academic:cohort-list' %}">
-                Manage cohorts
+                {% trans "Manage cohorts" %}
             </a>
         </section>
         <section>
-            <h2>Institution management</h2>
+            <h2>{% trans "Institution management" %}</h2>
             <a href="{% url 'institutions:list' %}">
-                View institutions
+                {% trans "View institutions" %}
             </a>
         </section>
 {% endblock %}
