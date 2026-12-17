@@ -234,6 +234,7 @@ class ProfileEditViewTests(TestCase):
                 "country": "CA",
                 "city": "Montréal",
                 "website": "",
+                "description": "A software company in Montréal.",
             },
         )
 
@@ -246,6 +247,23 @@ class ProfileEditViewTests(TestCase):
         self.assertEqual(profile.country, "CA")
         self.assertEqual(profile.city, "Montréal")
         self.assertEqual(profile.website, "")
+        self.assertEqual(profile.description, "A software company in Montréal.")
+
+    def test_professional_profile_detail_displays_organisation_description(self):
+        user = create_user("professional@test.com", role=Role.PROFESSIONAL)
+        Professional.objects.create(
+            user=user,
+            **ORGANISATION_DATA,
+            description="A software company serving local businesses.",
+        )
+        self.client.force_login(user)
+
+        response = self.client.get(
+            reverse("accounts:user_profile", args=[user.pk])
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "A software company serving local businesses.")
 
     def test_profile_detail_displays_personal_and_organisation_information(self):
         user = create_user("university@test.com", role=Role.UNIVERSITY)

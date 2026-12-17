@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load i18n %}
 
 {% block title %}Profil - MOSIFRA{% endblock %}
 
@@ -82,6 +83,10 @@
                                 {% if role_profile.website %}
                                     <dt>Site web</dt>
                                     <dd><a href="{{ role_profile.website }}">{{ role_profile.website }}</a></dd>
+                                {% endif %}
+                                {% if profile_user.role == "professional" and role_profile.description %}
+                                    <dt>{% trans "Organization description" %}</dt>
+                                    <dd>{{ role_profile.description|linebreaksbr }}</dd>
                                 {% endif %}
                             </dl>
                         {% else %}

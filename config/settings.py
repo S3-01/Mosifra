@@ -80,6 +80,9 @@ TEMPLATES = [
 LOGIN_URL = 'accounts:login'
 LOGIN_REDIRECT_URL = 'accounts:home'
 LOGOUT_REDIRECT_URL = 'accounts:login'
+TEMPORARY_INVITATION_ALLOWED_EMAILS = (
+    "youtim35@gmail.com",
+)
 
 WSGI_APPLICATION = 'config.wsgi.application'
 
