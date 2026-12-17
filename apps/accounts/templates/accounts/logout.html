@@ -9,8 +9,8 @@
         <p>{% trans "Do you really want to log out?" %}</p>
         <form method="post">
             {% csrf_token %}
-            <button type="submit">{% trans "Log out" %}</button>
-            <a href="{% url 'accounts:login' %}">{% trans "Cancel" %}</a>
+            <c-button type="submit" label='{% trans "Log out" %}' />
+            <c-button href="{% url 'accounts:login' %}" type="submit" label='{% trans "Cancel" %}' />
         </form>
     </main>
 {% endblock %}
