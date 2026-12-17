@@ -33,6 +33,21 @@ class ProfileEditViewTests(TestCase):
         response = self.client.get(url)
         self.assertContains(response, reverse("accounts:user_profile_edit", args=[owner.pk]))
 
+    def test_profile_page_translates_static_text_for_french_request(self):
+        user = create_user("student@test.com")
+        self.client.force_login(user)
+
+        response = self.client.get(
+            reverse("accounts:user_profile", args=[user.pk]),
+            HTTP_ACCEPT_LANGUAGE="fr",
+        )
+
+        self.assertContains(response, "Profil")
+        self.assertContains(response, "Mon compte")
+        self.assertContains(response, "Mes informations personnelles")
+        self.assertContains(response, "Mes informations de scolarité")
+        self.assertContains(response, "Étudiant")
+
     def test_owner_can_update_personal_information(self):
         user = create_user("owner@test.com")
         self.client.force_login(user)
