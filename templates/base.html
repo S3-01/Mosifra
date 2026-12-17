@@ -20,6 +20,7 @@
                 <a href="{% url 'accounts:admin_section' 'applications' %}">{% trans "Applications" %}</a>
                 <a href="{% url 'accounts:admin_section' 'notifications' %}">{% trans "Notifications" %}</a>
                 <a href="{% url 'accounts:admin_section' 'support' %}">{% trans "Support" %}</a>
+                <a href="{% url 'accounts:user_profile' user.pk %}">{% trans "My profile" %}</a>
                 <a href="{% url 'accounts:logout' %}">{% trans "Log out" %}</a>
             </nav>
         </header>
