@@ -9,9 +9,34 @@
         <form method="post">
             {% csrf_token %}
             {{ form.non_field_errors }}
-            {{ form.as_div }}
+            <!--{{ form.as_div }}-->
+            <c-textField 
+                name="{{ form.username.html_name }}"
+                label="{{ form.username.label }}"
+                type="email"
+                placeholder="exemple@domaine.com"
+                value="{{ form.username.value|default:'' }}"
+            />
+            {{ form.username.errors }}
+
+            <c-textField 
+                name="{{ form.password.html_name }}"
+                label="{{ form.password.label }}"
+                type="password"
+                placeholder="••••••••"
+            />
+            {{ form.password.errors }}
+
+            <c-radio 
+                name="{{ form.remember_me.html_name }}"
+                label="{{ form.remember_me.label }}"
+                value="on"
+                checked="{% if form.remember_me.value %}checked{% endif %}"
+            />
+            {{ form.remember_me.errors }}
+            <br>
             <input type="hidden" name="next" value="{{ next }}">
-            <button type="submit">{% trans "Log in" %}</button>
+            <c-button type="submit" label='{% trans "Log in" %}' />
         </form>
     </main>
 {% endblock %}
