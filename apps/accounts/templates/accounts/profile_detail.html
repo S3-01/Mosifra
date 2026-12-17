@@ -1,23 +1,23 @@
 {% extends "base.html" %}
 {% load i18n %}
 
-{% block title %}Profil - MOSIFRA{% endblock %}
+{% block title %}{% translate "Profile" %} - MOSIFRA{% endblock %}
 
 {% block content %}
-
+{% translate "Not provided" as not_provided %}
 
 <main>
     <section aria-labelledby="profile-title">
         <header>
-            <h1>Profil</h1>
+            <h1>{% translate "Profile" %}</h1>
             <span aria-hidden="true">MOSIFRA</span>
             {% if user.pk == profile_user.pk %}
-                <a href="{% url 'accounts:user_profile_edit' profile_user.pk %}">Modifier mon profil</a>
+                <a href="{% url 'accounts:user_profile_edit' profile_user.pk %}">{% translate "Edit my profile" %}</a>
             {% endif %}
         </header>
 
         <div class="profile-card__content">
-            <section aria-label="Résumé du profil">
+            <section aria-label="{% translate 'Profile summary' %}">
                 <div aria-hidden="true">
                     {% if profile_user.first_name %}
                         {{ profile_user.first_name|first|upper }}
@@ -33,26 +33,26 @@
             </section>
 
             <details open>
-                <summary>Mon compte</summary>
+                <summary>{% translate "My account" %}</summary>
                 <div>
                     <dl>
-                        <dt>Adresse e-mail</dt>
+                        <dt>{% translate "Email address" %}</dt>
                         <dd>{{ profile_user.email }}</dd>
-                        <dt>Nom d'utilisateur</dt>
+                        <dt>{% translate "Username" %}</dt>
                         <dd>{{ profile_user.username }}</dd>
                     </dl>
                 </div>
             </details>
 
             <details>
-                <summary>Mes informations personnelles</summary>
+                <summary>{% translate "Personal information" %}</summary>
                 <div class="profile-section__body">
                     <dl>
-                        <dt>Prénom</dt>
-                        <dd>{{ profile_user.first_name|default:"Non renseigné" }}</dd>
-                        <dt>Nom</dt>
-                        <dd>{{ profile_user.last_name|default:"Non renseigné" }}</dd>
-                        <dt>Rôle</dt>
+                        <dt>{% translate "First name" %}</dt>
+                        <dd>{{ profile_user.first_name|default:not_provided }}</dd>
+                        <dt>{% translate "Last name" %}</dt>
+                        <dd>{{ profile_user.last_name|default:not_provided }}</dd>
+                        <dt>{% translate "Role" %}</dt>
                         <dd>{{ profile_user.get_role_display }}</dd>
                     </dl>
                 </div>
@@ -61,27 +61,27 @@
             <details>
                 <summary>
                     {% if profile_user.role == "student" %}
-                        Mes informations de scolarité
+                        {% translate "School information" %}
                     {% elif profile_user.role == "university" %}
-                        Mon établissement
+                        {% translate "My institution" %}
                     {% elif profile_user.role == "professional" %}
-                        Mes informations professionnelles
+                        {% translate "Professional information" %}
                     {% else %}
-                        Informations complémentaires
+                        {% translate "Additional information" %}
                     {% endif %}
                 </summary>
                 <div >
                     {% if role_profile %}
                         {% if profile_user.role == "university" or profile_user.role == "professional" %}
                             <dl>
-                                <dt>Organisation</dt>
+                                <dt>{% translate "Organisation" %}</dt>
                                 <dd>{{ role_profile.organisation_name }}</dd>
-                                <dt>Pays</dt>
+                                <dt>{% translate "Country" %}</dt>
                                 <dd>{{ role_profile.country }}</dd>
-                                <dt>Ville</dt>
+                                <dt>{% translate "City" %}</dt>
                                 <dd>{{ role_profile.city }}</dd>
                                 {% if role_profile.website %}
-                                    <dt>Site web</dt>
+                                    <dt>{% translate "Website" %}</dt>
                                     <dd><a href="{{ role_profile.website }}">{{ role_profile.website }}</a></dd>
                                 {% endif %}
                                 {% if profile_user.role == "professional" and role_profile.description %}
@@ -90,17 +90,17 @@
                                 {% endif %}
                             </dl>
                         {% else %}
-                            <p>Aucune information complémentaire renseignée.</p>
+                            <p>{% translate "No additional information provided." %}</p>
                         {% endif %}
                     {% else %}
-                        <p>Aucune information complémentaire renseignée.</p>
+                        <p>{% translate "No additional information provided." %}</p>
                     {% endif %}
                 </div>
             </details>
 
             {% if institution %}
                 <details>
-                    <summary>Institution gérée</summary>
+                    <summary>{% translate "Managed institution" %}</summary>
                     <div>
                         <p><a href="{% url 'institutions:detail' institution.pk %}">{{ institution.name }}</a></p>
                     </div>

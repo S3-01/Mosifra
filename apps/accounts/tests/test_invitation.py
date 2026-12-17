@@ -22,9 +22,9 @@ class TemporaryInvitationTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'name="role"')
-        self.assertContains(response, "Étudiant")
+        self.assertContains(response, "Student")
         self.assertContains(response, "Institution")
-        self.assertContains(response, "Professionnel")
+        self.assertContains(response, "Professional")
 
     def test_form_generates_student_registration_link(self):
         self.client.force_login(self.user)

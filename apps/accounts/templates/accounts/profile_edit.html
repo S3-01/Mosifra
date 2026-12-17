@@ -1,19 +1,20 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Modifier mon profil - MOSIFRA{% endblock %}
+{% block title %}{% translate "Edit my profile" %} - MOSIFRA{% endblock %}
 
 {% block content %}
 <main>
     <section aria-labelledby="profile-edit-title">
         <header>
-            <h1 id="profile-edit-title">Modifier mon profil</h1>
+            <h1 id="profile-edit-title">{% translate "Edit my profile" %}</h1>
         </header>
 
         <form method="post">
             {% csrf_token %}
             {{ form.as_p }}
-            <button type="submit">Enregistrer les modifications</button>
-            <a href="{% url 'accounts:user_profile' object.pk %}">Annuler</a>
+            <button type="submit">{% translate "Save changes" %}</button>
+            <a href="{% url 'accounts:user_profile' object.pk %}">{% translate "Cancel" %}</a>
         </form>
     </section>
 </main>

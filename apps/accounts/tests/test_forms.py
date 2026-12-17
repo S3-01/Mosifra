@@ -2,6 +2,7 @@ from django.test import SimpleTestCase
 from django.utils.translation import override
 
 from apps.accounts.forms.invitation import TemporaryInvitationForm
+from apps.accounts.forms.profile import ProfileEditForm
 from apps.accounts.forms.registration import (
     ProfessionalRegistrationForm,
     StudentRegistrationForm,
@@ -140,5 +141,21 @@ class TemporaryInvitationFormTranslationTests(SimpleTestCase):
             self.assertEqual(str(form.fields['role'].label), 'Rôle')
             self.assertEqual(
                 [str(label) for _, label in form.fields['role'].choices],
-                ['Étudiant', 'Établissement', 'Professionnel'],
+                ['Étudiant', 'Institution', 'Professionnel'],
             )
+
+
+class ProfileEditFormTranslationTests(SimpleTestCase):
+    def test_profile_field_labels_are_translated_to_french(self):
+        with override('fr'):
+            labels = ProfileEditForm.base_fields
+
+            self.assertEqual(str(labels['first_name'].label), 'Prénom')
+            self.assertEqual(str(labels['last_name'].label), 'Nom')
+            self.assertEqual(
+                str(labels['organisation_name'].label),
+                'Nom de l’organisation',
+            )
+            self.assertEqual(str(labels['country'].label), 'Pays')
+            self.assertEqual(str(labels['city'].label), 'Ville')
+            self.assertEqual(str(labels['website'].label), 'Site web')
