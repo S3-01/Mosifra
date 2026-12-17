@@ -1,11 +1,12 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.exceptions import PermissionDenied
+from django.db import transaction
 from django.shortcuts import redirect
-from django.views.generic import DetailView, FormView, ListView
+from django.views.generic import DetailView, FormView, ListView, UpdateView
 
 from apps.accounts.mixins import RoleRequiredMixin
-from apps.accounts.models import Role
-from apps.institutions.forms.institution import InstitutionCreationForm
+from apps.accounts.models import Role, University
+from apps.institutions.forms.institution import InstitutionCreationForm, InstitutionUpdateForm
 from apps.institutions.models import Institution
 from apps.institutions.services.institution_service import InstitutionService
 from apps.institutions.services.manager_activation_service import ManagerActivationService
@@ -40,10 +41,7 @@ class InstitutionCreateView(RoleRequiredMixin, FormView):
         return redirect('institutions:detail', pk=institution.pk)
 
 
-class InstitutionDetailView(RoleRequiredMixin, DetailView):
-    model = Institution
-    template_name = 'institutions/institution_detail.html'
-    context_object_name = 'institution'
+class InstitutionAccessMixin(RoleRequiredMixin):
     allowed_roles = [Role.CITEF, Role.UNIVERSITY]
 
     def get_object(self, queryset=None):
@@ -63,3 +61,36 @@ class InstitutionDetailView(RoleRequiredMixin, DetailView):
             if institution.manager != self.request.user:
                 raise PermissionDenied
         return institution
+
+
+class InstitutionDetailView(InstitutionAccessMixin, DetailView):
+    model = Institution
+    template_name = 'institutions/institution_detail.html'
+    context_object_name = 'institution'
+
+
+class InstitutionUpdateView(InstitutionAccessMixin, UpdateView):
+    model = Institution
+    form_class = InstitutionUpdateForm
+    template_name = 'institutions/institution_edit.html'
+    context_object_name = 'institution'
+
+    @transaction.atomic
+    def form_valid(self, form):
+        """
+        Save the institution, copy its organisation fields to the university profile of
+        its manager, then go back to the page of the institution.
+
+        :param form: validated institution update form.
+        :type form: InstitutionUpdateForm
+        :return: redirect to the page of the institution.
+        :rtype: django.http.HttpResponseRedirect
+        """
+        institution = form.save()
+        University.objects.filter(user=institution.manager).update(
+            organisation_name=institution.name,
+            country=institution.country,
+            city=institution.city,
+            website=institution.website,
+        )
+        return redirect('institutions:detail', pk=institution.pk)

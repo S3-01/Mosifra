@@ -36,6 +36,28 @@ class InstitutionTemplatesTests(TestCase):
         self.assertContains(response, 'France')
         self.assertContains(response, 'manager@test.com')
 
+    def test_detail_page_links_to_the_edit_page(self):
+        manager = create_user('manager@test.com', Role.UNIVERSITY)
+        institution = create_institution('Test University', manager)
+        self.login('citef@test.com', Role.CITEF)
+
+        response = self.client.get(reverse('institutions:detail', args=[institution.pk]))
+
+        self.assertContains(response, reverse('institutions:edit', args=[institution.pk]))
+
+    def test_edit_page_is_rendered(self):
+        manager = create_user('manager@test.com', Role.UNIVERSITY)
+        institution = create_institution('Test University', manager)
+        self.login('citef@test.com', Role.CITEF)
+
+        response = self.client.get(reverse('institutions:edit', args=[institution.pk]))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Edit the institution')
+        self.assertContains(response, 'Save the changes')
+        self.assertContains(response, 'value="Test University"')
+        self.assertContains(response, 'value="Paris"')
+
     def test_activation_page_is_rendered(self):
         manager = User.objects.create_user(
             username='pending@test.com',
