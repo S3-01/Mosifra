@@ -84,6 +84,10 @@
                                     <dt>{% translate "Website" %}</dt>
                                     <dd><a href="{{ role_profile.website }}">{{ role_profile.website }}</a></dd>
                                 {% endif %}
+                                {% if profile_user.role == "professional" and role_profile.description %}
+                                    <dt>{% trans "Organization description" %}</dt>
+                                    <dd>{{ role_profile.description|linebreaksbr }}</dd>
+                                {% endif %}
                             </dl>
                         {% else %}
                             <p>{% translate "No additional information provided." %}</p>

@@ -52,16 +52,19 @@ Each layer has one job: the form validates the input, the view checks the contex
 | `User` | UUID, unique email (account identifier), `role`, `is_email_verified` |
 | `Student` | student profile, no specific field for now |
 | `University` | `organisation_name`, `country`, `city`, `website` |
-| `Professional` | `organisation_name`, `country`, `city`, `website` |
+| `Professional` | `organisation_name`, `country`, `city`, `website`, `description` |
 
 - Each profile is linked to its `User` by a `OneToOneField`. Navigation goes both ways: `user.student`, `user.university`, `user.professional` and `profile.user`.
 - Deleting a `User` deletes its profile.
 - `country` is a `CountryField` (django-countries): it stores a two-letter ISO code such as `FR`.
 - `website` is optional and is an empty string when not provided.
+- Professionals can add an optional organisation description when editing their profile; it is not collected during registration.
 
 ## Login and administration
 
 The login page is available at `/accounts/login/` and accepts the user's email and password. Inactive accounts cannot log in. “Remember me” keeps the session for two days; otherwise, the session expires when the browser is closed. Successful login redirects to `/accounts/home/`. Logout is available at `/accounts/logout/`.
+
+The temporary invitation-link generator at `/accounts/temporary-invitation/` is limited to CITEF users, staff/superusers, and email addresses listed in `TEMPORARY_INVITATION_ALLOWED_EMAILS` in `config/settings.py`. Add a specific user's email to that setting to grant access without making the account staff.
 
 The authenticated navigation provides a dashboard and sections for students, companies, internships, applications, notifications and support. The dashboard welcomes the current user; the other sections currently show placeholder pages. These pages require authentication but do not currently restrict access to staff or superusers.
 
@@ -95,6 +98,7 @@ All routes belong to the `accounts` namespace and are mounted under `/accounts/`
 | `dashboard/` | `accounts:dashboard` | administration dashboard |
 | `admin-section/<section_name>/` | `accounts:admin_section` | administration placeholder section |
 | `logout/` | `accounts:logout` | logout confirmation and action |
+| `temporary-invitation/` | `accounts:temporary_invitation` | restricted temporary invitation-link generator |
 | `register/student/<token>/` | `accounts:register_student` | student registration |
 | `register/university/<token>/` | `accounts:register_university` | university registration |
 | `register/professional/<token>/` | `accounts:register_professional` | professional registration |

@@ -23,6 +23,11 @@ class ProfileEditForm(forms.ModelForm):
     )
     city = forms.CharField(label=_("City"), max_length=200, required=False)
     website = forms.URLField(label=_("Website"), required=False)
+    description = forms.CharField(
+        label=_("Organization description"),
+        widget=forms.Textarea,
+        required=False,
+    )
 
     class Meta:
         model = User
@@ -37,14 +42,22 @@ class ProfileEditForm(forms.ModelForm):
         profile_details = PROFILE_MODELS.get(self.instance.role)
 
         if profile_details is None:
-            for field_name in ("organisation_name", "country", "city", "website"):
+            for field_name in (
+                "organisation_name", "country", "city", "website", "description"
+            ):
                 self.fields.pop(field_name)
             return
+
+        if self.instance.role != Role.PROFESSIONAL:
+            self.fields.pop("description")
 
         relation_name, _ = profile_details
         profile = getattr(self.instance, relation_name, None)
         if profile:
-            for field_name in ("organisation_name", "country", "city", "website"):
+            field_names = ("organisation_name", "country", "city", "website")
+            if self.instance.role == Role.PROFESSIONAL:
+                field_names += ("description",)
+            for field_name in field_names:
                 self.initial[field_name] = getattr(profile, field_name)
 
         for field_name in ("organisation_name", "country", "city"):
@@ -60,7 +73,10 @@ class ProfileEditForm(forms.ModelForm):
             if profile is None:
                 profile = profile_model(user=user)
 
-            for field_name in ("organisation_name", "country", "city", "website"):
+            field_names = ("organisation_name", "country", "city", "website")
+            if user.role == Role.PROFESSIONAL:
+                field_names += ("description",)
+            for field_name in field_names:
                 setattr(profile, field_name, self.cleaned_data[field_name])
             profile.save()
 

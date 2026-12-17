@@ -97,7 +97,7 @@ msgstr "Étudiants de la promotion"
 
 #: apps/academic/services/student_import_service.py:31
 msgid "This student already has an account."
-msgstr "Cet ?tudiant poss?de d?j? un compte."
+msgstr "Cet étudiant possède déjà un compte."
 
 #: apps/academic/services/student_import_service.py:36
 msgid "An account already exists for this email address."
@@ -214,7 +214,7 @@ msgstr "Réactiver le compte"
 
 #: apps/academic/templates/academic/cohort_detail.html:56
 msgid "Resend invitation"
-msgstr "Renvoyer l?invitation"
+msgstr "Renvoyer l’invitation"
 
 #: apps/academic/templates/academic/cohort_detail.html:66
 #: apps/academic/templates/academic/cohort_import_preview.html:52
@@ -362,7 +362,7 @@ msgstr "Étudiant supprimé avec succès."
 
 #: apps/academic/views/cohort_student.py:266
 msgid "Invitation successfully resent."
-msgstr "Invitation renvoy?e avec succ?s."
+msgstr "Invitation renvoyée avec succès."
 
 #: apps/accounts/forms/invitation.py:9 apps/accounts/forms/login.py:8
 #: apps/accounts/templates/accounts/profile_detail.html:39
@@ -477,8 +477,8 @@ msgstr "Créez votre compte avec ce lien : %(url)s"
 
 #: apps/accounts/templates/accounts/admin_section.html:9
 msgid ""
-"This section is ready in the administration navigation and will be available"
-" when its management features are implemented."
+"This section is ready in the administration navigation and will be available "
+"when its management features are implemented."
 msgstr ""
 "Cette section est prête dans la navigation d’administration et sera "
 "disponible lorsque ses fonctionnalités de gestion seront implémentées."
@@ -798,6 +798,22 @@ msgstr "Non disponible"
 msgid "No institutions to display."
 msgstr "Aucune institution à afficher."
 
+#: apps/institutions/templates/institutions/institution_list.html:20
+msgid "University profile"
+msgstr "Profil de l’université"
+
+#: apps/institutions/templates/institutions/institution_list.html:21
+msgid "University website"
+msgstr "Site web de l’université"
+
+#: apps/institutions/templates/institutions/institution_list.html:47
+msgid "Not available"
+msgstr "Non disponible"
+
+#: apps/institutions/templates/institutions/institution_list.html:76
+msgid "No institutions to display."
+msgstr "Aucune institution à afficher."
+
 #: apps/institutions/templates/institutions/manager_activation.html:4
 #: apps/institutions/templates/institutions/manager_activation.html:8
 msgid "Activate your account"
@@ -842,6 +858,14 @@ msgid ""
 msgstr ""
 "La page que vous recherchez a peut-être été supprimée, son nom a peut-être "
 "changé ou elle est temporairement indisponible."
+
+#: templates/base.html:14
+msgid "Administration navigation"
+msgstr "Navigation d’administration"
+
+#: templates/base.html:23
+msgid "My profile"
+msgstr "Mon profil"
 
 #: templates/base.html:14
 msgid "Administration navigation"
