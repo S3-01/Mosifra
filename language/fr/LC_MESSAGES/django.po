@@ -361,14 +361,6 @@ msgstr "Un compte existe déjà avec cet email."
 msgid "Administration navigation"
 msgstr "Navigation d’administration"
 
-#: templates/base.html apps/accounts/templates/accounts/dashboard.html
-msgid "Dashboard"
-msgstr "Tableau de bord"
-
-#: templates/base.html apps/institutions/templates/institutions/institution_list.html
-msgid "Institutions"
-msgstr "Institutions"
-
 #: templates/base.html apps/accounts/views/administration.py
 msgid "Students"
 msgstr "Étudiants"
@@ -415,22 +407,6 @@ msgid "Institution list"
 msgstr "Liste des institutions"
 
 #: apps/institutions/templates/institutions/institution_list.html
-msgid "No institutions to display."
-msgstr "Aucune institution à afficher."
-
-#: apps/institutions/templates/institutions/institution_list.html
-msgid "Registered institutions"
-msgstr "Établissements enregistrés"
-
-#: apps/institutions/templates/institutions/institution_list.html
-msgid "University profile"
-msgstr "Profil de l’université"
-
-#: apps/institutions/templates/institutions/institution_list.html
-msgid "University website"
-msgstr "Site web de l’université"
-
-#: apps/institutions/templates/institutions/institution_list.html
 msgid "Not available"
 msgstr "Non disponible"
 
@@ -449,10 +425,6 @@ msgstr "Rôle"
 #: apps/accounts/forms/invitation.py
 msgid "Student"
 msgstr "Étudiant"
-
-#: apps/accounts/forms/invitation.py
-msgid "Institution"
-msgstr "Établissement"
 
 #: apps/accounts/forms/invitation.py
 msgid "Professional"
