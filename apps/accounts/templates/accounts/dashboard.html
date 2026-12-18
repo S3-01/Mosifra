@@ -1,11 +1,21 @@
 {% extends "base.html" %}
-
-{% block title %}Dashboard - MOSIFRA{% endblock %}
-
+{% load i18n %}
+{% block title %}{% trans "Dashboard" %} - MOSIFRA{% endblock %}
 {% block content %}
     <main>
-        <h1>Dashboard</h1>
-        <p>Welcome, {{ user.get_full_name|default:user.username }}.</p>
-        <p>Use the administration navigation to access each MOSIFRA area.</p>
-    </main>
+        <h1>{% trans "Dashboard" %}</h1>
+        <p>{% blocktrans with name=user.get_full_name|default:user.username %}Welcome, {{ name }}.{% endblocktrans %}</p>
+        <section>
+            <h2>{% trans "Academic management" %}</h2>
+            <p>{% trans "Manage your university cohorts and students." %}</p>
+            <a href="{% url 'academic:cohort-list' %}">
+                {% trans "Manage cohorts" %}
+            </a>
+        </section>
+        <section>
+            <h2>{% trans "Institution management" %}</h2>
+            <a href="{% url 'institutions:list' %}">
+                {% trans "View institutions" %}
+            </a>
+        </section>
 {% endblock %}

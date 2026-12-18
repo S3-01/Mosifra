@@ -1,12 +1,14 @@
-<!DOCTYPE html>
 {% load i18n %}
-<html lang="en">
+{% get_current_language as LANGUAGE_CODE %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}MOSIFRA{% endblock %}</title>
 </head>
 <body>
+    {% include "accounts/language_selector.html" %}
     {% if user.is_authenticated %}
         <header>
             <nav aria-label="{% trans 'Main navigation' %}">
@@ -37,7 +39,6 @@
                     <a href="{% url 'accounts:professional_section' 'notifications' %}">{% trans "Notifications" %}</a>
                 {% endif %}
                 <a href="{% url 'accounts:logout' %}">{% trans "Log out" %}</a>
-                {% include "accounts/language_selector.html" %}
             </nav>
         </header>
     {% endif %}

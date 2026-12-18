@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+
+<h1>{% trans "Cohorts" %}</h1>
+
+<a href="{% url 'academic:cohort-create' %}">
+    {% trans "Create a cohort" %}
+</a>
+
+{% if messages %}
+    {% for message in messages %}
+        <p>{{ message }}</p>
+    {% endfor %}
+{% endif %}
+
+{% if cohorts %}
+
+    <table>
+        <thead>
+            <tr>
+                <th>{% trans "Name" %}</th>
+                <th>{% trans "Start year" %}</th>
+                <th>{% trans "End year" %}</th>
+                <th>{% trans "Actions" %}</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for cohort in cohorts %}
+                <tr>
+                    <td>{{ cohort.name }}</td>
+                    <td>{{ cohort.start_year }}</td>
+                    <td>{{ cohort.end_year }}</td>
+
+                    <td>
+                        <a href="{% url 'academic:cohort-update' cohort.pk %}">
+                            {% trans "Edit" %}
+                        </a>
+
+                        <a href="{% url 'academic:cohort-delete' cohort.pk %}">
+                            {% trans "Delete" %}
+                        </a>
+
+                        <a href="{% url 'academic:cohort-detail' cohort.pk %}">
+                            {% trans "View students" %}
+                        </a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+{% else %}
+
+    <p>{% trans "No cohorts found." %}</p>
+
+{% endif %}
+
+{% endblock %}
