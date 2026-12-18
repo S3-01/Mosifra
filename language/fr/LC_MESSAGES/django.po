@@ -483,6 +483,11 @@ msgstr ""
 "Cette section est prête dans la navigation d’administration et sera "
 "disponible lorsque ses fonctionnalités de gestion seront implémentées."
 
+#: apps/accounts/templates/accounts/admin_section.html:9
+msgid "This section will be available when its features are implemented."
+msgstr ""
+"Cette section sera disponible lorsque ses fonctionnalités seront développées."
+
 #: apps/accounts/templates/accounts/dashboard.html:3
 #: apps/accounts/templates/accounts/dashboard.html:6 templates/base.html:15
 msgid "Dashboard"
@@ -798,6 +803,19 @@ msgstr "Non disponible"
 msgid "No institutions to display."
 msgstr "Aucune institution à afficher."
 
+#: apps/institutions/templates/institutions/institution_edit.html:4
+#: apps/institutions/templates/institutions/institution_edit.html:8
+msgid "Edit the institution"
+msgstr "Modifier l’institution"
+
+#: apps/institutions/templates/institutions/institution_edit.html:22
+msgid "Save the changes"
+msgstr "Enregistrer les modifications"
+
+#: apps/institutions/templates/institutions/institution_edit.html:23
+msgid "Back to the institution"
+msgstr "Retour à l’institution"
+
 #: apps/institutions/templates/institutions/manager_activation.html:4
 #: apps/institutions/templates/institutions/manager_activation.html:8
 msgid "Activate your account"
@@ -843,9 +861,25 @@ msgstr ""
 "La page que vous recherchez a peut-être été supprimée, son nom a peut-être "
 "changé ou elle est temporairement indisponible."
 
+#: templates/base.html:12
+msgid "Main navigation"
+msgstr "Navigation principale"
+
 #: templates/base.html:14
 msgid "Administration navigation"
 msgstr "Navigation d’administration"
+
+#: templates/base.html:25
+msgid "Institution profile"
+msgstr "Profil établissement"
+
+#: templates/base.html:31
+msgid "Internship catalogue"
+msgstr "Catalogue des stages"
+
+#: templates/base.html:32
+msgid "My applications"
+msgstr "Mes candidatures"
 
 #: templates/base.html:23
 msgid "My profile"
@@ -890,9 +924,6 @@ msgstr "Gestion des stages à l’international"
 
 #~ msgid "Save"
 #~ msgstr "Enregistrer"
-
-#~ msgid "Main navigation"
-#~ msgstr "Navigation principale"
 
 #~ msgid "If you did not request this, do not click the link below."
 #~ msgstr ""
