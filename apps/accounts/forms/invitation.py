@@ -18,7 +18,7 @@ class TemporaryInvitationForm(forms.Form):
         label=_("Role"),
         choices=(
             (Role.STUDENT, _("Student")),
-            (Role.UNIVERSITY, _("Institution")),
+            (Role.UNIVERSITY, _("University")),
             (Role.PROFESSIONAL, _("Professional")),
         ),
         widget=forms.Select,

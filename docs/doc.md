@@ -126,6 +126,8 @@ A language added to `LANGUAGES` appears in the list without any change in the te
 4. Run `python manage.py compilemessages --ignore=.venv`.
 5. Restart the server.
 
+Each catalog must contain only one entry for an exact `msgid`. Reuse an existing `msgid` wherever the same text appears; create a new one only when the source text is genuinely different. When consolidating duplicate entries, merge their source references and keep the translation from the first (highest) entry in the catalog.
+
 ### Adding a language
 
 1. Add the language to `LANGUAGES`.

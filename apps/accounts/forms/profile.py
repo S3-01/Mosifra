@@ -1,5 +1,6 @@
 from django import forms
 from django_countries.fields import CountryField
+from django.utils.translation import gettext_lazy as _
 
 from apps.accounts.models import Professional, Role, University, User
 
@@ -12,23 +13,23 @@ PROFILE_MODELS = {
 
 class ProfileEditForm(forms.ModelForm):
     organisation_name = forms.CharField(
-        label="Nom de l’organisation",
+        label=_("Organisation name"),
         max_length=200,
         required=False,
     )
-    country = CountryField(blank_label="Sélectionner un pays").formfield(
-        label="Pays",
+    country = CountryField(blank_label=_("Select a country")).formfield(
+        label=_("Country"),
         required=False,
     )
-    city = forms.CharField(label="Ville", max_length=200, required=False)
-    website = forms.URLField(label="Site web", required=False)
+    city = forms.CharField(label=_("City"), max_length=200, required=False)
+    website = forms.URLField(label=_("Website"), required=False)
 
     class Meta:
         model = User
         fields = ("first_name", "last_name")
         labels = {
-            "first_name": "Prénom",
-            "last_name": "Nom",
+            "first_name": _("First name"),
+            "last_name": _("Last name"),
         }
 
     def __init__(self, *args, **kwargs):

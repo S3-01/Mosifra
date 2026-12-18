@@ -1,12 +1,14 @@
+from django.conf import settings
 from django.contrib.auth import logout
-from django.contrib.auth.views import LoginView
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.views import LoginView
 from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
 from django.views import View
 
 from apps.accounts.forms.login import LoginForm
 from apps.accounts.forms.invitation import TemporaryInvitationForm
+from apps.accounts.models import Role
 from apps.accounts.services.invitation_service import InvitationService
 
 
@@ -34,6 +36,24 @@ class AccountHomeView(LoginRequiredMixin, View):
 
 class TemporaryInvitationView(LoginRequiredMixin, View):
     template_name = "accounts/temporary_invitation.html"
+
+    def dispatch(self, request, *args, **kwargs):
+        if not self.can_generate_temporary_invitations():
+            return self.handle_no_permission()
+        return super().dispatch(request, *args, **kwargs)
+
+    def can_generate_temporary_invitations(self):
+        user = self.request.user
+        allowed_emails = {
+            email.casefold()
+            for email in settings.TEMPORARY_INVITATION_ALLOWED_EMAILS
+        }
+        return (
+            user.is_staff
+            or user.is_superuser
+            or user.role == Role.CITEF
+            or user.email.casefold() in allowed_emails
+        )
 
     def get(self, request):
         return render(request, self.template_name, {
