@@ -39,7 +39,8 @@ class NavigationTests(TestCase):
         response = self.client.get(reverse('accounts:home'))
 
         self.assertContains(response, reverse('institutions:detail', args=[institution.pk]))
-        self.assertContains(response, reverse('accounts:university_section', args=['students']))
+        self.assertContains(response, reverse('academic:cohort-list'))
+        self.assertContains(response, reverse('accounts:user_profile', args=[manager.pk]))
         self.assertNotContains(response, f'href="{reverse("institutions:list")}"')
         self.assertNotContains(response, reverse('accounts:dashboard'))
 
@@ -50,7 +51,7 @@ class NavigationTests(TestCase):
         self.assertContains(response, reverse('accounts:student_section', args=['applications']))
         self.assertNotContains(response, reverse('accounts:dashboard'))
         self.assertNotContains(response, reverse('institutions:list'))
-        self.assertNotContains(response, reverse('accounts:university_section', args=['students']))
+        self.assertNotContains(response, reverse('academic:cohort-list'))
 
     def test_professional_sees_internships_and_applications(self):
         response = self.get_home(Role.PROFESSIONAL)

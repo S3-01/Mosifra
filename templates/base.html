@@ -26,7 +26,7 @@
                     {% if user.institution %}
                         <a href="{% url 'institutions:detail' user.institution.pk %}">{% trans "Institution profile" %}</a>
                     {% endif %}
-                    <a href="{% url 'accounts:university_section' 'students' %}">{% trans "Students" %}</a>
+                    <a href="{% url 'academic:cohort-list' %}">{% trans "Cohorts" %}</a>
                     <a href="{% url 'accounts:university_section' 'applications' %}">{% trans "Applications" %}</a>
                     <a href="{% url 'accounts:university_section' 'notifications' %}">{% trans "Notifications" %}</a>
                 {% elif user.role == 'student' %}
@@ -38,6 +38,7 @@
                     <a href="{% url 'accounts:professional_section' 'applications' %}">{% trans "Applications" %}</a>
                     <a href="{% url 'accounts:professional_section' 'notifications' %}">{% trans "Notifications" %}</a>
                 {% endif %}
+                <a href="{% url 'accounts:user_profile' user.pk %}">{% trans "My profile" %}</a>
                 <a href="{% url 'accounts:logout' %}">{% trans "Log out" %}</a>
             </nav>
         </header>

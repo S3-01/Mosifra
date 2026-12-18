@@ -807,3 +807,7 @@ msgstr "Catalogue des stages"
 #: templates/base.html:32
 msgid "My applications"
 msgstr "Mes candidatures"
+
+#: templates/base.html
+msgid "My profile"
+msgstr "Mon profil"

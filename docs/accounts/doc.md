@@ -72,11 +72,11 @@ The navigation bar is defined in [templates/base.html](../../templates/base.html
 | Role | Links |
 |---|---|
 | `citef` | Dashboard, Institutions, Students, Companies, Internships, Applications, Notifications, Support |
-| `university` | Dashboard (home page), Institution profile (when the user manages one), Students, Applications, Notifications |
+| `university` | Dashboard (home page), Institution profile (when the user manages one), Cohorts (`academic:cohort-list`), Applications, Notifications |
 | `student` | Internship catalogue, My applications |
 | `professional` | Dashboard (home page), Internships, Applications, Notifications |
 
-Every authenticated user also gets the Log out link and the language selector. A user without a role, such as a superuser created with `createsuperuser`, only gets these two.
+Every authenticated user also gets the My profile link (`accounts:user_profile`) and the Log out link. A user without a role, such as a superuser created with `createsuperuser`, only gets these two. The language selector is displayed on every page, above the navigation bar.
 
 The links to pages that do not exist yet open a placeholder page reserved to the role: `accounts:university_section` for universities, `accounts:student_section` for students and `accounts:professional_section` for professionals. They reuse the template of `accounts:admin_section`. When a feature is implemented, its link points to the real page instead.
 
