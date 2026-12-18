@@ -4,6 +4,7 @@ from django.utils.translation import gettext_lazy as _
 from django_countries.fields import CountryField
 
 from apps.accounts.models import User
+from apps.institutions.models import Institution
 
 
 class InstitutionCreationForm(forms.Form):
@@ -59,3 +60,22 @@ class InstitutionCreationForm(forms.Form):
         if User.objects.filter(email=email).exists():
             raise ValidationError(_("A user with that email already exists."))
         return email
+
+
+class InstitutionUpdateForm(forms.ModelForm):
+    # 200 and not 255: the name is copied to the university profile of the manager.
+    name = forms.CharField(
+        label=_('Organisation name'),
+        required=True,
+        max_length=200
+    )
+
+    class Meta:
+        model = Institution
+        fields = ['name', 'website', 'country', 'city', 'address']
+        labels = {
+            'website': _('Website'),
+            'country': _('Country'),
+            'city': _('City'),
+            'address': _('Address'),
+        }

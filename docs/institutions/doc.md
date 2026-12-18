@@ -2,7 +2,7 @@
 
 [← Back to the main documentation](../doc.md)
 
-Institution management for Mosifra: creation of an institution together with the account of its manager, activation of that account, display of the institution record and an authenticated list of the institutions.
+Institution management for Mosifra: creation of an institution together with the account of its manager, activation of that account, display and edition of the institution record and an authenticated list of the institutions.
 
 ## Contents
 
@@ -10,6 +10,7 @@ Institution management for Mosifra: creation of an institution together with the
 - [Structure](#structure)
 - [Models](#models)
 - [Creation flow](#creation-flow)
+- [Edition](#edition)
 - [Institution list](#institution-list)
 - [Access rules](#access-rules)
 - [URLs](#urls)
@@ -28,10 +29,10 @@ Only a CITEF user can create an institution. The same form creates the instituti
 | Path | Purpose |
 |---|---|
 | [models/institution.py](../../apps/institutions/models/institution.py) | `Institution` model |
-| [forms/institution.py](../../apps/institutions/forms/institution.py) | institution and manager creation form |
+| [forms/institution.py](../../apps/institutions/forms/institution.py) | institution and manager creation form, institution update form |
 | [services/institution_service.py](../../apps/institutions/services/institution_service.py) | creation of the manager account and the institution |
 | [services/manager_activation_service.py](../../apps/institutions/services/manager_activation_service.py) | sending and reading of the activation link, activation of the account |
-| [views/institution.py](../../apps/institutions/views/institution.py) | list, creation and detail views |
+| [views/institution.py](../../apps/institutions/views/institution.py) | list, creation, detail and edition views |
 | [views/manager_activation.py](../../apps/institutions/views/manager_activation.py) | password choice view of the manager |
 | [admin/__init__.py](../../apps/institutions/admin/__init__.py) | `Institution` in the Django admin |
 | [migrations/](../../apps/institutions/migrations) | schema and data migrations |
@@ -77,6 +78,12 @@ The role check used by the views is `RoleRequiredMixin`, in [apps/accounts/mixin
 - account already activated (the link works only once);
 - institution id that does not exist.
 
+## Edition
+
+The record of an institution has an “Edit” link to `institutions/<id>/edit/`. The form changes the organisation fields only (name, website, country, city, address): the manager and their email cannot be changed there. After saving, the user goes back to the record.
+
+In the same transaction, the new name, country, city and website are copied to the `University` profile of the manager, so the list does not show an outdated profile. For that reason the name is limited to 200 characters, the size of `University.organisation_name`. A legacy manager without a university profile is left as is.
+
 ## Institution list
 
 The page at `/institutions/` displays each institution's name, its linked university profile and website, country, city, website, address and manager contact. The institution and university profile names link to the institution detail page for CITEF and university users, who are allowed to open it. If a legacy manager has no university profile, the list displays “Not available.” A CITEF user can also open the creation form from this page. Login is required to view the page.
@@ -90,6 +97,7 @@ The shared navigation bar links to this page for CITEF users; see [Navigation](.
 | list | login page | allowed | allowed | allowed |
 | creation | login page | allowed | 403 | 403 |
 | detail | login page | every institution | their own institution only, 403 otherwise | 403 |
+| edition | login page | every institution | their own institution only, 403 otherwise | 403 |
 | activation | allowed with a valid token | allowed with a valid token | allowed with a valid token | allowed with a valid token |
 
 A 403 is answered by raising `PermissionDenied`: Django then displays `templates/403.html`.
@@ -103,6 +111,7 @@ All routes belong to the `institutions` namespace and are mounted under `/instit
 | `` | `institutions:list` | list of the institutions |
 | `create/` | `institutions:create` | creation of an institution and its manager |
 | `<int:pk>/` | `institutions:detail` | record of an institution |
+| `<int:pk>/edit/` | `institutions:edit` | edition of an institution |
 | `activate/<token>/` | `institutions:activate_manager` | password choice of a new manager |
 
 ## Services
@@ -120,6 +129,7 @@ All routes belong to the `institutions` namespace and are mounted under `/instit
 
 - **One form for the institution and its manager**: an institution always has a manager, so both are created together.
 - **Signed tokens** (`django.core.signing`), as in `accounts`: nothing is stored in the database for the activation link.
+- **One access check for the record and its edition**: `InstitutionAccessMixin` holds the role and ownership check used by the detail and edition pages.
 - **`SetPasswordForm`** from Django for the password choice: it applies the password validators of the project.
 - **Templates in memory for most view tests**: the view tests use a `locmem` template loader (`TEST_TEMPLATES` in [tests/helpers.py](../../apps/institutions/tests/helpers.py)), so they do not depend on the HTML pages. `test_templates.py` renders the real templates.
 - **Translations**: the texts of the pages and of the activation email go through the translation system of the project (see the `language/` folder).
@@ -137,6 +147,7 @@ Templates expected by the views:
 | `institutions/institution_list.html` | `institutions` |
 | `institutions/institution_create.html` | `form` |
 | `institutions/institution_detail.html` | `institution` |
+| `institutions/institution_edit.html` | `form`, `institution` |
 | `institutions/manager_activation.html` | `form` (`new_password1`, `new_password2`) |
 | `403.html` | page displayed for a forbidden access |
 
@@ -172,6 +183,7 @@ docker compose --env-file .env -f docker/compose.yaml exec web python manage.py 
 |---|---|
 | `test_create_view.py` | creation page: access rules, creation of the institution and the manager, activation email, refused data |
 | `test_detail_view.py` | detail page: access rules, 404 |
+| `test_update_view.py` | edition page: access rules, update of the institution and of the university profile, refused data, 404 |
 | `test_manager_activation.py` | `ManagerActivationService` and the password choice page |
 | `test_institution.py` | institution list page |
 | `test_templates.py` | the real templates of the institution pages and the 403 page |

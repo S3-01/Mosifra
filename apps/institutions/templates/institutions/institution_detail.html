@@ -44,6 +44,7 @@
         </dl>
 
         <p>
+            <a href="{% url 'institutions:edit' institution.pk %}">{% trans "Edit" %}</a>
             <a href="{% url 'institutions:list' %}">{% trans "Back to institutions" %}</a>
             <a href="{% url 'accounts:home' %}">{% trans "Back to home" %}</a>
         </p>

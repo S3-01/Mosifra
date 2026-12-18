@@ -811,3 +811,16 @@ msgstr "Mes candidatures"
 #: templates/base.html
 msgid "My profile"
 msgstr "Mon profil"
+
+#: apps/institutions/templates/institutions/institution_edit.html:4
+#: apps/institutions/templates/institutions/institution_edit.html:8
+msgid "Edit the institution"
+msgstr "Modifier l’institution"
+
+#: apps/institutions/templates/institutions/institution_edit.html:22
+msgid "Save the changes"
+msgstr "Enregistrer les modifications"
+
+#: apps/institutions/templates/institutions/institution_edit.html:23
+msgid "Back to the institution"
+msgstr "Retour à l’institution"
