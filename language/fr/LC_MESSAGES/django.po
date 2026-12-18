@@ -439,7 +439,7 @@ msgstr "Les mots de passe ne correspondent pas."
 
 #: apps/accounts/models/role.py:7
 msgid "University"
-msgstr "Universit?"
+msgstr "Université"
 
 #: apps/accounts/models/role.py:9
 msgid "CITEF"
@@ -610,7 +610,7 @@ msgstr "Mes informations de scolarité"
 
 #: apps/accounts/templates/accounts/profile_detail.html:66
 msgid "My institution"
-msgstr "Mon ?tablissement"
+msgstr "Mon établissement"
 
 #: apps/accounts/templates/accounts/profile_detail.html:68
 msgid "Professional information"
@@ -633,7 +633,7 @@ msgstr "Aucune information complémentaire renseignée."
 
 #: apps/accounts/templates/accounts/profile_detail.html:99
 msgid "Managed institution"
-msgstr "Institution g?r?e"
+msgstr "Institution gérée"
 
 #: apps/accounts/templates/accounts/profile_edit.html:16
 msgid "Save changes"
@@ -798,22 +798,6 @@ msgstr "Non disponible"
 msgid "No institutions to display."
 msgstr "Aucune institution à afficher."
 
-#: apps/institutions/templates/institutions/institution_list.html:20
-msgid "University profile"
-msgstr "Profil de l’université"
-
-#: apps/institutions/templates/institutions/institution_list.html:21
-msgid "University website"
-msgstr "Site web de l’université"
-
-#: apps/institutions/templates/institutions/institution_list.html:47
-msgid "Not available"
-msgstr "Non disponible"
-
-#: apps/institutions/templates/institutions/institution_list.html:76
-msgid "No institutions to display."
-msgstr "Aucune institution à afficher."
-
 #: apps/institutions/templates/institutions/manager_activation.html:4
 #: apps/institutions/templates/institutions/manager_activation.html:8
 msgid "Activate your account"
@@ -858,14 +842,6 @@ msgid ""
 msgstr ""
 "La page que vous recherchez a peut-être été supprimée, son nom a peut-être "
 "changé ou elle est temporairement indisponible."
-
-#: templates/base.html:14
-msgid "Administration navigation"
-msgstr "Navigation d’administration"
-
-#: templates/base.html:23
-msgid "My profile"
-msgstr "Mon profil"
 
 #: templates/base.html:14
 msgid "Administration navigation"
