@@ -11,15 +11,34 @@
     {% include "accounts/language_selector.html" %}
     {% if user.is_authenticated %}
         <header>
-            <nav aria-label="{% trans 'Administration navigation' %}">
-                <a href="{% url 'accounts:dashboard' %}">{% trans "Dashboard" %}</a>
-                <a href="{% url 'institutions:list' %}">{% trans "Institutions" %}</a>
-                <a href="{% url 'accounts:admin_section' 'students' %}">{% trans "Students" %}</a>
-                <a href="{% url 'accounts:admin_section' 'companies' %}">{% trans "Companies" %}</a>
-                <a href="{% url 'accounts:admin_section' 'internships' %}">{% trans "Internships" %}</a>
-                <a href="{% url 'accounts:admin_section' 'applications' %}">{% trans "Applications" %}</a>
-                <a href="{% url 'accounts:admin_section' 'notifications' %}">{% trans "Notifications" %}</a>
-                <a href="{% url 'accounts:admin_section' 'support' %}">{% trans "Support" %}</a>
+            <nav aria-label="{% trans 'Main navigation' %}">
+                {% if user.role == 'citef' %}
+                    <a href="{% url 'accounts:dashboard' %}">{% trans "Dashboard" %}</a>
+                    <a href="{% url 'institutions:list' %}">{% trans "Institutions" %}</a>
+                    <a href="{% url 'accounts:admin_section' 'students' %}">{% trans "Students" %}</a>
+                    <a href="{% url 'accounts:admin_section' 'companies' %}">{% trans "Companies" %}</a>
+                    <a href="{% url 'accounts:admin_section' 'internships' %}">{% trans "Internships" %}</a>
+                    <a href="{% url 'accounts:admin_section' 'applications' %}">{% trans "Applications" %}</a>
+                    <a href="{% url 'accounts:admin_section' 'notifications' %}">{% trans "Notifications" %}</a>
+                    <a href="{% url 'accounts:admin_section' 'support' %}">{% trans "Support" %}</a>
+                {% elif user.role == 'university' %}
+                    <a href="{% url 'accounts:home' %}">{% trans "Dashboard" %}</a>
+                    {% if user.institution %}
+                        <a href="{% url 'institutions:detail' user.institution.pk %}">{% trans "Institution profile" %}</a>
+                    {% endif %}
+                    <a href="{% url 'academic:cohort-list' %}">{% trans "Cohorts" %}</a>
+                    <a href="{% url 'accounts:university_section' 'applications' %}">{% trans "Applications" %}</a>
+                    <a href="{% url 'accounts:university_section' 'notifications' %}">{% trans "Notifications" %}</a>
+                {% elif user.role == 'student' %}
+                    <a href="{% url 'accounts:student_section' 'internships' %}">{% trans "Internship catalogue" %}</a>
+                    <a href="{% url 'accounts:student_section' 'applications' %}">{% trans "My applications" %}</a>
+                {% elif user.role == 'professional' %}
+                    <a href="{% url 'accounts:home' %}">{% trans "Dashboard" %}</a>
+                    <a href="{% url 'accounts:professional_section' 'internships' %}">{% trans "Internships" %}</a>
+                    <a href="{% url 'accounts:professional_section' 'applications' %}">{% trans "Applications" %}</a>
+                    <a href="{% url 'accounts:professional_section' 'notifications' %}">{% trans "Notifications" %}</a>
+                {% endif %}
+                <a href="{% url 'accounts:user_profile' user.pk %}">{% trans "My profile" %}</a>
                 <a href="{% url 'accounts:logout' %}">{% trans "Log out" %}</a>
             </nav>
         </header>

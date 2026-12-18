@@ -15,10 +15,15 @@ class TemporaryInvitationTests(TestCase):
         )
         self.url = reverse("accounts:temporary_invitation")
 
+    def test_anonymous_user_is_redirected_to_login(self):
+        response = self.client.get(self.url)
+
+        self.assertRedirects(response, f"{reverse('accounts:login')}?next={self.url}")
+
     def test_form_displays_role_choices(self):
         self.client.force_login(self.user)
 
-        response = self.client.get(self.url)
+        response = self.client.get(self.url, HTTP_ACCEPT_LANGUAGE="fr")
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'name="role"')

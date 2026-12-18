@@ -172,6 +172,8 @@ class AuthenticationTests(TestCase):
         self.assertTrue(response.wsgi_request.user.is_authenticated)
 
     def test_admin_navigation_and_section_are_translated(self):
+        self.user.role = Role.CITEF
+        self.user.save()
         self.client.force_login(self.user)
 
         dashboard_response = self.client.get(
