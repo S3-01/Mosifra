@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+
+<h1>{% trans "Delete cohort" %}</h1>
+
+<p>
+    {% blocktrans with cohort_name=object.name %}
+        Are you sure you want to delete the cohort "{{ cohort_name }}"?
+    {% endblocktrans %}
+</p>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    <button type="submit">
+        {% trans "Confirm deletion" %}
+    </button>
+
+    <a href="{% url 'academic:cohort-list' %}">
+        {% trans "Cancel" %}
+    </a>
+
+</form>
+
+{% endblock %}

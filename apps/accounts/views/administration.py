@@ -1,13 +1,17 @@
-from django.contrib.auth.mixins import LoginRequiredMixin
 from django.utils.translation import gettext
 from django.views.generic import TemplateView
 
+from apps.accounts.mixins import RoleRequiredMixin
+from apps.accounts.models import Role
 
-class AdminDashboardView(LoginRequiredMixin, TemplateView):
+
+class AdminDashboardView(RoleRequiredMixin, TemplateView):
+    allowed_roles = [Role.CITEF]
     template_name = "accounts/dashboard.html"
 
 
-class AdminSectionView(LoginRequiredMixin, TemplateView):
+class AdminSectionView(RoleRequiredMixin, TemplateView):
+    allowed_roles = [Role.CITEF]
     template_name = "accounts/admin_section.html"
 
     def get_context_data(self, **kwargs):
@@ -23,3 +27,15 @@ class AdminSectionView(LoginRequiredMixin, TemplateView):
         }
         context["section_name"] = section_names.get(section_name, section_name.title())
         return context
+
+
+class StudentSectionView(AdminSectionView):
+    allowed_roles = [Role.STUDENT]
+
+
+class UniversitySectionView(AdminSectionView):
+    allowed_roles = [Role.UNIVERSITY]
+
+
+class ProfessionalSectionView(AdminSectionView):
+    allowed_roles = [Role.PROFESSIONAL]

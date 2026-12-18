@@ -14,3 +14,4 @@ staticfiles/
 .vscode/
 .DS_Store
 *.mo
+*.example

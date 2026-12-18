@@ -32,7 +32,7 @@ class AccountHomeView(LoginRequiredMixin, View):
         return render(request, self.template_name)
 
 
-class TemporaryInvitationView(View):
+class TemporaryInvitationView(LoginRequiredMixin, View):
     template_name = "accounts/temporary_invitation.html"
 
     def get(self, request):
@@ -48,7 +48,7 @@ class TemporaryInvitationView(View):
             context["invitation_url"] = InvitationService.build_url(
                 request,
                 form.cleaned_data["email"],
-                "student",
+                form.cleaned_data["role"],
             )
 
         return render(request, self.template_name, context)
