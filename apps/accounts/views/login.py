@@ -1,6 +1,6 @@
 from django.conf import settings
 from django.contrib.auth import logout
-from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.views import LoginView
 from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
@@ -34,13 +34,15 @@ class AccountHomeView(LoginRequiredMixin, View):
         return render(request, self.template_name)
 
 
-class TemporaryInvitationView(LoginRequiredMixin, UserPassesTestMixin, View):
+class TemporaryInvitationView(LoginRequiredMixin, View):
     template_name = "accounts/temporary_invitation.html"
 
-    def test_func(self):
-        return self._can_generate_temporary_invitations()
+    def dispatch(self, request, *args, **kwargs):
+        if not self.can_generate_temporary_invitations():
+            return self.handle_no_permission()
+        return super().dispatch(request, *args, **kwargs)
 
-    def _can_generate_temporary_invitations(self):
+    def can_generate_temporary_invitations(self):
         user = self.request.user
         allowed_emails = {
             email.casefold()
