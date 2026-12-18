@@ -56,7 +56,7 @@ jobs:
             --env-file .env \
             -f docker/compose.yaml \
             run --rm --no-deps web \
-            sh -c "python manage.py migrate --noinput && python manage.py test"
+            sh -c "python manage.py compilemessages && python manage.py migrate --noinput && python manage.py test"
 
       - name: Cleanup
         if: always()
