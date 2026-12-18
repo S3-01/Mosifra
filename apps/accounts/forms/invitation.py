@@ -1,5 +1,5 @@
 from django import forms
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import gettext_lazy as _, pgettext_lazy
 
 from apps.accounts.models import Role
 
@@ -18,7 +18,7 @@ class TemporaryInvitationForm(forms.Form):
         label=_("Role"),
         choices=(
             (Role.STUDENT, _("Student")),
-            (Role.UNIVERSITY, _("Institution")),
+            (Role.UNIVERSITY, pgettext_lazy("account role", "Institution")),
             (Role.PROFESSIONAL, _("Professional")),
         ),
         widget=forms.Select,
