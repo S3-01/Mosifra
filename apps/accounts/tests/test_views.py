@@ -11,11 +11,10 @@ from apps.accounts.models import Professional, Role, Student, University, User
 from apps.accounts.services.email_verification_service import EmailVerificationService
 from apps.accounts.services.invitation_service import InvitationService
 
-from .helpers import ORGANISATION_DATA, PASSWORD, create_user, token_created_in_the_past
+from .helpers import (ORGANISATION_DATA, PASSWORD, create_cohort, create_cohort_student, create_user, token_created_in_the_past)
 
 EMAIL = 'invited@test.com'
 
-# rôle -> (route, formulaire, modèle de profil, champs supplémentaires)
 REGISTRATIONS = {
     Role.STUDENT: ('accounts:register_student', StudentRegistrationForm, Student, {}),
     Role.UNIVERSITY: ('accounts:register_university', UniversityRegistrationForm, University, ORGANISATION_DATA),
@@ -82,6 +81,12 @@ class RegistrationAccessTests(TestCase):
 
 
 class RegistrationFormViewTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cohort = create_cohort()
+        create_cohort_student(EMAIL, cohort)
+        create_cohort_student(f'{Role.STUDENT}@test.com', cohort)
+
     def test_get_displays_form_with_invited_email(self):
         """CARD-ACC-35 — Affichage du formulaire d'inscription."""
         for role, (_, form_class, _, _) in REGISTRATIONS.items():
@@ -106,7 +111,7 @@ class RegistrationFormViewTests(TestCase):
                 self.assertIn('first_name', form.errors)
                 self.assertIn('password_confirmation', form.errors)
                 self.assertFalse(User.objects.filter(email=EMAIL).exists())
-                self.assertEqual(profile_model.objects.count(), 0)
+                self.assertFalse(profile_model.objects.filter(user__email=EMAIL).exists())
                 self.assertEqual(len(mail.outbox), 0)
 
     def test_post_with_valid_data_registers_user(self):

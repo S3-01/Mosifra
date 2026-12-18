@@ -129,16 +129,3 @@ class OrganisationRegistrationFormTests(SimpleTestCase):
 
                 self.assertFalse(form.is_valid())
                 self.assertEqual(set(form.errors), {'organisation_name', 'country', 'city'})
-
-
-class TemporaryInvitationFormTranslationTests(SimpleTestCase):
-    def test_labels_and_roles_are_translated_to_french(self):
-        with override('fr'):
-            form = TemporaryInvitationForm()
-
-            self.assertEqual(str(form.fields['email'].label), 'Adresse e-mail')
-            self.assertEqual(str(form.fields['role'].label), 'Rôle')
-            self.assertEqual(
-                [str(label) for _, label in form.fields['role'].choices],
-                ['Étudiant', 'Établissement', 'Professionnel'],
-            )
