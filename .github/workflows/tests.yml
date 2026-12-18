@@ -1,6 +1,6 @@
 name: Django Tests
 
-'on':
+on:
   pull_request:
     branches:
       - main
@@ -8,8 +8,8 @@ name: Django Tests
 
   push:
     branches:
-      - main
-      - develop
+      - master
+      - development
 
   workflow_dispatch:
 
@@ -28,26 +28,40 @@ jobs:
           DJANGO_SECRET_KEY=ci-test-secret-key-not-for-production
           DJANGO_DEBUG=True
           DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1
+
           POSTGRES_DB=mosifra
           POSTGRES_USER=mosifra_user
           POSTGRES_PASSWORD=ci-postgres-password
+
           EMAIL_BACKEND=django.core.mail.backends.console.EmailBackend
           EOF
 
       - name: Start database
         run: |
-          docker compose --env-file .env -f docker/compose.yaml up -d --wait db
+          docker compose \
+            --env-file .env \
+            -f docker/compose.yaml \
+            up -d --wait db
 
       - name: Build Django image
         run: |
-          docker compose --env-file .env -f docker/compose.yaml build web
+          docker compose \
+            --env-file .env \
+            -f docker/compose.yaml \
+            build web
 
       - name: Run Django tests
         run: |
-          docker compose --env-file .env -f docker/compose.yaml run --rm --no-deps web \
+          docker compose \
+            --env-file .env \
+            -f docker/compose.yaml \
+            run --rm --no-deps web \
             sh -c "python manage.py migrate --noinput && python manage.py test"
 
       - name: Cleanup
         if: always()
         run: |
-          docker compose --env-file .env -f docker/compose.yaml down -v
+          docker compose \
+            --env-file .env \
+            -f docker/compose.yaml \
+            down -v
