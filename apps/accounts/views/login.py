@@ -38,6 +38,9 @@ class TemporaryInvitationView(LoginRequiredMixin, UserPassesTestMixin, View):
     template_name = "accounts/temporary_invitation.html"
 
     def test_func(self):
+        return self._can_generate_temporary_invitations()
+
+    def _can_generate_temporary_invitations(self):
         user = self.request.user
         allowed_emails = {
             email.casefold()
